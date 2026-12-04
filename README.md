@@ -1,5 +1,7 @@
 # Deutsch Linie · A2.1 → B1.2
 
+**Live:** https://deutsch-linie.aohbn6.workers.dev (Cloudflare Workers + D1, deployed by CI on every push to `main`)
+
 An interactive German course website: **48 sessions** in four levels (A2.1, A2.2, B1.1, B1.2), styled as a U-Bahn network map — every level is a line, every session a station.
 
 Each session has seven parts:
