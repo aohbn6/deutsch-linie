@@ -41,7 +41,7 @@ export function generateVocabularyQuiz(vocabulary) {
 }
 
 /** Shuffles answer options, except where order carries meaning (der/die/das, two-option questions). */
-function shuffleOptions(question) {
+export function shuffleOptions(question) {
   const keepOrder = question.options.length === 2 || question.options[0] === 'der';
   const options = question.options.map((text, index) => ({ text, correct: index === question.answer }));
   const ordered = keepOrder ? options : shuffle(options);

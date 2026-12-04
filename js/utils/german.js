@@ -76,3 +76,35 @@ export function removeGapMarkers(text) {
 export function gapsIn(text) {
   return [...text.matchAll(GAP_PATTERN)].map((match) => match[1]);
 }
+
+const NUMBER_WORDS = {
+  null: '0', eins: '1', ein: '1', zwei: '2', drei: '3', vier: '4', fünf: '5', fuenf: '5', sechs: '6',
+  sieben: '7', acht: '8', neun: '9', zehn: '10', elf: '11', zwölf: '12', zwoelf: '12',
+};
+
+function spokenWords(text) {
+  return normalizeAnswer(text.replace(/[–—-]/g, ' ').replace(/[()]/g, ''))
+    .split(' ')
+    .filter(Boolean)
+    .map((word) => NUMBER_WORDS[word] ?? word);
+}
+
+/**
+ * Share (0–1) of the expected words that speech recognition heard.
+ * Word order is ignored; recognisers write numbers as digits, so number words count as digits.
+ */
+export function spokenMatch(expected, heard) {
+  const target = spokenWords(expected);
+  if (target.length === 0) return 0;
+  const pool = new Map();
+  for (const word of spokenWords(heard)) pool.set(word, (pool.get(word) ?? 0) + 1);
+  let hits = 0;
+  for (const word of target) {
+    const left = pool.get(word) ?? 0;
+    if (left > 0) {
+      hits += 1;
+      pool.set(word, left - 1);
+    }
+  }
+  return hits / target.length;
+}

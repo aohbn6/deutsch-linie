@@ -14,7 +14,7 @@ export const STRANDS = [
   {
     id: 'past',
     title: 'Vergangenheit erzählen',
-    sessions: ['a21-1', 'a21-2', 'a22-11', 'b11-1', 'b12-3'],
+    sessions: ['a21-1', 'a21-2', 'a22-10', 'a22-11', 'b11-1'],
   },
   {
     id: 'modality',

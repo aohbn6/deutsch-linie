@@ -235,6 +235,55 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Neuanfang mit 45",
+      "examPart": "Goethe B1 · Lesen Teil 1 (Blogtext)",
+      "textType": "Blog",
+      "text": "Nachdem ich zwanzig Jahre lang als Bankkauffrau gearbeitet hatte, traf ich mit 45 eine Entscheidung, die mein Leben veränderte: Ich kündigte und machte eine Ausbildung zur Tischlerin. Meine Familie war schockiert. Mein Vater hatte schon immer gesagt, dass ein sicherer Job das Wichtigste ist. Aber nachdem man meine Abteilung zum dritten Mal umstrukturiert hatte, hatte ich keine Freude mehr an der Arbeit. Die ersten Monate in der Werkstatt waren hart. Ich war die Älteste in der Berufsschule und verdiente plötzlich nur noch ein Drittel. Doch nachdem ich mein erstes eigenes Regal gebaut hatte, wusste ich: Es war die richtige Entscheidung. Heute habe ich eine kleine eigene Werkstatt.",
+      "questions": [
+        {
+          "prompt": "Die Autorin arbeitete zwanzig Jahre bei einer Bank.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Ihre Familie unterstützte die Entscheidung sofort.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "In der Ausbildung verdiente sie weniger als vorher.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Sie arbeitet heute wieder in einer Bank.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Wann wusste sie, dass ihre Entscheidung richtig war?",
+          "options": [
+            "nach dem ersten eigenen Regal",
+            "am ersten Tag",
+            "nach der Prüfung"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib einen kurzen Text über einen Wendepunkt in deinem Leben.",
       "points": [
@@ -323,6 +372,23 @@ export default [
           "english": "I believe that. Let us stay in touch!"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+      "task": "Präsentiere einen Wendepunkt in deinem Leben. Benutze Plusquamperfekt und nachdem.",
+      "points": [
+        "Wie war dein Leben vorher?",
+        "Was ist passiert?",
+        "Wie hast du dich entschieden?",
+        "Was hat sich danach verändert?"
+      ],
+      "phrases": [
+        "Ich möchte über … sprechen.",
+        "Nachdem ich … hatte, …",
+        "Das war ein Wendepunkt, weil …",
+        "Seitdem …"
+      ],
+      "modelAnswer": "Ich möchte über einen Wendepunkt in meinem Leben sprechen: meinen Umzug nach Deutschland. Vorher hatte ich in meiner Heimat studiert und bei meinen Eltern gewohnt. Nachdem ich mein Bachelorstudium abgeschlossen hatte, bekam ich die Zusage für einen Master in Deutschland. Die Entscheidung war nicht leicht, denn ich hatte noch nie allein gelebt. Nachdem ich die ersten schwierigen Monate überstanden hatte, wurde alles leichter. Seitdem bin ich viel selbstständiger geworden."
     },
     "quizzes": {
       "grammar": [
@@ -662,6 +728,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Wenn der Kollege ein Roboter ist",
+      "examPart": "Goethe B1 · Lesen Teil 2 (Zeitungsartikel)",
+      "textType": "Zeitungsartikel",
+      "text": "In den letzten zehn Jahren sind in deutschen Fabriken tausende Roboter eingeführt worden. Bei einem Autozulieferer in Niederbayern wurden zum Beispiel 2019 zwanzig Arbeitsplätze am Fließband abgeschafft. Entlassen wurde aber niemand. Stattdessen wurden die Mitarbeiter weitergebildet und kontrollieren heute die Maschinen. „Am Anfang hatten viele Angst“, berichtet der Betriebsrat. Gleichzeitig wurden neue Stellen für IT-Fachleute geschaffen, die allerdings kaum besetzt werden können. Der Fachkräftemangel ist inzwischen das größere Problem. Experten fordern deshalb, dass die Weiterbildung stärker vom Staat gefördert wird. Nur so kann die Digitalisierung für alle ein Gewinn werden.",
+      "questions": [
+        {
+          "prompt": "Was passierte 2019 bei dem Autozulieferer?",
+          "options": [
+            "Viele Mitarbeiter wurden entlassen.",
+            "Arbeitsplätze am Fließband wurden abgeschafft.",
+            "Die Fabrik wurde geschlossen."
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was machen die früheren Fließbandarbeiter heute?",
+          "options": [
+            "Sie kontrollieren die Maschinen.",
+            "Sie sind arbeitslos.",
+            "Sie arbeiten in der IT."
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Was ist laut Artikel inzwischen das größere Problem?",
+          "options": [
+            "die Angst vor Robotern",
+            "der Fachkräftemangel",
+            "zu viele IT-Fachleute"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was fordern die Experten?",
+          "options": [
+            "weniger Roboter",
+            "mehr staatliche Förderung der Weiterbildung",
+            "höhere Löhne"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib einen Bericht für die Firmenzeitung: Was hat sich in deiner Firma / an deiner Uni in den letzten Jahren verändert?",
       "points": [
@@ -751,6 +861,23 @@ export default [
           "english": "Typical! We should talk to the union about that."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+      "task": "Präsentiere, wie sich die Arbeit in deinem Beruf in den letzten Jahren verändert hat. Benutze das Passiv im Präteritum oder Perfekt.",
+      "points": [
+        "Wie wurde früher gearbeitet?",
+        "Was ist eingeführt worden?",
+        "Vorteile und Nachteile",
+        "Deine Meinung"
+      ],
+      "phrases": [
+        "Früher wurde … mit der Hand gemacht.",
+        "Inzwischen ist … eingeführt worden.",
+        "Ein Vorteil ist, dass …",
+        "Meiner Meinung nach …"
+      ],
+      "modelAnswer": "Ich möchte zeigen, wie sich die Arbeit von Ingenieuren verändert hat. Früher wurden Bauteile auf Papier gezeichnet und Prototypen wurden immer gebaut und getestet. Inzwischen sind fast überall Simulationsprogramme eingeführt worden. Viele Tests werden heute nur noch am Computer gemacht. Ein Vorteil ist, dass viel Zeit und Geld gespart wird. Ein Nachteil ist, dass man ständig neue Programme lernen muss. Meiner Meinung nach ist die Digitalisierung trotzdem eine große Chance."
     },
     "quizzes": {
       "grammar": [
@@ -1075,6 +1202,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Ich hätte es fast geteilt",
+      "examPart": "Goethe B1 · Lesen Teil 1 (Blogtext)",
+      "textType": "Blog",
+      "text": "Letzte Woche sah ich in einer Gruppe einen Beitrag mit der Schlagzeile: „Ab Januar wird das Bargeld abgeschafft!“ Ich war so empört, dass ich den Beitrag fast sofort weitergeleitet hätte. Zum Glück fragte mich meine Tochter, woher die Information kam. Es gab keine Quelle, nur ein unscharfes Foto. Ich suchte auf seriösen Nachrichtenseiten und fand nichts – die Meldung war erfunden. Hätte ich sie geteilt, hätten vielleicht hunderte Menschen die Falschmeldung geglaubt. Seitdem überprüfe ich jede Nachricht, bevor ich sie verbreite. Mein Rat: Wenn eine Meldung zu unglaublich klingt, um wahr zu sein, ist sie es oft auch nicht.",
+      "questions": [
+        {
+          "prompt": "Die Autorin hat den Beitrag an viele Freunde geschickt.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Ihre Tochter fragte nach der Quelle.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Auf seriösen Nachrichtenseiten stand dieselbe Meldung.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Die Autorin prüft jetzt Nachrichten, bevor sie sie teilt.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Erzähl von einer Situation, in der du etwas anders hättest machen sollen.",
       "points": [
@@ -1163,6 +1330,23 @@ export default [
           "english": "Stop moaning and call!"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 3 (über ein Thema sprechen)",
+      "task": "Erzähl von einer Situation, in der du etwas anders hättest machen sollen. Benutze Konjunktiv II der Vergangenheit.",
+      "points": [
+        "Was ist passiert?",
+        "Was hast du gemacht?",
+        "Was hättest du besser machen können?",
+        "Was hast du daraus gelernt?"
+      ],
+      "phrases": [
+        "Damals habe ich …",
+        "Ich hätte lieber … sollen.",
+        "Wenn ich … hätte, wäre …",
+        "Daraus habe ich gelernt, dass …"
+      ],
+      "modelAnswer": "Vor zwei Jahren habe ich online eine günstige Kamera gekauft. Der Preis war sehr niedrig, aber ich habe mir die Bewertungen nicht angesehen. Die Kamera ist nie angekommen, und der Shop war plötzlich verschwunden. Ich hätte vorher die Bewertungen lesen sollen. Wenn ich mit Kreditkarte bezahlt hätte, hätte ich mein Geld vielleicht zurückbekommen. Ich wäre auch nicht so enttäuscht gewesen, wenn ich bei einem bekannten Händler gekauft hätte. Seitdem bin ich viel vorsichtiger."
     },
     "quizzes": {
       "grammar": [
@@ -1503,6 +1687,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "So werden wir 2050 wohnen",
+      "examPart": "Goethe B1 · Lesen Teil 2 (Zeitungsartikel)",
+      "textType": "Zeitungsartikel",
+      "text": "Wie werden wir in Zukunft wohnen? Zukunftsforscher sind sich einig: Die Wohnungen werden kleiner, aber intelligenter sein. Licht, Heizung und Haushaltsgeräte werden per App gesteuert werden, und der Kühlschrank wird selbst Milch bestellen. In den Städten wird es wohl noch weniger bezahlbaren Wohnraum geben, weil immer mehr Menschen vom Land wegziehen. Deshalb werden gemeinschaftliche Wohnformen wichtiger werden, etwa Mehrgenerationenhäuser, in denen junge Familien und Senioren sich gegenseitig helfen. Nicht alle Prognosen werden aber eintreffen. „Vor dreißig Jahren dachte man, wir würden heute in fliegenden Autos sitzen“, sagt die Forscherin Dr. Maier. „Die Zukunft wird uns sicher überraschen.“",
+      "questions": [
+        {
+          "prompt": "Wie werden die Wohnungen laut Forschern sein?",
+          "options": [
+            "größer und billiger",
+            "kleiner und intelligenter",
+            "genauso wie heute"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Warum wird es in Städten weniger bezahlbaren Wohnraum geben?",
+          "options": [
+            "weil mehr Menschen in die Stadt ziehen",
+            "weil weniger gebaut wird",
+            "weil die Häuser zu alt sind"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Was ist ein Mehrgenerationenhaus?",
+          "options": [
+            "ein Haus nur für Senioren",
+            "ein Haus, in dem Jung und Alt sich helfen",
+            "ein sehr altes Haus"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was meint Dr. Maier?",
+          "options": [
+            "Alle Prognosen werden eintreffen.",
+            "Die Zukunft ist schwer vorherzusagen.",
+            "Es wird bald fliegende Autos geben."
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Wie wirst du in zehn Jahren leben? Schreib einen Text über deine Zukunftspläne und Vermutungen.",
       "points": [
@@ -1592,6 +1820,23 @@ export default [
           "english": "And if not, we will send him the slides."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+      "task": "Präsentiere deine Prognose: Wie wirst du in zehn Jahren wohnen und arbeiten? Benutze Futur I und Vermutungen.",
+      "points": [
+        "Wo wirst du wohnen?",
+        "Wie wird deine Wohnung aussehen?",
+        "Wie wirst du arbeiten?",
+        "Was ist unsicher?"
+      ],
+      "phrases": [
+        "In zehn Jahren werde ich …",
+        "Ich vermute, dass …",
+        "Wahrscheinlich wird …",
+        "Es kann sein, dass …"
+      ],
+      "modelAnswer": "In zehn Jahren werde ich wahrscheinlich in einer mittelgroßen Stadt in Deutschland wohnen. Ich vermute, dass ich eine kleine Wohnung mit vielen intelligenten Geräten haben werde. Die Heizung wird sich wohl automatisch an mein Leben anpassen. Beruflich werde ich hoffentlich in einem internationalen Team arbeiten. Vielleicht werde ich zwei Tage pro Woche im Homeoffice sein. Es kann aber auch sein, dass alles ganz anders kommt. Das Leben wird mich bestimmt überraschen."
     },
     "quizzes": {
       "grammar": [
@@ -1931,6 +2176,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Tricks im Supermarkt",
+      "examPart": "Goethe B1 · Lesen Teil 2 (Zeitungsartikel)",
+      "textType": "Verbraucherartikel",
+      "text": "Frisches Obst direkt am Eingang, leise Musik und warmes Licht – nichts davon ist Zufall. Supermärkte wollen, dass Kunden möglichst lange bleiben und mehr kaufen. Teure Markenprodukte stehen meistens auf Augenhöhe, günstige Eigenmarken findet man weiter unten. An der Kasse warten kleine Süßigkeiten auf Kinder und gelangweilte Erwachsene: der klassische Impulskauf. Auch große Rabattschilder mit roter Farbe verführen uns, obwohl der Preisvorteil oft gering ist. Verbraucherschützer raten deshalb: Schreiben Sie vorher einen Einkaufszettel und gehen Sie nicht hungrig einkaufen. Wer so einkauft, kann pro Monat leicht 50 Euro sparen.",
+      "questions": [
+        {
+          "prompt": "Die Musik im Supermarkt wird zufällig ausgewählt.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Günstige Produkte stehen oft weiter unten im Regal.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Rabattschilder bedeuten immer einen großen Preisvorteil.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Man sollte mit einem Einkaufszettel einkaufen gehen.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib einen Werbetext für ein Produkt oder ein Café (echt oder erfunden) – und danach einen Satz, was du von Werbung hältst.",
       "points": [
@@ -2019,6 +2304,23 @@ export default [
           "english": "No problem. I just need your signature."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 3 (über ein Thema sprechen)",
+      "task": "Beschreib eine Werbung, die dir gefällt oder nicht gefällt. Benutze Adjektive ohne Artikel.",
+      "points": [
+        "Für welches Produkt ist die Werbung?",
+        "Was sieht und hört man?",
+        "Wer ist die Zielgruppe?",
+        "Wirkt sie bei dir?"
+      ],
+      "phrases": [
+        "Man sieht glückliche Menschen …",
+        "Mit frischem … und warmem …",
+        "Die Zielgruppe sind …",
+        "Mich überzeugt sie (nicht), weil …"
+      ],
+      "modelAnswer": "Ich möchte eine Werbung für Kaffee beschreiben. Man sieht junge Leute in einer gemütlichen Küche mit warmem Licht. Im Hintergrund hört man ruhige Musik. Am Ende sagt eine Stimme: „Echter Genuss aus frischen Bohnen.“ Die Zielgruppe sind wahrscheinlich Menschen, die viel arbeiten und eine kurze Pause brauchen. Mich überzeugt die Werbung aber nicht, weil sie keine konkreten Informationen gibt. Gute Qualität erkennt man nicht an schönen Bildern."
     },
     "quizzes": {
       "grammar": [
@@ -2358,6 +2660,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Notaufnahme oder Bereitschaftsdienst?",
+      "examPart": "Goethe B1 · Lesen Teil 5 (Hinweise und Regeln)",
+      "textType": "Patienteninformation",
+      "text": "Die Notaufnahme ist für lebensbedrohliche Notfälle da, zum Beispiel bei starken Brustschmerzen oder nach schweren Unfällen. Wegen der vielen Patienten mit leichten Beschwerden müssen echte Notfälle aber oft lange warten. Außerhalb der Sprechzeiten Ihres Hausarztes erreichen Sie deshalb den ärztlichen Bereitschaftsdienst unter der Nummer 116 117. Dieser hilft bei Fieber, Erkältungen oder Rückenschmerzen, auch während der Nacht und am Wochenende. Bei Bedarf kommt ein Arzt auch zu Ihnen nach Hause. Innerhalb der Sprechzeiten wenden Sie sich bitte immer zuerst an Ihre Hausarztpraxis. Bei Lebensgefahr wählen Sie trotz allem sofort 112.",
+      "questions": [
+        {
+          "prompt": "Wofür ist die Notaufnahme gedacht?",
+          "options": [
+            "für leichte Erkältungen",
+            "für lebensbedrohliche Notfälle",
+            "für Rezepte"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Wann ruft man die 116 117 an?",
+          "options": [
+            "bei Lebensgefahr",
+            "außerhalb der Sprechzeiten des Hausarztes",
+            "nur am Vormittag"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was macht der Bereitschaftsdienst manchmal?",
+          "options": [
+            "Er kommt nach Hause.",
+            "Er schickt einen Krankenwagen.",
+            "Er gibt telefonisch Medikamente."
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Wen kontaktiert man während der Sprechzeiten zuerst?",
+          "options": [
+            "die Notaufnahme",
+            "den Hausarzt",
+            "die 112"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Vergleiche das Gesundheitssystem in Deutschland mit dem System in deinem Heimatland (Forumsbeitrag).",
       "points": [
@@ -2446,6 +2792,23 @@ export default [
           "english": "Thank you. May I drink something while I wait?"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+      "task": "Vergleiche das Gesundheitssystem in Deutschland mit dem in einem anderen Land. Benutze Präpositionen mit Genitiv.",
+      "points": [
+        "Wie ist man versichert?",
+        "Wie bekommt man einen Termin?",
+        "Was ist besser oder schlechter?",
+        "Deine Meinung"
+      ],
+      "phrases": [
+        "Innerhalb Deutschlands …",
+        "Wegen der langen Wartezeiten …",
+        "Trotz der hohen Kosten …",
+        "Statt eines Hausarztes …"
+      ],
+      "modelAnswer": "Ich möchte das deutsche Gesundheitssystem mit dem System in Spanien vergleichen. In Deutschland muss jeder eine Krankenversicherung haben, entweder gesetzlich oder privat. Wegen der hohen Beiträge ist das ziemlich teuer. Trotz der Kosten muss man oft wochenlang auf einen Facharzttermin warten. In Spanien ist die Behandlung im öffentlichen System kostenlos, aber auch dort gibt es lange Wartezeiten. Innerhalb weniger Stunden bekommt man in Deutschland aber meistens einen Termin beim Hausarzt. Meiner Meinung nach haben beide Systeme Vor- und Nachteile."
     },
     "quizzes": {
       "grammar": [
@@ -2781,6 +3144,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Forum: Studium oder Ausbildung?",
+      "examPart": "Goethe B1 · Lesen Teil 4 (Meinungen)",
+      "textType": "Forum",
+      "text": "Lukas: Ich habe sowohl eine Ausbildung als auch ein Studium gemacht. Die Ausbildung war praktischer, das Studium dagegen hat mir mehr Theorie gegeben. Beides war wichtig. Selin: In Deutschland entscheidet die Schule viel zu früh über den Bildungsweg. Entweder man kommt nach der vierten Klasse aufs Gymnasium oder man hat es später viel schwerer. Das ist keine Chancengleichheit. Paul: Ich halte nichts davon, dass alle studieren sollen. Handwerker werden dringend gebraucht und verdienen inzwischen nicht nur gut, sondern sind auch selbstständig. Weder meine Eltern noch meine Lehrer haben mir das damals gesagt. Ich habe zum Glück trotzdem den richtigen Weg gefunden.",
+      "questions": [
+        {
+          "prompt": "Lukas hat nur ein Studium gemacht.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Selin kritisiert, dass die Entscheidung über den Bildungsweg früh fällt.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Paul findet, dass alle studieren sollten.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Pauls Eltern haben ihm geraten, Handwerker zu werden.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Welche Vorteile und Nachteile haben ein Studium und eine Ausbildung? Schreib einen kurzen Erörterungstext.",
       "points": [
@@ -2870,6 +3273,23 @@ export default [
           "english": "Okay, I will go to the careers advice service."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+      "task": "Präsentiere das Schulsystem in deinem Heimatland und vergleiche es mit Deutschland. Benutze zweiteilige Konnektoren.",
+      "points": [
+        "Wie lange geht man zur Schule?",
+        "Welche Bildungswege gibt es?",
+        "Was kostet ein Studium?",
+        "Was findest du besser?"
+      ],
+      "phrases": [
+        "Sowohl … als auch …",
+        "Entweder … oder …",
+        "Nicht nur …, sondern auch …",
+        "Weder … noch …"
+      ],
+      "modelAnswer": "In meinem Heimatland gehen die Kinder zwölf Jahre zur Schule. Danach können sie entweder studieren oder eine Berufsschule besuchen. Anders als in Deutschland lernen die Kinder nicht nur bis zur vierten, sondern bis zur neunten Klasse zusammen. An staatlichen Universitäten zahlt man weder Studiengebühren noch Prüfungsgebühren. Sowohl in Deutschland als auch in meiner Heimat ist ein Studium also relativ günstig. Ich finde das gemeinsame Lernen bis zum Abschluss besser."
     },
     "quizzes": {
       "grammar": [
@@ -3204,6 +3624,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Was können Städte gegen Hitze tun?",
+      "examPart": "Goethe B1 · Lesen Teil 2 (Zeitungsartikel)",
+      "textType": "Zeitungsartikel",
+      "text": "Die Sommer in Deutschland werden immer heißer. In Großstädten ist es oft bis zu zehn Grad wärmer als im Umland. Experten sagen, dass die Städte schnell angepasst werden müssen. Mehr Bäume sollen gepflanzt und Dächer begrünt werden. Asphaltflächen könnten durch helle Materialien ersetzt werden, die weniger Wärme speichern. Wichtig ist auch das Wasser: Bei Starkregen muss es aufgenommen werden können, statt die Keller zu überschwemmen. Diese Idee wird „Schwammstadt“ genannt. Kopenhagen und Wien gelten als Vorbilder. Die Kosten sind allerdings hoch, und viele Maßnahmen können erst in Jahrzehnten wirken. Deshalb darf nicht länger gewartet werden, sagen die Forscher.",
+      "questions": [
+        {
+          "prompt": "Wie viel wärmer kann es in der Stadt sein?",
+          "options": [
+            "bis zu zwei Grad",
+            "bis zu zehn Grad",
+            "bis zu zwanzig Grad"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was soll mit Dächern passieren?",
+          "options": [
+            "Sie sollen begrünt werden.",
+            "Sie sollen schwarz gestrichen werden.",
+            "Sie sollen abgerissen werden."
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Was bedeutet „Schwammstadt“?",
+          "options": [
+            "eine Stadt, die Regenwasser aufnimmt",
+            "eine Stadt ohne Bäume",
+            "eine sehr saubere Stadt"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Was ist ein Problem der Maßnahmen?",
+          "options": [
+            "Sie sind zu billig.",
+            "Sie sind teuer und wirken langsam.",
+            "Niemand will sie."
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib einen Leserbrief an eine Zeitung: Was muss in deiner Stadt für den Klimaschutz getan werden?",
       "points": [
@@ -3293,6 +3757,23 @@ export default [
           "english": "Agreed. Let us propose a vote."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 3 (über ein Thema sprechen)",
+      "task": "Was muss gegen den Klimawandel getan werden? Nenne Maßnahmen mit Passiv und Modalverben.",
+      "points": [
+        "Was muss im Verkehr geändert werden?",
+        "Was kann zu Hause gemacht werden?",
+        "Was sollte die Politik tun?",
+        "Was ist realistisch?"
+      ],
+      "phrases": [
+        "Es muss mehr … gebaut werden.",
+        "… kann leicht ersetzt werden.",
+        "… sollte stärker gefördert werden.",
+        "Ich glaube, dass … nicht umgesetzt werden kann."
+      ],
+      "modelAnswer": "Meiner Meinung nach muss vor allem im Verkehr viel verändert werden. Es müssen mehr Radwege gebaut werden, und der öffentliche Nahverkehr sollte billiger gemacht werden. Zu Hause kann auch einiges getan werden: Alte Heizungen können durch Wärmepumpen ersetzt werden, und Strom kann gespart werden. Die erneuerbaren Energien sollten von der Politik noch stärker gefördert werden. Ich glaube allerdings, dass nicht alles sofort umgesetzt werden kann, weil es sehr teuer ist."
     },
     "quizzes": {
       "grammar": [
@@ -3628,6 +4109,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Helfen, wo Hilfe gebraucht wird",
+      "examPart": "Goethe B1 · Lesen Teil 1 (Blogtext)",
+      "textType": "Porträt",
+      "text": "Wer samstags um acht Uhr an der Tafel in Giesing vorbeikommt, sieht schon eine lange Schlange. Hier bekommen bedürftige Menschen Lebensmittel, die Supermärkte sonst wegwerfen würden. Organisiert wird alles von Ehrenamtlichen. Eine von ihnen ist Ingrid, 71. „Das, was mich am meisten motiviert, ist die Dankbarkeit der Menschen“, sagt sie. Seit ihrer Rente engagiert sie sich jede Woche. Wer mitmachen möchte, muss nicht viel Zeit haben: Schon zwei Stunden im Monat helfen. Besonders gesucht werden Menschen mit Führerschein, die die Lebensmittel abholen. Alles, was übrig bleibt, wird an ein Obdachlosenheim gespendet. Nichts landet im Müll.",
+      "questions": [
+        {
+          "prompt": "Die Lebensmittel der Tafel kommen von Supermärkten.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Ingrid wird für ihre Arbeit bezahlt.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Man muss jede Woche mehrere Stunden Zeit haben, um mitzumachen.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Übrige Lebensmittel werden an ein Obdachlosenheim gegeben.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Du möchtest dich ehrenamtlich engagieren. Schreib an eine Organisation (z. B. Tafel, Sportverein, Hausaufgabenhilfe).",
       "points": [
@@ -3717,6 +4238,23 @@ export default [
           "english": "Perfect! The best thing you can bring is cake!"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+      "task": "Präsentiere ein Ehrenamt, das du interessant findest. Benutze Relativsätze mit wo, was und wer.",
+      "points": [
+        "Was ist das für ein Ehrenamt?",
+        "Wo und wie hilft man?",
+        "Was gefällt dir daran?",
+        "Wer könnte mitmachen?"
+      ],
+      "phrases": [
+        "Ein Ehrenamt, das mich interessiert, …",
+        "Dort, wo …",
+        "Alles, was …",
+        "Wer …, der …"
+      ],
+      "modelAnswer": "Ein Ehrenamt, das mich sehr interessiert, ist die Hausaufgabenhilfe für Kinder. In meinem Viertel gibt es ein Jugendzentrum, wo Studierende Schülern bei Mathe und Physik helfen. Alles, was man braucht, ist ein bisschen Geduld und zwei Stunden Zeit pro Woche. Besonders gefällt mir, dass man direkt sieht, wie die Kinder Fortschritte machen. Wer gut erklären kann, der sollte unbedingt mitmachen. Das ist etwas, was ich im nächsten Semester ausprobieren möchte."
     },
     "quizzes": {
       "grammar": [
@@ -4047,6 +4585,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Andere Länder, andere Sitten",
+      "examPart": "Goethe B1 · Lesen Teil 1 (Blogtext)",
+      "textType": "Blog",
+      "text": "Als ich vor drei Jahren nach Deutschland kam, erlebte ich meinen ersten Kulturschock im Treppenhaus. Ich hörte meine Nachbarin sagen: „Sie sind diese Woche mit dem Putzen dran.“ Ich wusste nicht, dass Mieter das Treppenhaus selbst putzen! Auch die Direktheit der Deutschen überraschte mich. Mein Chef ließ mich am ersten Tag meinen Bericht dreimal korrigieren und sagte ganz offen, was ihm nicht gefiel. Zuerst war ich gekränkt, später verstand ich: Das ist nicht unhöflich, sondern ehrlich. Inzwischen habe ich mich angepasst. Nur eine Gewohnheit lasse ich mir nicht nehmen: Wenn Freunde zu Besuch kommen, koche ich viel zu viel – wie zu Hause.",
+      "questions": [
+        {
+          "prompt": "Die Autorin wusste schon, dass Mieter das Treppenhaus putzen.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Der Chef ließ sie den Bericht mehrmals korrigieren.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Sie findet die Direktheit heute unhöflich.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Sie kocht für Gäste immer noch sehr viel.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib über einen Kulturschock oder ein Missverständnis, das du erlebt hast.",
       "points": [
@@ -4135,6 +4713,23 @@ export default [
           "english": "Exactly. And please leave the sides a bit longer."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+      "task": "Präsentiere ein interkulturelles Missverständnis, das du erlebt hast. Benutze lassen und sehen/hören + Infinitiv.",
+      "points": [
+        "Wo und wann war das?",
+        "Was ist passiert?",
+        "Warum gab es ein Missverständnis?",
+        "Was hast du gelernt?"
+      ],
+      "phrases": [
+        "Ich sah / hörte jemanden … sagen.",
+        "Ich ließ mir … erklären.",
+        "In meiner Kultur ist es üblich, …",
+        "Seitdem …"
+      ],
+      "modelAnswer": "Bei meiner ersten Einladung zum Abendessen in Deutschland hörte ich die Gastgeberin sagen: „Komm doch um sieben.“ In meiner Kultur ist es üblich, etwas später zu kommen, also klingelte ich um halb acht. Ich sah alle schon am Tisch sitzen und essen! Später ließ ich mir von einer Kollegin erklären, dass Pünktlichkeit bei Einladungen hier sehr wichtig ist. Das Missverständnis war mir sehr peinlich. Seitdem komme ich immer pünktlich und lasse mich nicht mehr überraschen."
     },
     "quizzes": {
       "grammar": [
@@ -4475,6 +5070,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Kündigung leicht gemacht?",
+      "examPart": "Goethe B1 · Lesen Teil 5 (Hinweise und Regeln)",
+      "textType": "Vertragsbedingungen",
+      "text": "Sie möchten Ihren Vertrag beenden? Bitte beachten Sie folgende Regeln. Die Kündigung muss schriftlich erfolgen, per Brief oder über das Kündigungsformular auf unserer Webseite. Eine Kündigung per Telefon ist nicht möglich. Die Kündigungsfrist beträgt einen Monat zum Monatsende. Nach Eingang Ihrer Kündigung erhalten Sie innerhalb von fünf Werktagen eine Bestätigung. Erhalten Sie keine Bestätigung, nehmen Sie bitte Kontakt mit unserem Kundenservice auf. Bei einem Umzug ins Ausland haben Sie ein Sonderkündigungsrecht; legen Sie in diesem Fall bitte eine Bescheinigung über die Abmeldung vor. Gegen eine Entscheidung des Unternehmens können Sie innerhalb von vier Wochen Widerspruch einlegen.",
+      "questions": [
+        {
+          "prompt": "Wie kann man kündigen?",
+          "options": [
+            "nur telefonisch",
+            "schriftlich, per Brief oder Formular",
+            "persönlich im Geschäft"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Wie lang ist die Kündigungsfrist?",
+          "options": [
+            "eine Woche",
+            "ein Monat zum Monatsende",
+            "drei Monate"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was soll man tun, wenn keine Bestätigung kommt?",
+          "options": [
+            "noch einmal kündigen",
+            "den Kundenservice kontaktieren",
+            "nichts"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was braucht man für eine Sonderkündigung bei Umzug ins Ausland?",
+          "options": [
+            "eine Abmeldebescheinigung",
+            "einen neuen Mietvertrag",
+            "ein Flugticket"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib eine formelle Kündigung (Handyvertrag, Fitnessstudio oder Zeitungsabo).",
       "points": [
@@ -4564,6 +5203,23 @@ export default [
           "english": "Great. And if you refuse, can I lodge an objection?"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 3 (über ein Thema sprechen)",
+      "task": "Du rufst bei deiner Versicherung an, weil du kündigen willst. Benutze Nomen-Verb-Verbindungen.",
+      "points": [
+        "Grund für den Anruf",
+        "Frist und Termin",
+        "Welche Unterlagen?",
+        "Bitte um Bestätigung"
+      ],
+      "phrases": [
+        "Ich möchte eine Kündigung einreichen.",
+        "Ich habe eine Frage zur Frist.",
+        "Ich möchte Bescheid geben, dass …",
+        "Könnten Sie mir eine Bestätigung zukommen lassen?"
+      ],
+      "modelAnswer": "Guten Tag, mein Name ist Novak, meine Vertragsnummer ist 4-5-7-1. Ich ziehe nächsten Monat ins Ausland und möchte deshalb meine Haftpflichtversicherung kündigen. Ich habe gelesen, dass ich in diesem Fall ein Sonderkündigungsrecht habe. Können Sie mir bitte Auskunft geben, welche Unterlagen ich einreichen muss? Die Abmeldebescheinigung kann ich Ihnen per E-Mail zur Verfügung stellen. Könnten Sie mir außerdem eine schriftliche Bestätigung der Kündigung schicken? Vielen Dank."
     },
     "quizzes": {
       "grammar": [
@@ -4900,6 +5556,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Forum: Sollten Handys an Schulen verboten werden?",
+      "examPart": "Goethe B1 · Lesen Teil 4 (Meinungen)",
+      "textType": "Forum",
+      "text": "Frau Albers (Lehrerin): Obwohl ich Technik im Unterricht gut finde, bin ich für ein Handyverbot in den Pausen. Die Kinder spielen sonst nicht mehr miteinander. Herr Okafor (Vater): Mein Sohn fährt jeden Tag eine Stunde mit dem Bus. Falls etwas passiert, muss er mich erreichen können. Ein komplettes Verbot lehne ich deshalb ab. Mia (16): Viele Lehrer sagen, das Handy lenkt ab. Trotzdem benutzen wir es ständig für Vokabeln oder Recherche. Man sollte lernen, vernünftig damit umzugehen, sodass ein Verbot gar nicht nötig ist. Herr Brandt (Schulleiter): Seit wir die Handys im Schrank lassen, gibt es weniger Streit. Die Noten sind allerdings nicht besser geworden.",
+      "questions": [
+        {
+          "prompt": "Frau Albers ist gegen Technik im Unterricht.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Herr Okafor möchte, dass sein Sohn das Handy dabeihat.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Mia findet ein Verbot notwendig.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Laut Herrn Brandt sind die Noten besser geworden.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib einen Diskussionsbeitrag (Forum): „Sollte das Homeoffice für alle Büroangestellten erlaubt sein?“",
       "points": [
@@ -4990,6 +5686,23 @@ export default [
           "english": "Hmm. I might agree to that."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 3 (über ein Thema sprechen)",
+      "task": "Diskutiere: Sollte das Homeoffice ein Recht für alle sein? Wäge Pro und Contra ab mit obwohl, trotzdem, falls und sodass.",
+      "points": [
+        "Vorteile",
+        "Nachteile",
+        "Was sagst du zu Gegenargumenten?",
+        "Dein Fazit"
+      ],
+      "phrases": [
+        "Ein wichtiges Argument dafür ist …",
+        "Obwohl …, …",
+        "Falls …, …",
+        "Ich komme zu dem Schluss, dass …"
+      ],
+      "modelAnswer": "Ein wichtiges Argument für das Homeoffice ist, dass man Zeit spart, weil man nicht pendeln muss. Viele können sich besser konzentrieren, sodass sie produktiver sind. Obwohl das stimmt, fehlt im Homeoffice oft der Kontakt zu Kollegen. Manche fühlen sich einsam. Trotzdem finde ich, dass man die Wahl haben sollte. Falls ein Job nur vor Ort funktioniert, zum Beispiel im Krankenhaus, ist ein Recht natürlich unmöglich. Ich komme zu dem Schluss, dass eine Mischung aus Büro und Homeoffice am besten ist."
     },
     "quizzes": {
       "grammar": [

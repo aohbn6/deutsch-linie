@@ -3,7 +3,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { emptyProgress, mergeProgress, sameProgress } from '../js/services/progress-merge.js';
+import { emptyProgress, mergeProgress, normalizeProgress, sameProgress } from '../js/services/progress-merge.js';
 
 const state = (overrides) => ({ ...emptyProgress(), ...overrides });
 
@@ -84,4 +84,15 @@ test('the device speed setting is never taken from the other copy', () => {
 test('first-version drafts (plain strings) are understood', () => {
   const merged = mergeProgress(state({ drafts: { 'a21-1': 'Hallo' } }), state());
   assert.equal(merged.drafts['a21-1'].text, 'Hallo');
+});
+
+test('Modultest results keep the best score and a pass is never lost', () => {
+  const local = { tests: { a21: { best: 72, passed: true } }, updatedAt: 1 };
+  const remote = { tests: { a21: { best: 81, passed: false }, a22: { best: 40, passed: false } }, updatedAt: 2 };
+  const merged = mergeProgress(local, remote);
+  assert.deepEqual(merged.tests, { a21: { best: 81, passed: true }, a22: { best: 40, passed: false } });
+});
+
+test('older saved progress without tests gets an empty test record', () => {
+  assert.deepEqual(normalizeProgress({ sessions: {} }).tests, {});
 });

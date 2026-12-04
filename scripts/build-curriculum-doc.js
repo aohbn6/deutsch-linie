@@ -15,8 +15,10 @@ const OUTPUT = fileURLToPath(new URL('../docs/CURRICULUM.md', import.meta.url));
 const STEP_PURPOSE = {
   vocabulary: 'Pre-teach the key words of the topic so the input is understandable.',
   listening: 'Meet the topic and the new grammar in a meaningful text (input before output).',
+  reading: 'Read an exam-style text (Goethe Lesen part) and answer comprehension questions.',
   grammar: 'Make the form explicit: rule, paradigm, examples, controlled practice.',
   dialogue: 'Use the language in a model interaction: gap-fill, then role-play.',
+  speaking: 'Repeat model sentences (checked by speech recognition), then record an exam-style speaking task.',
   writing: 'Produce a free text for a real purpose, with a checklist and a model text.',
   quiz: 'Check vocabulary, grammar and comprehension; review mistakes.',
   games: 'Consolidate vocabulary, gender and word order through retrieval practice.',
@@ -88,9 +90,9 @@ const document = `# Lehrplan · Deutsch Linie A2.1 → B1.2
 1. **GER-Ausrichtung.** The course covers CEFR levels A2 and B1, each split into two half-levels (A2.1, A2.2, B1.1, B1.2) of 12 sessions.
 2. **Kann-Beschreibungen.** Every session states three learning objectives as can-do statements ("Ich kann …").
 3. **Spiralprogression.** Each grammar area is introduced once and revisited later at a higher level (see section 5). Every session names the sessions it builds on.
-4. **Input vor Output.** Each session runs through the same seven-part cycle, from pre-taught vocabulary and comprehension to free production and review (section 3).
+4. **Input vor Output.** Each session runs through the same nine-part cycle, from pre-taught vocabulary and comprehension (listening and reading) to free production (speaking and writing) and review (section 3).
 5. **Produktiv und rezeptiv.** Structures marked *rezeptiv* go beyond B1; learners should recognise and understand them, while the exercises are optional extension.
-6. **Prüfungsbezug.** Every writing or speaking task is modelled on a part of the Goethe/ÖSD A2 or B1 exam. The last session of each level is a checkpoint (★ Modulabschluss).
+6. **Prüfungsbezug.** Every writing or speaking task is modelled on a part of the Goethe/ÖSD A2 or B1 exam. The last session of each level is a checkpoint (★ Modulabschluss), followed by a Modultest: a mock exam with vocabulary, grammar, reading and listening drawn from all twelve sessions (pass mark 60 %, as in the Goethe exams).
 
 Placement of grammar topics: ${cefrDistribution()}.
 

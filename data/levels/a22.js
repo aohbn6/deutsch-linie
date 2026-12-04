@@ -253,6 +253,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Abendkurse an der Volkshochschule",
+      "examPart": "Goethe A2 · Lesen Teil 4 (Anzeigen)",
+      "textType": "Kursprogramm",
+      "text": "Sie möchten sich auf eine Prüfung vorbereiten oder einfach etwas Neues lernen? Die Volkshochschule bietet im Herbst über 200 Kurse an. Unser Deutschkurs B1 bereitet Sie gezielt auf die Goethe-Prüfung vor. Er findet montags und mittwochs von 18 bis 21 Uhr statt. Wer an einem Computerkurs teilnehmen möchte, kann zwischen Word, Excel und einem Kurs für Anfänger wählen. Neu ist unser Kurs „Erste Hilfe für Eltern“: Hier lernen Sie, wie Sie sich bei einem Unfall richtig um Ihr Kind kümmern. Bitte melden Sie sich bis zum 15. September an. Wer zu spät kommt, muss leider oft auf einen freien Platz warten. Ermäßigung gibt es für Studierende und Arbeitslose.",
+      "questions": [
+        {
+          "prompt": "Der Deutschkurs bereitet auf eine Prüfung vor.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Der Deutschkurs findet am Wochenende statt.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Im Kurs „Erste Hilfe für Eltern“ lernt man, wie man sich um ein Kind kümmert.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Studierende bezahlen den vollen Preis.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib eine E-Mail an eine Sprachschule. Du möchtest an einem Prüfungsvorbereitungskurs teilnehmen.",
       "points": [
@@ -338,6 +378,23 @@ export default [
           "english": "Exactly. Let us talk about something else – pizza?"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 2 (über sich erzählen)",
+      "task": "Erzähl, wie du Deutsch lernst und worauf du dich gerade vorbereitest.",
+      "points": [
+        "Worauf bereitest du dich vor?",
+        "Woran nimmst du teil (Kurs, App …)?",
+        "Worüber sprichst du gern auf Deutsch?",
+        "Worauf freust du dich?"
+      ],
+      "phrases": [
+        "Ich bereite mich auf … vor.",
+        "Ich nehme an … teil.",
+        "Ich spreche gern über …",
+        "Darauf freue ich mich sehr."
+      ],
+      "modelAnswer": "Zurzeit bereite ich mich auf die B1-Prüfung vor. Zweimal pro Woche nehme ich an einem Abendkurs teil, und jeden Tag lerne ich zwanzig Minuten mit einer App. Im Kurs sprechen wir oft über aktuelle Themen. Am liebsten spreche ich über Technik und Reisen, darüber kann ich lange reden. Manchmal ärgere ich mich über die Artikel, aber ich werde besser. Ich freue mich auf das Zertifikat, denn damit kann ich mich leichter um eine Stelle bewerben."
     },
     "quizzes": {
       "grammar": [
@@ -671,6 +728,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Familie heute: Zahlen und Fakten",
+      "examPart": "Goethe A2 · Lesen Teil 1 (Zeitungstext)",
+      "textType": "Zeitungsartikel",
+      "text": "Wie leben Familien in Deutschland heute? Laut einer Studie des Statistischen Bundesamts lebt fast jedes vierte Kind nicht bei beiden Eltern. Die Zahl der Alleinerziehenden steigt seit Jahren. Meistens sind es Mütter. Auch Patchworkfamilien sind heute ganz normal: Die Kinder des neuen Partners wohnen mit den eigenen Kindern zusammen. Wichtig bleibt für viele Familien die Hilfe der Großeltern. Die Hälfte der Großeltern kümmert sich mindestens einmal pro Woche um die Enkel. Interessant ist auch das Alter der Eltern: Das Durchschnittsalter einer Mutter bei der Geburt ihres ersten Kindes liegt inzwischen bei über 30 Jahren. Vor fünfzig Jahren war es noch 24.",
+      "questions": [
+        {
+          "prompt": "Wie viele Kinder leben nicht bei beiden Eltern?",
+          "options": [
+            "fast jedes zweite",
+            "fast jedes vierte",
+            "jedes zehnte"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Wer ist meistens alleinerziehend?",
+          "options": [
+            "die Väter",
+            "die Mütter",
+            "die Großeltern"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Wie oft helfen viele Großeltern?",
+          "options": [
+            "einmal im Jahr",
+            "mindestens einmal pro Woche",
+            "jeden Tag"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Wie alt sind Mütter heute bei der Geburt des ersten Kindes?",
+          "options": [
+            "24 Jahre",
+            "über 30 Jahre",
+            "unter 20 Jahre"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Stell deine Familie in einem Blogbeitrag vor.",
       "points": [
@@ -759,6 +860,23 @@ export default [
           "english": "That is the photographer's dog!"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 2 (über sich erzählen)",
+      "task": "Stell deine Familie vor. Benutze auch den Genitiv (das Haus meiner Eltern, der Mann meiner Schwester …).",
+      "points": [
+        "Wer gehört zu deiner Familie?",
+        "Wo wohnen sie?",
+        "Mit wem verstehst du dich besonders gut?",
+        "Wie oft seht ihr euch?"
+      ],
+      "phrases": [
+        "Der Mann meiner Schwester heißt …",
+        "Das Haus meiner Eltern liegt …",
+        "Ich verstehe mich gut mit …",
+        "Wir sehen uns …"
+      ],
+      "modelAnswer": "Meine Familie ist ziemlich groß. Ich habe zwei Brüder und eine Schwester. Der Mann meiner Schwester ist Lehrer, und sie haben zwei Kinder. Die Kinder meiner Schwester sind sehr lustig. Das Haus meiner Eltern liegt in einer kleinen Stadt am Meer. Ich verstehe mich besonders gut mit meinem älteren Bruder, denn wir haben die gleichen Interessen. Leider sehen wir uns nur einmal im Jahr, aber wir telefonieren jede Woche."
     },
     "quizzes": {
       "grammar": [
@@ -1087,6 +1205,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Wohnsitz anmelden – so geht’s",
+      "examPart": "Goethe A2 · Lesen Teil 2 (Informationstafel)",
+      "textType": "Behördeninformation",
+      "text": "Wer in eine neue Wohnung zieht, muss sich innerhalb von zwei Wochen beim Bürgeramt anmelden. Bitte vereinbaren Sie online einen Termin. Ohne Termin können wir Sie leider nicht bedienen. Bringen Sie folgende Unterlagen mit: Ihren Personalausweis oder Reisepass und die Wohnungsgeberbestätigung. Dieses Formular bekommen Sie von Ihrem Vermieter. Sie wissen nicht, ob Sie weitere Dokumente brauchen? Dann rufen Sie unsere Servicenummer 115 an. Die Anmeldung ist kostenlos. Nach dem Termin bekommen Sie sofort eine Meldebescheinigung. Diese brauchen Sie zum Beispiel, wenn Sie ein Bankkonto eröffnen wollen. Wenn Sie aus Deutschland wegziehen, müssen Sie sich auch abmelden.",
+      "questions": [
+        {
+          "prompt": "Wie lange hat man Zeit für die Anmeldung?",
+          "options": [
+            "zwei Tage",
+            "zwei Wochen",
+            "zwei Monate"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Wo bekommt man die Wohnungsgeberbestätigung?",
+          "options": [
+            "beim Vermieter",
+            "im Bürgeramt",
+            "bei der Bank"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Was kostet die Anmeldung?",
+          "options": [
+            "nichts",
+            "15 Euro",
+            "115 Euro"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Wofür braucht man die Meldebescheinigung zum Beispiel?",
+          "options": [
+            "für einen Reisepass",
+            "für ein Bankkonto",
+            "für den Vermieter"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Du möchtest ein Kindergeld- oder Wohngeldformular abgeben, hast aber Fragen. Schreib eine E-Mail an das Amt.",
       "points": [
@@ -1177,6 +1339,23 @@ export default [
           "english": "About four weeks."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 3 (etwas gemeinsam planen)",
+      "task": "Du rufst beim Bürgeramt an. Frag höflich nach Informationen – mit indirekten Fragen.",
+      "points": [
+        "ob man einen Termin braucht",
+        "welche Unterlagen man mitbringen muss",
+        "wie lange es dauert",
+        "wann das Amt geöffnet hat"
+      ],
+      "phrases": [
+        "Können Sie mir sagen, ob …?",
+        "Ich möchte wissen, welche …",
+        "Wissen Sie, wie lange …?",
+        "Darf ich noch fragen, wann …?"
+      ],
+      "modelAnswer": "Guten Tag, mein Name ist Kaya. Ich bin letzte Woche umgezogen. Können Sie mir bitte sagen, ob ich für die Anmeldung einen Termin brauche? Und ich möchte gern wissen, welche Unterlagen ich mitbringen muss. Wissen Sie auch, wie lange der Termin ungefähr dauert? Ich arbeite nämlich bis fünf Uhr. Darf ich noch fragen, wann das Amt am Donnerstag geöffnet hat? Vielen Dank für Ihre Hilfe!"
     },
     "quizzes": {
       "grammar": [
@@ -1502,6 +1681,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Wohnungsanzeigen",
+      "examPart": "Goethe A2 · Lesen Teil 4 (Anzeigen)",
+      "textType": "Anzeigen",
+      "text": "A) Helle 2-Zimmer-Wohnung, die direkt an der U-Bahn liegt, 55 m², 3. Stock mit Aufzug. Kaltmiete 980 Euro plus 180 Euro Nebenkosten. Kaution: drei Kaltmieten. Haustiere nicht erlaubt. B) Möbliertes WG-Zimmer, das ideal für Studierende ist. 14 m², Küche und Bad teilen Sie mit zwei Mitbewohnerinnen. Warmmiete 620 Euro, ab sofort, befristet auf ein Jahr. C) Ruhige 3-Zimmer-Wohnung mit Garten, die besonders für Familien geeignet ist. 80 m², Erdgeschoss, 15 Minuten mit dem Bus ins Zentrum. Kaltmiete 1.350 Euro. Ein Hund ist kein Problem. Besichtigung am Samstag um 11 Uhr, bitte vorher beim Vermieter anmelden.",
+      "questions": [
+        {
+          "prompt": "Welche Wohnung passt für jemanden mit einem Hund?",
+          "options": [
+            "Wohnung A",
+            "Zimmer B",
+            "Wohnung C"
+          ],
+          "answer": 2
+        },
+        {
+          "prompt": "Welches Angebot ist schon mit Möbeln?",
+          "options": [
+            "Wohnung A",
+            "Zimmer B",
+            "Wohnung C"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Welche Wohnung liegt direkt an der U-Bahn?",
+          "options": [
+            "Wohnung A",
+            "Zimmer B",
+            "Wohnung C"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Welches Angebot kann man nur für ein Jahr mieten?",
+          "options": [
+            "Wohnung A",
+            "Zimmer B",
+            "Wohnung C"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib eine Antwort auf eine Wohnungsanzeige.",
       "points": [
@@ -1591,6 +1814,23 @@ export default [
           "english": "Yes – the cellar you mentioned: may I see it?"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 2 (über sich erzählen)",
+      "task": "Beschreib deine Traumwohnung. Benutze Relativsätze.",
+      "points": [
+        "Wo liegt die Wohnung?",
+        "Wie viele Zimmer hat sie?",
+        "Was ist dir besonders wichtig?",
+        "Wie viel Miete möchtest du zahlen?"
+      ],
+      "phrases": [
+        "Ich suche eine Wohnung, die …",
+        "Ich möchte einen Balkon, den …",
+        "Wichtig ist ein Viertel, das …",
+        "Die Miete, die ich zahlen kann, …"
+      ],
+      "modelAnswer": "Ich suche eine Wohnung, die ruhig ist, aber trotzdem nah am Zentrum liegt. Sie soll zwei Zimmer und eine Küche haben, die groß genug zum Kochen ist. Besonders wichtig ist mir ein Balkon, den ich im Sommer benutzen kann. Ich möchte in einem Viertel wohnen, das viele Parks und Cafés hat. Die Miete, die ich zahlen kann, liegt bei ungefähr tausend Euro warm. Leider ist es in München sehr schwer, so eine Wohnung zu finden."
     },
     "quizzes": {
       "grammar": [
@@ -1924,6 +2164,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Tipps für das Vorstellungsgespräch",
+      "examPart": "Goethe B1 · Lesen Teil 2 (Zeitungsartikel)",
+      "textType": "Ratgeberartikel",
+      "text": "Die Einladung zum Vorstellungsgespräch ist da – herzlichen Glückwunsch! Jetzt kommt es auf eine gute Vorbereitung an. Informieren Sie sich über die Firma, bei der Sie sich beworben haben. Personalchefs fragen oft, warum Sie gerade dort arbeiten möchten. Überlegen Sie sich auch Beispiele für Ihre Stärken. Bei der Frage nach Schwächen sollten Sie ehrlich sein, aber eine Schwäche wählen, an der Sie schon arbeiten. Die Kollegen, mit denen Sie später zusammenarbeiten, sind manchmal auch beim Gespräch dabei. Am Ende dürfen Sie selbst Fragen stellen – nutzen Sie diese Chance! Fragen nach dem Gehalt sollten Sie aber erst im zweiten Gespräch stellen. Und: Seien Sie pünktlich!",
+      "questions": [
+        {
+          "prompt": "Man soll sich vor dem Gespräch über die Firma informieren.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Bei der Frage nach Schwächen soll man sagen, dass man keine hat.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Manchmal nehmen zukünftige Kollegen am Gespräch teil.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Nach dem Gehalt soll man schon im ersten Gespräch fragen.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib ein kurzes Anschreiben für eine Stelle, die dich interessiert.",
       "points": [
@@ -2013,6 +2293,23 @@ export default [
           "english": "I will. Thank you very much and see you on Tuesday!"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+      "task": "Du bist im Vorstellungsgespräch. Stell dich vor: Ausbildung, Erfahrung, Stärken.",
+      "points": [
+        "Welche Ausbildung hast du?",
+        "Bei welchen Firmen hast du gearbeitet?",
+        "Was sind deine Stärken?",
+        "Warum möchtest du hier arbeiten?"
+      ],
+      "phrases": [
+        "Ich habe … studiert / eine Ausbildung als … gemacht.",
+        "Die Firma, bei der ich …",
+        "Eine meiner Stärken ist …",
+        "Ich interessiere mich für diese Stelle, weil …"
+      ],
+      "modelAnswer": "Vielen Dank für die Einladung. Ich habe Elektrotechnik studiert und danach zwei Jahre als Ingenieurin gearbeitet. Die Firma, bei der ich mein Praktikum gemacht habe, produziert Solaranlagen. Dort habe ich gelernt, im Team zu arbeiten. Eine meiner Stärken ist, dass ich sehr genau arbeite. Außerdem habe ich gute Kenntnisse in Englisch und Python. Ich interessiere mich für diese Stelle, weil Ihre Firma an Projekten arbeitet, die mich wirklich begeistern."
     },
     "quizzes": {
       "grammar": [
@@ -2374,6 +2671,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Leserfrage: Immer müde – was tun?",
+      "examPart": "Goethe A2 · Lesen Teil 3 (E-Mail)",
+      "textType": "Ratgeberkolumne",
+      "text": "Frage von Tom, 34: „Ich arbeite viel am Computer und bin abends immer total müde. Ich habe in einem Jahr acht Kilo zugenommen. Was soll ich tun?“ Antwort unserer Expertin: Lieber Tom, Sie sind nicht allein! An Ihrer Stelle würde ich zuerst die Ernährung ändern. Sie sollten weniger Fertiggerichte und mehr Obst und Gemüse essen. Außerdem wäre es gut, wenn Sie in der Mittagspause einen kurzen Spaziergang machen. Bewegung hilft auch gegen Stress. Abends könnten Sie das Handy früher weglegen, damit Sie besser schlafen. Und wenn Sie abnehmen wollen: Machen Sie keine strengen Diäten, sondern ändern Sie langsam Ihre Gewohnheiten. Ich wünsche Ihnen viel Erfolg!",
+      "questions": [
+        {
+          "prompt": "Was ist Toms Problem?",
+          "options": [
+            "Er schläft zu viel.",
+            "Er ist immer müde und hat zugenommen.",
+            "Er hat keine Arbeit."
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was würde die Expertin zuerst ändern?",
+          "options": [
+            "die Arbeit",
+            "die Ernährung",
+            "die Wohnung"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was soll Tom in der Mittagspause machen?",
+          "options": [
+            "spazieren gehen",
+            "schlafen",
+            "Sport im Fitnessstudio"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Was rät die Expertin zum Abnehmen?",
+          "options": [
+            "eine strenge Diät",
+            "Gewohnheiten langsam ändern",
+            "nichts mehr essen"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Eine Freundin schreibt: „Ich bin immer müde und gestresst.“ Schreib ihr eine Antwort mit Ratschlägen.",
       "points": [
@@ -2464,6 +2805,23 @@ export default [
           "english": "Yes, at seven. I am looking forward to it!"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 3 (etwas gemeinsam planen)",
+      "task": "Ein Freund hat viel Stress. Gib ihm Ratschläge im Konjunktiv II und sag, was du dir wünschst.",
+      "points": [
+        "Was würdest du an seiner Stelle machen?",
+        "Was sollte er ändern?",
+        "Was könnte ihm helfen?",
+        "Was wünschst du dir selbst?"
+      ],
+      "phrases": [
+        "An deiner Stelle würde ich …",
+        "Du solltest …",
+        "Es wäre gut, wenn …",
+        "Ich hätte gern mehr …"
+      ],
+      "modelAnswer": "Du siehst wirklich müde aus. An deiner Stelle würde ich mit deinem Chef über die vielen Überstunden sprechen. Du solltest auch mehr schlafen und weniger Kaffee trinken. Es wäre gut, wenn du wieder Sport machen würdest, zum Beispiel Schwimmen. Vielleicht könntest du am Wochenende in die Berge fahren. Das hilft mir immer. Ehrlich gesagt hätte ich selbst gern mehr Zeit für mich. Ich wünschte, die Woche hätte acht Tage!"
     },
     "quizzes": {
       "grammar": [
@@ -2792,6 +3150,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Forum: Plastikfrei leben – geht das?",
+      "examPart": "Goethe B1 · Lesen Teil 4 (Meinungen)",
+      "textType": "Forum",
+      "text": "Jana: Ich versuche seit einem Jahr, keinen Plastikmüll mehr zu produzieren. Es ist nicht leicht, aber es macht Spaß, kreativ zu sein. Ich kaufe auf dem Markt ein und bringe eigene Behälter mit. Ben: Ich finde es wichtig, die Umwelt zu schützen. Aber ich habe keine Zeit, jeden Tag auf den Markt zu gehen. Ich trenne meinen Müll und versuche, weniger Lebensmittel zu verschwenden. Das reicht mir. Murat: Ehrlich gesagt halte ich es für falsch, nur die Verbraucher verantwortlich zu machen. Die Supermärkte sollten verpflichtet sein, weniger Verpackung zu benutzen. Erst dann wird sich wirklich etwas ändern.",
+      "questions": [
+        {
+          "prompt": "Jana findet plastikfreies Leben einfach.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Ben hat keine Zeit, täglich auf den Markt zu gehen.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Ben verschwendet bewusst viele Lebensmittel.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Murat meint, die Supermärkte müssen etwas ändern.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib einen Beitrag für die Schülerzeitung / Firmenzeitung: Was kann jeder für die Umwelt tun?",
       "points": [
@@ -2881,6 +3279,23 @@ export default [
           "english": "Okay, new rule: window closed, heating down!"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+      "task": "Was tust du für die Umwelt? Erzähl und gib eine Meinung ab – mit Infinitiv mit zu.",
+      "points": [
+        "Was versuchst du im Alltag?",
+        "Was findest du schwierig?",
+        "Was sollte die Politik tun?",
+        "Deine Meinung"
+      ],
+      "phrases": [
+        "Ich versuche, …",
+        "Es ist schwierig, …",
+        "Ich finde es wichtig, …",
+        "Ich habe vor, …"
+      ],
+      "modelAnswer": "Ich versuche, im Alltag möglichst umweltfreundlich zu leben. Ich fahre fast immer mit dem Fahrrad und trenne meinen Müll. Es ist aber schwierig, im Supermarkt Produkte ohne Plastik zu finden. Ich finde es wichtig, dass auch die Firmen Verantwortung übernehmen. Die Politik sollte es teurer machen, unnötige Verpackungen zu benutzen. Ich habe vor, im nächsten Jahr weniger zu fliegen. Das ist für mich das Schwierigste, weil meine Familie weit weg wohnt."
     },
     "quizzes": {
       "grammar": [
@@ -3220,6 +3635,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Lange Nacht der Museen",
+      "examPart": "Goethe B1 · Lesen Teil 3 (Anzeigen)",
+      "textType": "Programmankündigung",
+      "text": "Am 18. Oktober werden in München über 90 Museen und Galerien bis zwei Uhr nachts geöffnet. Mit einem Ticket für 25 Euro können alle Ausstellungen besucht werden. Zwischen den Museen werden Sonderbusse eingesetzt, die ebenfalls im Preis enthalten sind. Im Deutschen Museum wird zum ersten Mal ein Flugsimulator gezeigt. In der Pinakothek werden alle halbe Stunde kurze Führungen angeboten. Für Kinder unter zwölf Jahren ist der Eintritt frei. Tickets werden online und an allen teilnehmenden Museen verkauft. Achtung: Rucksäcke müssen in vielen Museen an der Garderobe abgegeben werden. Das vollständige Programm wird ab September auf unserer Webseite veröffentlicht.",
+      "questions": [
+        {
+          "prompt": "Wie lange sind die Museen geöffnet?",
+          "options": [
+            "bis Mitternacht",
+            "bis zwei Uhr",
+            "die ganze Nacht"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was ist im Ticketpreis enthalten?",
+          "options": [
+            "die Sonderbusse",
+            "ein Abendessen",
+            "der Flugsimulator für Kinder"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Wer muss keinen Eintritt bezahlen?",
+          "options": [
+            "Studenten",
+            "Kinder unter zwölf",
+            "Rentner"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was muss man oft an der Garderobe abgeben?",
+          "options": [
+            "Jacken",
+            "Rucksäcke",
+            "Tickets"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Beschreib einen Prozess: Wie wird in deinem Heimatland ein typisches Gericht gemacht oder ein Fest vorbereitet?",
       "points": [
@@ -3309,6 +3768,23 @@ export default [
           "english": "Yes, with ID you pay half."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+      "task": "Stell ein bekanntes Gebäude oder Museum in deiner Stadt vor. Benutze das Passiv.",
+      "points": [
+        "Wie heißt es und wo steht es?",
+        "Wann und von wem wird/wurde es gebaut?",
+        "Was wird dort gezeigt?",
+        "Warum sollte man es besuchen?"
+      ],
+      "phrases": [
+        "Das Gebäude wird … genannt.",
+        "Dort wird/werden … gezeigt.",
+        "Jedes Jahr wird es von … besucht.",
+        "Ich empfehle …, weil …"
+      ],
+      "modelAnswer": "Ich möchte euch das Deutsche Museum in München vorstellen. Es steht auf einer Insel in der Isar. Dort werden Flugzeuge, Schiffe und viele technische Erfindungen gezeigt. Jedes Jahr wird das Museum von über einer Million Menschen besucht. Viele Ausstellungen werden gerade modernisiert. Besonders interessant finde ich die Luftfahrthalle, weil dort alte Flugzeuge ausgestellt werden. Das Museum wird oft auch von Schulklassen besucht. Ich empfehle es allen, die sich für Technik interessieren."
     },
     "quizzes": {
       "grammar": [
@@ -3634,6 +4110,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Ein Konto für Studierende",
+      "examPart": "Goethe A2 · Lesen Teil 2 (Informationstafel)",
+      "textType": "Bankinformation",
+      "text": "Um ein Girokonto bei uns zu eröffnen, brauchen Sie nur Ihren Ausweis und eine Meldebescheinigung. Für Studierende bis 27 Jahre ist das Konto kostenlos. Damit Sie die kostenlose Kontoführung bekommen, schicken Sie uns jedes Semester Ihre Immatrikulationsbescheinigung. An unseren Automaten können Sie überall in Deutschland ohne Gebühr Geld abheben. Im Ausland kostet jede Abhebung 2 Euro. Überweisungen machen Sie am besten online oder mit unserer App. Um Ihr Konto zu schützen, geben Sie Ihre PIN niemals am Telefon weiter. Unsere Mitarbeiter fragen Sie nie danach! Einen Kredit können Studierende leider nur mit einem Bürgen bekommen.",
+      "questions": [
+        {
+          "prompt": "Was braucht man, um ein Konto zu eröffnen?",
+          "options": [
+            "nur einen Ausweis",
+            "Ausweis und Meldebescheinigung",
+            "einen Arbeitsvertrag"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was muss man jedes Semester schicken?",
+          "options": [
+            "die Immatrikulationsbescheinigung",
+            "die PIN",
+            "den Mietvertrag"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Was kostet eine Abhebung im Ausland?",
+          "options": [
+            "nichts",
+            "2 Euro",
+            "27 Euro"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was soll man nie am Telefon sagen?",
+          "options": [
+            "die Kontonummer",
+            "die PIN",
+            "den Namen"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib einem Freund, der neu in Deutschland ist: Wie organisiert man seine Finanzen hier?",
       "points": [
@@ -3723,6 +4243,23 @@ export default [
           "english": "Yes, that works. Please sign here."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 3 (etwas gemeinsam planen)",
+      "task": "Ihr wollt für eine gemeinsame Reise sparen. Plant zusammen – mit um … zu und damit.",
+      "points": [
+        "Wie viel Geld braucht ihr?",
+        "Wie könnt ihr sparen?",
+        "Wer organisiert was?",
+        "Wann bucht ihr?"
+      ],
+      "phrases": [
+        "Um Geld zu sparen, könnten wir …",
+        "Ich eröffne ein Konto, damit …",
+        "Wir sollten …",
+        "Lass uns … buchen."
+      ],
+      "modelAnswer": "Für die Reise nach Spanien brauchen wir ungefähr tausend Euro pro Person. Um Geld zu sparen, könnten wir weniger im Restaurant essen und öfter selbst kochen. Ich schlage vor, dass wir ein gemeinsames Konto eröffnen, damit wir jeden Monat hundert Euro überweisen können. Um billige Flüge zu bekommen, sollten wir früh buchen. Ich suche die Flüge, damit du dich um die Unterkunft kümmern kannst. Lass uns im Januar buchen!"
     },
     "quizzes": {
       "grammar": [
@@ -3825,415 +4362,492 @@ export default [
     "id": "a22-10",
     "level": "a22",
     "number": 10,
-    "title": "Technik im Alltag",
-    "theme": "Geräte, Erfindungen & Reparaturen",
-    "grammarTopic": "n-Deklination",
-    "cefr": "B1",
+    "title": "Deutsche Geschichte",
+    "theme": "Teilung, Mauerfall & Wiedervereinigung",
+    "grammarTopic": "Präteritum in Erzählungen & temporale Präpositionen",
+    "cefr": "A2/B1",
     "grammarFocus": "productive",
-    "domain": "Technik",
-    "examFocus": "Goethe B1 · Schreiben Teil 3 (formelle Nachricht)",
+    "domain": "Geschichte",
+    "examFocus": "Goethe A2 · Sprechen Teil 2 (über sich erzählen)",
     "checkpoint": false,
     "objectives": [
-      "Ich kann ein technisches Problem beschreiben und reklamieren.",
-      "Ich kann Nomen der n-Deklination richtig verwenden.",
-      "Ich kann am Telefon mit einer Hotline sprechen."
+      "Ich kann ein historisches Ereignis im Präteritum erzählen.",
+      "Ich kann zeitliche Angaben mit seit, vor, nach, ab, bis und während machen.",
+      "Ich kann einem Zeitzeugenbericht folgen."
     ],
     "vocabulary": [
       {
-        "word": "das Gerät",
-        "forms": "die Geräte",
-        "english": "device, appliance",
-        "example": "Das Gerät ist kaputt."
+        "word": "die Teilung",
+        "forms": "die Teilungen",
+        "english": "division",
+        "example": "Die Teilung Deutschlands dauerte 41 Jahre."
       },
       {
-        "word": "die Erfindung",
-        "forms": "die Erfindungen",
-        "english": "invention",
-        "example": "Das Telefon war eine wichtige Erfindung."
+        "word": "die Mauer",
+        "forms": "die Mauern",
+        "english": "wall",
+        "example": "Die Mauer fiel am 9. November 1989."
       },
       {
-        "word": "der Kunde",
-        "forms": "die Kunden",
-        "english": "customer",
-        "example": "Der Kunde möchte das Geld zurück."
+        "word": "die Wiedervereinigung",
+        "forms": "",
+        "english": "reunification",
+        "example": "Die Wiedervereinigung war am 3. Oktober 1990."
       },
       {
-        "word": "der Techniker",
-        "forms": "die Techniker",
-        "english": "technician",
-        "example": "Der Techniker kommt morgen."
+        "word": "die Grenze",
+        "forms": "die Grenzen",
+        "english": "border",
+        "example": "Die Grenze wurde plötzlich geöffnet."
       },
       {
-        "word": "der Experte",
-        "forms": "die Experten",
-        "english": "expert",
-        "example": "Wir fragen einen Experten."
+        "word": "die Diktatur",
+        "forms": "die Diktaturen",
+        "english": "dictatorship",
+        "example": "Die DDR war eine Diktatur."
       },
       {
-        "word": "der Kollege",
-        "forms": "die Kollegen",
-        "english": "colleague",
-        "example": "Ich helfe meinem Kollegen mit dem Computer."
+        "word": "die Demonstration",
+        "forms": "die Demonstrationen",
+        "english": "demonstration",
+        "example": "In Leipzig gab es große Demonstrationen."
       },
       {
-        "word": "die Garantie",
-        "forms": "die Garantien",
-        "english": "warranty",
-        "example": "Das Handy hat noch zwei Jahre Garantie."
+        "word": "fliehen",
+        "forms": "flieht – ist geflohen",
+        "english": "to flee",
+        "example": "Viele Menschen flohen in den Westen."
       },
       {
-        "word": "reparieren",
-        "forms": "repariert – hat repariert",
-        "english": "to repair",
-        "example": "Kann man den Drucker reparieren?"
+        "word": "der Zeitzeuge",
+        "forms": "die Zeitzeugen",
+        "english": "contemporary witness",
+        "example": "Ein Zeitzeuge erzählte von seiner Flucht."
       },
       {
-        "word": "funktionieren",
-        "forms": "funktioniert – hat funktioniert",
-        "english": "to work, function",
-        "example": "Die Waschmaschine funktioniert nicht."
+        "word": "die Freiheit",
+        "forms": "die Freiheiten",
+        "english": "freedom",
+        "example": "Die Menschen forderten Freiheit."
       },
       {
-        "word": "die Bedienungsanleitung",
-        "forms": "die Bedienungsanleitungen",
-        "english": "user manual",
-        "example": "Lies zuerst die Bedienungsanleitung!"
+        "word": "der Krieg",
+        "forms": "die Kriege",
+        "english": "war",
+        "example": "Nach dem Krieg lag das Land in Trümmern."
       },
       {
-        "word": "einschalten",
-        "forms": "schaltet ein – hat eingeschaltet",
-        "english": "to switch on",
-        "example": "Schalte bitte den Fernseher ein."
+        "word": "gründen",
+        "forms": "gründet – hat gegründet",
+        "english": "to found",
+        "example": "Die Bundesrepublik wurde 1949 gegründet."
       },
       {
-        "word": "der Nachbar",
-        "forms": "die Nachbarn",
-        "english": "neighbour",
-        "example": "Ich frage den Nachbarn nach einer Bohrmaschine."
+        "word": "damals",
+        "forms": "",
+        "english": "at that time",
+        "example": "Damals war alles anders."
       }
     ],
     "grammar": {
-      "explanation": "<p>A group of <b>masculine</b> nouns takes <b>-(e)n</b> in every case except Nominativ singular: this is the <b>n-Deklination</b>.</p><ul><li>Nouns ending in <b>-e</b> for people/animals: der Kunde, der Kollege, der Junge, der Experte, der Löwe.</li><li>Many foreign words ending in <b>-ent, -ant, -ist, -at, -oge</b>: der Student, der Praktikant, der Journalist, der Automat (!), der Biologe.</li><li>Some others: der Mensch, der Herr (→ Herrn), der Nachbar, der Bauer, der Name (→ Namens in Genitiv).</li><li>Der Techniker repariert das Gerät. BUT: Ich rufe den Techniker an (normal noun) · Ich rufe den Experte<b>n</b> an (n-Deklination).</li></ul>",
+      "explanation": "<p>In written narratives and history, German uses the <b>Präteritum</b> for all verbs. Learn the strong (irregular) forms: gehen → <b>ging</b>, kommen → <b>kam</b>, fliehen → <b>floh</b>, bleiben → <b>blieb</b>, fallen → <b>fiel</b>, sehen → <b>sah</b>, sprechen → <b>sprach</b>, beginnen → <b>begann</b>, stehen → <b>stand</b>, wissen → <b>wusste</b>, denken → <b>dachte</b>, bringen → <b>brachte</b>.</p><p><b>Temporal prepositions</b>:</p><ul><li><b>seit</b> + Dat (since/for, still true): seit 1990</li><li><b>vor</b> + Dat (ago): vor dreißig Jahren</li><li><b>nach</b> + Dat (after): nach dem Krieg · <b>bis</b> (until): bis 1989</li><li><b>ab</b> (from … on): ab 1961 · <b>während</b> + Gen (during): während der Teilung · <b>innerhalb</b> + Gen (within)</li><li>Years: <b>im Jahr</b> 1989 or just <b>1989</b> – never „in 1989“!</li></ul>",
       "table": {
         "headers": [
-          "",
-          "Singular",
-          "Plural"
+          "Infinitiv",
+          "Präteritum (er/sie)",
+          "Perfekt"
         ],
         "rows": [
           [
-            "Nominativ",
-            "der Kunde",
-            "die Kunden"
+            "fallen",
+            "fiel",
+            "ist gefallen"
           ],
           [
-            "Akkusativ",
-            "den Kunden",
-            "die Kunden"
+            "fliehen",
+            "floh",
+            "ist geflohen"
           ],
           [
-            "Dativ",
-            "dem Kunden",
-            "den Kunden"
+            "beginnen",
+            "begann",
+            "hat begonnen"
           ],
           [
-            "Genitiv",
-            "des Kunden",
-            "der Kunden"
+            "stehen",
+            "stand",
+            "hat gestanden"
+          ],
+          [
+            "wissen",
+            "wusste",
+            "hat gewusst"
+          ],
+          [
+            "bringen",
+            "brachte",
+            "hat gebracht"
+          ],
+          [
+            "werden",
+            "wurde",
+            "ist geworden"
           ]
         ]
       },
       "examples": [
         {
-          "german": "Ich habe den Kunden zurückgerufen.",
-          "english": "I called the customer back."
+          "german": "Nach dem Zweiten Weltkrieg wurde Deutschland geteilt.",
+          "english": "After the Second World War, Germany was divided."
         },
         {
-          "german": "Kannst du dem Kollegen helfen?",
-          "english": "Can you help the colleague?"
+          "german": "Ab 1961 trennte eine Mauer Ost- und West-Berlin.",
+          "english": "From 1961 a wall separated East and West Berlin."
         },
         {
-          "german": "Wir haben einen Experten gefragt.",
-          "english": "We asked an expert."
+          "german": "Vor über dreißig Jahren fiel die Mauer.",
+          "english": "More than thirty years ago the Wall fell."
         },
         {
-          "german": "Der Automat gibt dem Studenten kein Geld.",
-          "english": "The machine does not give the student any money."
+          "german": "Während der Teilung durften viele DDR-Bürger nicht reisen.",
+          "english": "During the division many GDR citizens were not allowed to travel."
         },
         {
-          "german": "Guten Tag, Herr Müller – ich habe eine Frage an Herrn Müller.",
-          "english": "Good day, Mr Müller – I have a question for Mr Müller."
+          "german": "Seit 1990 ist Deutschland wiedervereinigt.",
+          "english": "Germany has been reunified since 1990."
         }
       ],
       "exercises": [
         {
-          "sentence": "Ich spreche mit dem Kollege___.",
+          "sentence": "Die Mauer ___ 1989. (fallen, Präteritum)",
           "answers": [
-            "n"
+            "fiel"
           ],
           "hint": ""
         },
         {
-          "sentence": "Wir brauchen einen Experte___.",
+          "sentence": "Viele Menschen ___ in den Westen. (fliehen, Präteritum)",
           "answers": [
-            "n"
+            "flohen"
           ],
           "hint": ""
         },
         {
-          "sentence": "Kennst du den Student___ aus Spanien?",
+          "sentence": "___ dem Krieg lag Berlin in Trümmern. (after)",
           "answers": [
-            "en"
+            "Nach",
+            "nach"
           ],
           "hint": ""
         },
         {
-          "sentence": "Ich schreibe Herr___ Schmidt eine E-Mail.",
+          "sentence": "Ich wohne ___ fünf Jahren in Berlin. (still true)",
           "answers": [
-            "n"
+            "seit"
           ],
           "hint": ""
         },
         {
-          "sentence": "Der Kunde ___ zufrieden. (sein)",
+          "sentence": "Die Demonstrationen ___ im September. (beginnen)",
           "answers": [
-            "ist"
+            "begannen"
           ],
-          "hint": "Nominativ – no -n"
+          "hint": ""
         },
         {
-          "sentence": "Frag doch den Nachbar___!",
+          "sentence": "___ zwei Jahren war ich in Leipzig. (ago)",
           "answers": [
-            "n"
+            "Vor",
+            "vor"
           ],
           "hint": ""
         }
       ]
     },
     "listening": {
-      "title": "Die Hotline",
-      "text": "Sie sind mit dem Kundenservice von ElektroPlus verbunden. Mitarbeiter: Guten Tag, mein Name ist Stein. Was kann ich für Sie tun? Kundin: Meine neue Spülmaschine funktioniert nicht. Sie piept nur und zeigt einen Fehler an: E vierundzwanzig. Mitarbeiter: Haben Sie schon in der Bedienungsanleitung nachgeschaut? Kundin: Ja, aber ich verstehe den Text nicht. Mitarbeiter: Der Fehler bedeutet, dass das Wasser nicht abläuft. Bitte kontrollieren Sie zuerst den Filter. Kundin: Den Filter habe ich schon sauber gemacht. Mitarbeiter: Dann schicke ich Ihnen einen Techniker. Das Gerät hat noch Garantie, deshalb ist die Reparatur kostenlos. Der Kollege kommt am Mittwoch zwischen acht und zwölf Uhr.",
+      "title": "Ein Zeitzeuge erzählt",
+      "text": "Ich heiße Klaus und bin in Ost-Berlin aufgewachsen. Als man die Mauer 1961 baute, war ich acht Jahre alt. Meine Tante lebte im Westen, und wir sahen sie achtundzwanzig Jahre lang kaum. Im Herbst 1989 gingen in Leipzig jeden Montag Tausende Menschen auf die Straße. Sie riefen: Wir sind das Volk! Am Abend des neunten November sah ich im Fernsehen eine Pressekonferenz. Ein Politiker sagte, dass die Grenze ab sofort offen ist. Ich konnte es nicht glauben. Ich lief mit meiner Frau zur Bornholmer Straße. Um Mitternacht standen wir zum ersten Mal in West-Berlin. Fremde Menschen umarmten uns. Das war die schönste Nacht meines Lebens.",
       "questions": [
         {
-          "prompt": "Welches Gerät ist kaputt?",
+          "prompt": "Wie alt war Klaus, als die Mauer gebaut wurde?",
           "options": [
-            "die Waschmaschine",
-            "die Spülmaschine",
-            "der Kühlschrank"
+            "sechs",
+            "acht",
+            "achtzehn"
           ],
           "answer": 1
         },
         {
-          "prompt": "Was bedeutet der Fehler?",
+          "prompt": "Wo gab es jeden Montag Demonstrationen?",
           "options": [
-            "Das Wasser läuft nicht ab.",
-            "Es gibt keinen Strom.",
-            "Die Tür ist offen."
+            "in Berlin",
+            "in Leipzig",
+            "in Dresden"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Wie erfuhr Klaus von der offenen Grenze?",
+          "options": [
+            "aus dem Radio",
+            "im Fernsehen",
+            "von seiner Tante"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was passierte in West-Berlin?",
+          "options": [
+            "Fremde umarmten sie.",
+            "Sie wurden kontrolliert.",
+            "Sie trafen die Tante."
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    "reading": {
+      "title": "Die Nacht, in der die Mauer fiel",
+      "examPart": "Goethe A2 · Lesen Teil 1 (Zeitungstext)",
+      "textType": "Geschichtsartikel",
+      "text": "Am 13. August 1961 baute die DDR eine Mauer durch Berlin. Viele Familien sahen sich danach jahrelang nicht. Bis 1989 versuchten Tausende Menschen, in den Westen zu fliehen. Im Herbst 1989 demonstrierten in Leipzig und anderen Städten jeden Montag immer mehr Menschen für Freiheit. Am Abend des 9. November gab der Politiker Günter Schabowski eine Pressekonferenz. Er sagte, dass DDR-Bürger ab sofort reisen dürfen. Noch in derselben Nacht kamen Tausende zur Grenze. Um 23:30 Uhr öffneten die Soldaten an der Bornholmer Straße das Tor. Fremde Menschen umarmten sich und weinten vor Freude. Knapp ein Jahr später, am 3. Oktober 1990, wurde Deutschland wieder ein Land.",
+      "questions": [
+        {
+          "prompt": "Wann baute die DDR die Mauer?",
+          "options": [
+            "1949",
+            "1961",
+            "1989"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Wo demonstrierten die Menschen jeden Montag?",
+          "options": [
+            "in Leipzig",
+            "in Bonn",
+            "in Hamburg"
           ],
           "answer": 0
         },
         {
-          "prompt": "Warum ist die Reparatur kostenlos?",
+          "prompt": "Was sagte Schabowski?",
           "options": [
-            "Das Gerät hat noch Garantie.",
-            "Der Techniker ist ein Freund.",
-            "Es ist ein Sonderangebot."
+            "dass die Mauer bleibt",
+            "dass DDR-Bürger reisen dürfen",
+            "dass die Wahl stattfindet"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
-          "prompt": "Wann kommt der Techniker?",
+          "prompt": "Wann wurde Deutschland wiedervereinigt?",
           "options": [
-            "Mittwochvormittag",
-            "Montagnachmittag",
-            "heute Abend"
+            "am 9. November 1989",
+            "am 3. Oktober 1990",
+            "am 13. August 1961"
           ],
-          "answer": 0
+          "answer": 1
         }
       ]
     },
     "writing": {
-      "task": "Dein Laptop, Handy oder Haushaltsgerät ist kaputt. Schreib eine Reklamation an den Händler.",
+      "task": "Erzähl ein wichtiges historisches Ereignis aus deinem Heimatland oder aus der Geschichte deiner Familie (im Präteritum).",
       "points": [
-        "Was hast du wann gekauft?",
-        "Was funktioniert nicht?",
-        "Was hast du schon probiert?",
-        "Was erwartest du (Reparatur, neues Gerät, Geld)?"
+        "Wann und wo passierte es?",
+        "Was war vorher?",
+        "Was geschah genau?",
+        "Was waren die Folgen – bis heute?"
       ],
       "wordRange": {
         "min": 80,
-        "max": 120
+        "max": 160
       },
       "checklist": [
         {
-          "label": "formelle Anrede",
-          "pattern": "^\\s*sehr geehrte"
+          "label": "Präteritum unregelmäßig (kam, ging, war, wurde …)",
+          "pattern": "\\b(kam|kamen|ging|gingen|war|waren|wurde|wurden|fiel|blieb|begann|floh|flohen|stand|sah)\\b"
         },
         {
-          "label": "funktioniert nicht / kaputt",
-          "pattern": "(funktioniert nicht|kaputt|defekt)"
+          "label": "Präteritum regelmäßig (-te)",
+          "pattern": "\\b\\w+(te|ten)\\b"
         },
         {
-          "label": "Garantie",
-          "pattern": "garantie"
+          "label": "seit / vor + Zeit",
+          "pattern": "\\b(seit|vor)\\s+\\S+"
         },
         {
-          "label": "n-Deklination (Kunden/Kollegen/Experten/Techniker…)",
-          "pattern": "\\b(kunden|kollegen|experten|technikern|nachbarn|herrn)\\b"
+          "label": "nach / während / ab / bis",
+          "pattern": "\\b(nach|während|ab|bis)\\b"
         },
         {
-          "label": "Forderung (Ich erwarte / Bitte …)",
-          "pattern": "(erwarte|bitte|möchte)"
+          "label": "Folgen bis heute",
+          "pattern": "(bis heute|heute|folge)"
         }
       ],
       "phrases": [
-        "Sehr geehrte Damen und Herren,",
-        "am … habe ich bei Ihnen … gekauft.",
-        "Leider funktioniert … seit … nicht mehr.",
-        "Ich habe schon …",
-        "Das Gerät hat noch Garantie.",
-        "Ich bitte Sie, …",
-        "Mit freundlichen Grüßen"
+        "Im Jahr … geschah etwas, das …",
+        "Damals lebten …",
+        "Vor … Jahren …",
+        "Während …",
+        "Nach … begann …",
+        "Bis heute …"
       ],
-      "modelText": "Sehr geehrte Damen und Herren,\n\nam 12. Januar habe ich in Ihrem Geschäft einen Laptop der Marke Nova gekauft. Leider funktioniert der Akku seit einer Woche nicht mehr richtig: Der Laptop geht nach zwanzig Minuten aus.\n\nIch habe schon alle Updates installiert und einen Kollegen gefragt, der Experte für Computer ist. Er meint, dass der Akku defekt ist. Das Gerät hat noch zwei Jahre Garantie.\n\nIch bitte Sie, den Laptop zu reparieren oder mir ein neues Gerät zu schicken. Als Kunde erwarte ich eine schnelle Lösung, weil ich den Laptop für die Arbeit brauche.\n\nMit freundlichen Grüßen\nAhmed Balabid"
+      "modelText": "Im Jahr 1990, also vor über dreißig Jahren, geschah im Jemen etwas Historisches: Der Norden und der Süden vereinigten sich zu einem Staat. Vorher gab es zwei jemenitische Staaten mit unterschiedlichen politischen Systemen. Meine Großeltern lebten damals in Aden im Süden, aber ein Teil der Familie wohnte im Norden. Während der Teilung konnten sie sich nur selten besuchen. Am 22. Mai 1990 feierten die Menschen auf den Straßen. Mein Großvater erzählte oft, dass er an diesem Tag weinte. Nach der Vereinigung begann aber keine ruhige Zeit: Schon 1994 kam es zu einem Bürgerkrieg. Bis heute ist die Lage schwierig, und viele Familien leben im Ausland."
     },
     "dialogue": {
-      "title": "Im Elektronikladen",
-      "situation": "A customer wants to buy a new phone.",
+      "title": "Im Museum am Checkpoint Charlie",
+      "situation": "A student and a guide talk at the Berlin Wall museum.",
       "lines": [
         {
-          "speaker": "Verkäufer",
-          "german": "Guten Tag! Kann ich Ihnen {helfen}?",
-          "english": "Hello! Can I help you?"
+          "speaker": "Studentin",
+          "german": "Wann wurde die Mauer {gebaut}?",
+          "english": "When was the Wall built?"
         },
         {
-          "speaker": "Kundin",
-          "german": "Ja, ich suche ein Handy für meinen {Neffen}. Er ist sechzehn.",
-          "english": "Yes, I am looking for a phone for my nephew. He is sixteen."
+          "speaker": "Führer",
+          "german": "Im August 1961. Über Nacht {standen} Soldaten an der Grenze.",
+          "english": "In August 1961. Overnight soldiers stood at the border."
         },
         {
-          "speaker": "Verkäufer",
-          "german": "Dieses Modell ist sehr beliebt bei {Studenten} und Schülern.",
-          "english": "This model is very popular with students and pupils."
+          "speaker": "Studentin",
+          "german": "Warum {baute} die DDR die Mauer?",
+          "english": "Why did the GDR build the Wall?"
         },
         {
-          "speaker": "Kundin",
-          "german": "Wie lange hält der {Akku}?",
-          "english": "How long does the battery last?"
+          "speaker": "Führer",
+          "german": "Zu viele Menschen {flohen} in den Westen – fast drei Millionen.",
+          "english": "Too many people fled to the West – almost three million."
         },
         {
-          "speaker": "Verkäufer",
-          "german": "Ungefähr zwei Tage. Und es hat zwei Jahre {Garantie}.",
-          "english": "About two days. And it has a two-year warranty."
+          "speaker": "Studentin",
+          "german": "Und wie viele Menschen starben {an} der Mauer?",
+          "english": "And how many people died at the Wall?"
         },
         {
-          "speaker": "Kundin",
-          "german": "Kann ich es umtauschen, wenn es dem {Jungen} nicht gefällt?",
-          "english": "Can I exchange it if the boy does not like it?"
+          "speaker": "Führer",
+          "german": "Mindestens 140. {Während} der Teilung versuchten viele die Flucht.",
+          "english": "At least 140. During the division many attempted to escape."
         },
         {
-          "speaker": "Verkäufer",
-          "german": "Ja, innerhalb von vierzehn {Tagen}.",
-          "english": "Yes, within fourteen days."
+          "speaker": "Studentin",
+          "german": "Unglaublich. Und {seit} wann gibt es dieses Museum?",
+          "english": "Incredible. And since when has this museum existed?"
         },
         {
-          "speaker": "Kundin",
-          "german": "Super, dann nehme ich es. Kann ich mit {Karte} zahlen?",
-          "english": "Great, then I will take it. Can I pay by card?"
+          "speaker": "Führer",
+          "german": "Seit 1962 – also schon {vor} dem Mauerfall.",
+          "english": "Since 1962 – so even before the fall of the Wall."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 2 (über sich erzählen)",
+      "task": "Erzähl ein wichtiges Ereignis aus deinem Leben oder aus der Geschichte im Präteritum.",
+      "points": [
+        "Wann war das?",
+        "Wo warst du / wo passierte es?",
+        "Was geschah?",
+        "Was dachtest oder fühltest du?"
+      ],
+      "phrases": [
+        "Vor … Jahren …",
+        "Damals lebte ich in …",
+        "Plötzlich kam / sah / hörte ich …",
+        "Ich dachte, dass …"
+      ],
+      "modelAnswer": "Vor zehn Jahren zog ich allein in ein anderes Land. Damals war ich zwanzig Jahre alt und sprach fast kein Deutsch. Am ersten Tag kam ich am Flughafen an und wusste nicht, wie ich in die Stadt fahren sollte. Eine ältere Frau sah mich und half mir mit der Fahrkarte. Ich verstand nur wenige Wörter, aber sie lächelte die ganze Zeit. Ich dachte damals, dass ich nie richtig Deutsch lernen würde. Heute erzähle ich diese Geschichte auf Deutsch."
     },
     "quizzes": {
       "grammar": [
         {
-          "prompt": "Ich habe den ___ angerufen.",
+          "prompt": "Präteritum von „sehen“ (wir):",
           "options": [
-            "Kunde",
-            "Kunden",
-            "Kundes"
-          ],
-          "answer": 1
-        },
-        {
-          "prompt": "Der ___ hat eine Frage.",
-          "options": [
-            "Student",
-            "Studenten",
-            "Studente"
+            "sahen",
+            "sehten",
+            "gesehen"
           ],
           "answer": 0
         },
         {
-          "prompt": "Wir helfen dem ___.",
+          "prompt": "Präteritum von „denken“ (ich):",
           "options": [
-            "Nachbarn",
-            "Nachbar",
-            "Nachbare"
+            "dachte",
+            "denkte",
+            "dank"
           ],
           "answer": 0
         },
         {
-          "prompt": "Welches Nomen gehört zur n-Deklination?",
+          "prompt": "„Ich lerne ___ drei Jahren Deutsch.“ (still learning)",
           "options": [
-            "der Lehrer",
-            "der Kollege",
-            "der Tisch"
+            "seit",
+            "vor",
+            "nach"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
-          "prompt": "Ich schreibe Herrn Wolf. „Herrn“ ist …",
+          "prompt": "„Vor zehn Jahren“ bedeutet …",
           "options": [
-            "Dativ der n-Deklination",
-            "Plural",
-            "ein Fehler"
+            "ten years ago",
+            "for ten years",
+            "in ten years"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Welche Form ist richtig?",
+          "options": [
+            "1989 fiel die Mauer.",
+            "In 1989 fiel die Mauer.",
+            "Im 1989 fiel die Mauer."
           ],
           "answer": 0
         }
       ],
       "mixed": [
         {
-          "prompt": "Was liest man, wenn man ein Gerät nicht versteht?",
+          "prompt": "Wann fiel die Berliner Mauer?",
           "options": [
-            "die Bedienungsanleitung",
-            "die Rechnung",
-            "den Vertrag"
+            "am 9. November 1989",
+            "am 3. Oktober 1990",
+            "am 13. August 1961"
           ],
           "answer": 0
         },
         {
-          "prompt": "„funktionieren“ – Gegenteil:",
+          "prompt": "Was ist ein „Zeitzeuge“?",
           "options": [
-            "kaputt sein",
-            "einschalten",
-            "reparieren"
+            "jemand, der eine historische Zeit erlebt hat",
+            "ein Historiker",
+            "ein Uhrmacher"
           ],
           "answer": 0
         },
         {
-          "prompt": "Im Hörtext: Was hat die Kundin schon sauber gemacht?",
+          "prompt": "Im Hörtext: Was riefen die Menschen in Leipzig?",
           "options": [
-            "die Tür",
-            "den Filter",
-            "den Boden"
-          ],
-          "answer": 1
-        },
-        {
-          "prompt": "„die Erfindung“ kommt von …",
-          "options": [
-            "erfinden",
-            "finden",
-            "empfinden"
+            "Wir sind das Volk!",
+            "Die Mauer muss weg!",
+            "Freiheit jetzt!"
           ],
           "answer": 0
         },
         {
-          "prompt": "„einschalten“ – Gegenteil:",
+          "prompt": "„fliehen“ – Perfekt:",
           "options": [
-            "ausschalten",
-            "umschalten",
-            "anschalten"
+            "ist geflohen",
+            "hat geflohen",
+            "ist geflieht"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Wann ist der Tag der Deutschen Einheit?",
+          "options": [
+            "3. Oktober",
+            "9. November",
+            "1. Mai"
           ],
           "answer": 0
         }
@@ -4474,6 +5088,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Mein schönstes Reiseerlebnis",
+      "examPart": "Goethe A2 · Lesen Teil 3 (E-Mail)",
+      "textType": "Blogeintrag",
+      "text": "Als ich letzten Sommer mit dem Rucksack durch Norwegen reiste, erlebte ich etwas Unvergessliches. Bevor ich losfuhr, plante ich alles genau. Aber schon am zweiten Tag verpasste ich den Bus zu meiner Unterkunft. Während ich an der Haltestelle wartete, fing es an zu regnen. Ein älterer Mann hielt mit seinem Auto an und fragte, ob er mir helfen kann. Er brachte mich nicht nur zum Campingplatz, sondern lud mich auch zu seiner Familie zum Abendessen ein. Immer wenn ich heute an Norwegen denke, erinnere ich mich an diesen Abend. Wir schreiben uns immer noch. Mein Tipp: Plant nicht jede Minute – die schönsten Momente kommen oft unerwartet.",
+      "questions": [
+        {
+          "prompt": "Der Autor hatte die Reise vorher nicht geplant.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Der Autor hat den Bus verpasst.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Der Mann hat ihn zum Bahnhof gebracht.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Der Autor hat noch Kontakt mit dem Mann.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Erzähl von einer besonderen Reise oder einem Erlebnis.",
       "points": [
@@ -4562,6 +5216,23 @@ export default [
           "english": "Whenever we were hungry, we ate pastéis de nata!"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 2 (über sich erzählen)",
+      "task": "Erzähl von einer Reise, bei der etwas schiefgelaufen ist. Benutze als, wenn, bevor und während.",
+      "points": [
+        "Wohin bist du gereist?",
+        "Was hast du vorher gemacht?",
+        "Was ist passiert?",
+        "Wie ist es ausgegangen?"
+      ],
+      "phrases": [
+        "Als ich in … war, …",
+        "Bevor ich losfuhr, …",
+        "Während ich …, …",
+        "Immer wenn ich daran denke, …"
+      ],
+      "modelAnswer": "Als ich vor drei Jahren nach Rom flog, ging alles schief. Bevor ich zum Flughafen fuhr, legte ich meinen Pass auf den Tisch – und vergaß ihn dort! Während ich im Taxi saß, merkte ich es. Ich fuhr schnell zurück und verpasste natürlich fast den Flug. Als ich in Rom ankam, war mein Koffer nicht da. Er kam erst zwei Tage später. Trotzdem war die Reise toll. Immer wenn ich heute packe, kontrolliere ich zuerst meinen Pass."
     },
     "quizzes": {
       "grammar": [
@@ -4896,6 +5567,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Feste im Jahreskreis",
+      "examPart": "Goethe A2 · Lesen Teil 1 (Zeitungstext)",
+      "textType": "Informationstext",
+      "text": "In Deutschland gibt es viele Feste, aber nicht alle sind in jedem Bundesland Feiertage. Weihnachten ist für die meisten Familien das wichtigste Fest. Schon im Dezember besuchen viele Menschen die Weihnachtsmärkte, denn dort gibt es Glühwein und Lebkuchen. An Ostern suchen Kinder bunte Eier im Garten. Silvester feiert man mit Feuerwerk, obwohl es jedes Jahr Diskussionen über Lärm und Müll gibt. Auch Feste aus anderen Kulturen werden immer bekannter. In vielen Städten feiern Muslime das Zuckerfest am Ende des Ramadans mit Familie und Freunden. Manche Schulen geben den Kindern an diesem Tag frei, sonst müssten sie fehlen. So wird Deutschland jedes Jahr ein bisschen bunter.",
+      "questions": [
+        {
+          "prompt": "Warum besuchen viele Menschen die Weihnachtsmärkte?",
+          "options": [
+            "weil es dort Glühwein und Lebkuchen gibt",
+            "weil dort Eier gesucht werden",
+            "weil es dort Feuerwerk gibt"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Was machen Kinder an Ostern?",
+          "options": [
+            "Sie suchen Eier.",
+            "Sie machen Feuerwerk.",
+            "Sie haben Schule."
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Worüber gibt es an Silvester Diskussionen?",
+          "options": [
+            "über Lärm und Müll",
+            "über den Glühwein",
+            "über die Schulen"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Was machen manche Schulen am Zuckerfest?",
+          "options": [
+            "Sie geben den Kindern frei.",
+            "Sie schreiben Prüfungen.",
+            "Sie schließen für eine Woche."
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Beschreib ein wichtiges Fest aus deinem Heimatland für deine deutschen Kollegen.",
       "points": [
@@ -4985,6 +5700,23 @@ export default [
           "english": "See you Thursday then. I am looking forward to it!"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 3 (etwas gemeinsam planen)",
+      "task": "Ihr plant ein internationales Fest im Deutschkurs. Einigt euch – mit denn, deshalb, trotzdem und sonst.",
+      "points": [
+        "Wann und wo feiert ihr?",
+        "Wer bringt welches Essen mit?",
+        "Was für Musik oder Programm?",
+        "Wer räumt auf?"
+      ],
+      "phrases": [
+        "Wir sollten am … feiern, denn …",
+        "Der Raum ist klein, deshalb …",
+        "Es ist teuer, trotzdem …",
+        "Wir müssen früh einladen, sonst …"
+      ],
+      "modelAnswer": "Ich schlage vor, dass wir am letzten Kurstag feiern, denn dann haben alle Zeit. Der Kursraum ist ziemlich klein, deshalb sollten wir lieber im Garten feiern. Jeder bringt ein typisches Gericht aus seiner Heimat mit. Ich mache Baklava, das dauert lange, trotzdem mache ich es gern. Für die Musik könnte jeder ein Lied aus seinem Land aussuchen. Wir müssen die Lehrerin heute noch fragen, sonst ist es zu spät. Am Ende räumen alle zusammen auf."
     },
     "quizzes": {
       "grammar": [

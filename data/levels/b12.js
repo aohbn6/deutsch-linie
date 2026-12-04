@@ -235,6 +235,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Wenn ich noch einmal anfangen könnte …",
+      "examPart": "Goethe B1 · Lesen Teil 1 (Blogtext)",
+      "textType": "Blog",
+      "text": "Neulich fragte mich meine Nichte, ob ich heute etwas anders machen würde, wenn ich noch einmal 25 wäre. Ich musste lange nachdenken. Mit 30 wurde ich Abteilungsleiterin – ein Traum, dachte ich. Plötzlich hatte ich Verantwortung für zwölf Menschen, viele Sitzungen und kaum Freizeit. Die Gehaltserhöhung war schön, aber ich hätte damals mehr auf meine Work-Life-Balance achten sollen. Wenn ich noch einmal anfangen könnte, würde ich früher ein Sabbatical machen und die Welt sehen. Trotzdem bereue ich nichts. Hätte ich die Stelle nicht angenommen, hätte ich nie gelernt, Konflikte zu lösen. Mein Rat an meine Nichte: Wünsch dir nicht nur Karriere, sondern auch Zeit.",
+      "questions": [
+        {
+          "prompt": "Die Autorin wurde mit 30 Abteilungsleiterin.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Als Chefin hatte sie mehr Freizeit als vorher.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Sie würde heute früher eine längere Pause machen.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Sie bereut, dass sie die Stelle angenommen hat.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Stell dir vor, du könntest deinen Traumjob frei wählen. Schreib einen Text.",
       "points": [
@@ -323,6 +363,23 @@ export default [
           "english": "That sounds like a fair compromise."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 1 (gemeinsam etwas planen)",
+      "task": "Sprich über deine beruflichen Träume: Was würdest du machen, wenn alles möglich wäre? Benutze Konjunktiv II.",
+      "points": [
+        "Welchen Beruf hättest du gern?",
+        "Wo würdest du arbeiten?",
+        "Was würdest du ändern, wenn du Chef wärst?",
+        "Was hindert dich?"
+      ],
+      "phrases": [
+        "Wenn ich die Wahl hätte, würde ich …",
+        "Ich wäre gern …",
+        "Wenn ich Chef wäre, …",
+        "Leider …, sonst würde ich …"
+      ],
+      "modelAnswer": "Wenn ich die Wahl hätte, würde ich für ein Unternehmen arbeiten, das erneuerbare Energien entwickelt. Ich wäre gern Teil eines Teams, das Windparks auf dem Meer plant. Am liebsten würde ich in Dänemark oder in Norddeutschland arbeiten, weil dort viele solche Projekte sind. Wenn ich Chef wäre, würde ich flexible Arbeitszeiten einführen und mehr Weiterbildung anbieten. Leider gibt es nur wenige solche Stellen, sonst hätte ich mich schon längst beworben. Aber wer weiß – vielleicht klappt es ja irgendwann."
     },
     "quizzes": {
       "grammar": [
@@ -657,6 +714,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "KI in der Medizin: Hilfe oder Gefahr?",
+      "examPart": "Goethe B1 · Lesen Teil 2 (Zeitungsartikel)",
+      "textType": "Zeitungsartikel",
+      "text": "Eine kürzlich veröffentlichte Studie der Universität Heidelberg zeigt, dass künstliche Intelligenz Hautkrebs auf Fotos ähnlich gut erkennen kann wie erfahrene Ärzte. Die Forscher hatten ein lernendes System mit über 100.000 Bildern trainiert. In einem Versuch mit 58 Dermatologen erkannte das Programm sogar mehr gefährliche Veränderungen. Trotzdem warnen die Wissenschaftler vor übertriebenen Erwartungen. Die getesteten Bilder waren von hoher Qualität, während im Alltag oft unscharfe Handyfotos gemacht werden. Außerdem bleibt die Frage, wer für eine falsche Diagnose verantwortlich ist. Die Forscher sehen KI deshalb als unterstützendes Werkzeug, nicht als Ersatz für den Arzt.",
+      "questions": [
+        {
+          "prompt": "Was zeigt die Studie?",
+          "options": [
+            "KI erkennt Hautkrebs ähnlich gut wie Ärzte.",
+            "KI ist immer besser als Ärzte.",
+            "KI kann keine Fotos analysieren."
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Womit wurde das System trainiert?",
+          "options": [
+            "mit Handyfotos von Patienten",
+            "mit über 100.000 Bildern",
+            "mit Texten von Ärzten"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Warum warnen die Forscher vor zu hohen Erwartungen?",
+          "options": [
+            "Die Testbilder waren besser als im Alltag.",
+            "Die KI ist zu teuer.",
+            "Die Ärzte waren unerfahren."
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Wie sehen die Forscher die Rolle der KI?",
+          "options": [
+            "als Ersatz für Ärzte",
+            "als unterstützendes Werkzeug",
+            "als Gefahr für Patienten"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Beschreib eine Erfindung oder Technologie, die dein Leben verändert hat, für einen Wissenschaftsblog.",
       "points": [
@@ -746,6 +847,23 @@ export default [
           "english": "I will do it by tomorrow."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+      "task": "Präsentiere eine technische Erfindung, die dein Leben verändert hat. Benutze Partizipien als Adjektive.",
+      "points": [
+        "Was ist das für eine Erfindung?",
+        "Wie funktioniert sie?",
+        "Was hat sich verändert?",
+        "Gibt es Nachteile?"
+      ],
+      "phrases": [
+        "Die von … entwickelte …",
+        "ein ständig wachsender …",
+        "die gespeicherten Daten",
+        "Ein oft unterschätzter Nachteil ist …"
+      ],
+      "modelAnswer": "Ich möchte über das Navigationssystem im Handy sprechen. Die von Satelliten gesendeten Signale zeigen jederzeit, wo man ist. Früher brauchte man gedruckte Stadtpläne, heute bekommt man eine ständig aktualisierte Route. Besonders in einer fremden Stadt ist das eine enorme Hilfe. Ein oft unterschätzter Nachteil ist aber, dass die gespeicherten Daten viel über uns verraten. Außerdem verlieren wir vielleicht die Fähigkeit, uns selbst zu orientieren. Trotzdem möchte ich auf diese Erfindung nicht mehr verzichten."
     },
     "quizzes": {
       "grammar": [
@@ -848,431 +966,472 @@ export default [
     "id": "b12-3",
     "level": "b12",
     "number": 3,
-    "title": "Deutsche Geschichte",
-    "theme": "Teilung, Mauerfall & Wiedervereinigung",
-    "grammarTopic": "Präteritum in Erzählungen & temporale Präpositionen",
+    "title": "Technik im Alltag",
+    "theme": "Geräte, Erfindungen & Reparaturen",
+    "grammarTopic": "n-Deklination",
     "cefr": "B1",
     "grammarFocus": "productive",
-    "domain": "Geschichte",
-    "examFocus": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+    "domain": "Technik",
+    "examFocus": "Goethe B1 · Schreiben Teil 3 (formelle Nachricht)",
     "checkpoint": false,
     "objectives": [
-      "Ich kann ein historisches Ereignis im Präteritum erzählen.",
-      "Ich kann zeitliche Angaben mit seit, vor, nach, ab, bis und während machen.",
-      "Ich kann einem Zeitzeugenbericht folgen."
+      "Ich kann ein technisches Problem beschreiben und reklamieren.",
+      "Ich kann Nomen der n-Deklination richtig verwenden.",
+      "Ich kann am Telefon mit einer Hotline sprechen."
     ],
     "vocabulary": [
       {
-        "word": "die Teilung",
-        "forms": "die Teilungen",
-        "english": "division",
-        "example": "Die Teilung Deutschlands dauerte 41 Jahre."
+        "word": "das Gerät",
+        "forms": "die Geräte",
+        "english": "device, appliance",
+        "example": "Das Gerät ist kaputt."
       },
       {
-        "word": "die Mauer",
-        "forms": "die Mauern",
-        "english": "wall",
-        "example": "Die Mauer fiel am 9. November 1989."
+        "word": "die Erfindung",
+        "forms": "die Erfindungen",
+        "english": "invention",
+        "example": "Das Telefon war eine wichtige Erfindung."
       },
       {
-        "word": "die Wiedervereinigung",
-        "forms": "",
-        "english": "reunification",
-        "example": "Die Wiedervereinigung war am 3. Oktober 1990."
+        "word": "der Kunde",
+        "forms": "die Kunden",
+        "english": "customer",
+        "example": "Der Kunde möchte das Geld zurück."
       },
       {
-        "word": "die Grenze",
-        "forms": "die Grenzen",
-        "english": "border",
-        "example": "Die Grenze wurde plötzlich geöffnet."
+        "word": "der Techniker",
+        "forms": "die Techniker",
+        "english": "technician",
+        "example": "Der Techniker kommt morgen."
       },
       {
-        "word": "die Diktatur",
-        "forms": "die Diktaturen",
-        "english": "dictatorship",
-        "example": "Die DDR war eine Diktatur."
+        "word": "der Experte",
+        "forms": "die Experten",
+        "english": "expert",
+        "example": "Wir fragen einen Experten."
       },
       {
-        "word": "die Demonstration",
-        "forms": "die Demonstrationen",
-        "english": "demonstration",
-        "example": "In Leipzig gab es große Demonstrationen."
+        "word": "der Kollege",
+        "forms": "die Kollegen",
+        "english": "colleague",
+        "example": "Ich helfe meinem Kollegen mit dem Computer."
       },
       {
-        "word": "fliehen",
-        "forms": "flieht – ist geflohen",
-        "english": "to flee",
-        "example": "Viele Menschen flohen in den Westen."
+        "word": "die Garantie",
+        "forms": "die Garantien",
+        "english": "warranty",
+        "example": "Das Handy hat noch zwei Jahre Garantie."
       },
       {
-        "word": "der Zeitzeuge",
-        "forms": "die Zeitzeugen",
-        "english": "contemporary witness",
-        "example": "Ein Zeitzeuge erzählte von seiner Flucht."
+        "word": "reparieren",
+        "forms": "repariert – hat repariert",
+        "english": "to repair",
+        "example": "Kann man den Drucker reparieren?"
       },
       {
-        "word": "die Freiheit",
-        "forms": "die Freiheiten",
-        "english": "freedom",
-        "example": "Die Menschen forderten Freiheit."
+        "word": "funktionieren",
+        "forms": "funktioniert – hat funktioniert",
+        "english": "to work, function",
+        "example": "Die Waschmaschine funktioniert nicht."
       },
       {
-        "word": "der Krieg",
-        "forms": "die Kriege",
-        "english": "war",
-        "example": "Nach dem Krieg lag das Land in Trümmern."
+        "word": "die Bedienungsanleitung",
+        "forms": "die Bedienungsanleitungen",
+        "english": "user manual",
+        "example": "Lies zuerst die Bedienungsanleitung!"
       },
       {
-        "word": "gründen",
-        "forms": "gründet – hat gegründet",
-        "english": "to found",
-        "example": "Die Bundesrepublik wurde 1949 gegründet."
+        "word": "einschalten",
+        "forms": "schaltet ein – hat eingeschaltet",
+        "english": "to switch on",
+        "example": "Schalte bitte den Fernseher ein."
       },
       {
-        "word": "damals",
-        "forms": "",
-        "english": "at that time",
-        "example": "Damals war alles anders."
+        "word": "der Nachbar",
+        "forms": "die Nachbarn",
+        "english": "neighbour",
+        "example": "Ich frage den Nachbarn nach einer Bohrmaschine."
       }
     ],
     "grammar": {
-      "explanation": "<p>In written narratives and history, German uses the <b>Präteritum</b> for all verbs. Learn the strong (irregular) forms: gehen → <b>ging</b>, kommen → <b>kam</b>, fliehen → <b>floh</b>, bleiben → <b>blieb</b>, fallen → <b>fiel</b>, sehen → <b>sah</b>, sprechen → <b>sprach</b>, beginnen → <b>begann</b>, stehen → <b>stand</b>, wissen → <b>wusste</b>, denken → <b>dachte</b>, bringen → <b>brachte</b>.</p><p><b>Temporal prepositions</b>:</p><ul><li><b>seit</b> + Dat (since/for, still true): seit 1990</li><li><b>vor</b> + Dat (ago): vor dreißig Jahren</li><li><b>nach</b> + Dat (after): nach dem Krieg · <b>bis</b> (until): bis 1989</li><li><b>ab</b> (from … on): ab 1961 · <b>während</b> + Gen (during): während der Teilung · <b>innerhalb</b> + Gen (within)</li><li>Years: <b>im Jahr</b> 1989 or just <b>1989</b> – never „in 1989“!</li></ul>",
+      "explanation": "<p>A group of <b>masculine</b> nouns takes <b>-(e)n</b> in every case except Nominativ singular: this is the <b>n-Deklination</b>.</p><ul><li>Nouns ending in <b>-e</b> for people/animals: der Kunde, der Kollege, der Junge, der Experte, der Löwe.</li><li>Many foreign words ending in <b>-ent, -ant, -ist, -at, -oge</b>: der Student, der Praktikant, der Journalist, der Automat (!), der Biologe.</li><li>Some others: der Mensch, der Herr (→ Herrn), der Nachbar, der Bauer, der Name (→ Namens in Genitiv).</li><li>Der Techniker repariert das Gerät. BUT: Ich rufe den Techniker an (normal noun) · Ich rufe den Experte<b>n</b> an (n-Deklination).</li></ul>",
       "table": {
         "headers": [
-          "Infinitiv",
-          "Präteritum (er/sie)",
-          "Perfekt"
+          "",
+          "Singular",
+          "Plural"
         ],
         "rows": [
           [
-            "fallen",
-            "fiel",
-            "ist gefallen"
+            "Nominativ",
+            "der Kunde",
+            "die Kunden"
           ],
           [
-            "fliehen",
-            "floh",
-            "ist geflohen"
+            "Akkusativ",
+            "den Kunden",
+            "die Kunden"
           ],
           [
-            "beginnen",
-            "begann",
-            "hat begonnen"
+            "Dativ",
+            "dem Kunden",
+            "den Kunden"
           ],
           [
-            "stehen",
-            "stand",
-            "hat gestanden"
-          ],
-          [
-            "wissen",
-            "wusste",
-            "hat gewusst"
-          ],
-          [
-            "bringen",
-            "brachte",
-            "hat gebracht"
-          ],
-          [
-            "werden",
-            "wurde",
-            "ist geworden"
+            "Genitiv",
+            "des Kunden",
+            "der Kunden"
           ]
         ]
       },
       "examples": [
         {
-          "german": "Nach dem Zweiten Weltkrieg wurde Deutschland geteilt.",
-          "english": "After the Second World War, Germany was divided."
+          "german": "Ich habe den Kunden zurückgerufen.",
+          "english": "I called the customer back."
         },
         {
-          "german": "Ab 1961 trennte eine Mauer Ost- und West-Berlin.",
-          "english": "From 1961 a wall separated East and West Berlin."
+          "german": "Kannst du dem Kollegen helfen?",
+          "english": "Can you help the colleague?"
         },
         {
-          "german": "Vor über dreißig Jahren fiel die Mauer.",
-          "english": "More than thirty years ago the Wall fell."
+          "german": "Wir haben einen Experten gefragt.",
+          "english": "We asked an expert."
         },
         {
-          "german": "Während der Teilung durften viele DDR-Bürger nicht reisen.",
-          "english": "During the division many GDR citizens were not allowed to travel."
+          "german": "Der Automat gibt dem Studenten kein Geld.",
+          "english": "The machine does not give the student any money."
         },
         {
-          "german": "Seit 1990 ist Deutschland wiedervereinigt.",
-          "english": "Germany has been reunified since 1990."
+          "german": "Guten Tag, Herr Müller – ich habe eine Frage an Herrn Müller.",
+          "english": "Good day, Mr Müller – I have a question for Mr Müller."
         }
       ],
       "exercises": [
         {
-          "sentence": "Die Mauer ___ 1989. (fallen, Präteritum)",
+          "sentence": "Ich spreche mit dem Kollege___.",
           "answers": [
-            "fiel"
+            "n"
           ],
           "hint": ""
         },
         {
-          "sentence": "Viele Menschen ___ in den Westen. (fliehen, Präteritum)",
+          "sentence": "Wir brauchen einen Experte___.",
           "answers": [
-            "flohen"
+            "n"
           ],
           "hint": ""
         },
         {
-          "sentence": "___ dem Krieg lag Berlin in Trümmern. (after)",
+          "sentence": "Kennst du den Student___ aus Spanien?",
           "answers": [
-            "Nach",
-            "nach"
+            "en"
           ],
           "hint": ""
         },
         {
-          "sentence": "Ich wohne ___ fünf Jahren in Berlin. (still true)",
+          "sentence": "Ich schreibe Herr___ Schmidt eine E-Mail.",
           "answers": [
-            "seit"
+            "n"
           ],
           "hint": ""
         },
         {
-          "sentence": "Die Demonstrationen ___ im September. (beginnen)",
+          "sentence": "Der Kunde ___ zufrieden. (sein)",
           "answers": [
-            "begannen"
+            "ist"
           ],
-          "hint": ""
+          "hint": "Nominativ – no -n"
         },
         {
-          "sentence": "___ zwei Jahren war ich in Leipzig. (ago)",
+          "sentence": "Frag doch den Nachbar___!",
           "answers": [
-            "Vor",
-            "vor"
+            "n"
           ],
           "hint": ""
         }
       ]
     },
     "listening": {
-      "title": "Ein Zeitzeuge erzählt",
-      "text": "Ich heiße Klaus und bin in Ost-Berlin aufgewachsen. Als die Mauer 1961 gebaut wurde, war ich acht Jahre alt. Meine Tante lebte im Westen, und wir sahen sie achtundzwanzig Jahre lang kaum. Im Herbst 1989 gingen in Leipzig jeden Montag Tausende Menschen auf die Straße. Sie riefen: Wir sind das Volk! Am Abend des neunten November sah ich im Fernsehen eine Pressekonferenz. Ein Politiker sagte, dass die Grenze ab sofort offen sei. Ich konnte es nicht glauben. Ich lief mit meiner Frau zur Bornholmer Straße. Um Mitternacht standen wir zum ersten Mal in West-Berlin. Fremde Menschen umarmten uns. Das war die schönste Nacht meines Lebens.",
+      "title": "Die Hotline",
+      "text": "Sie sind mit dem Kundenservice von ElektroPlus verbunden. Mitarbeiter: Guten Tag, mein Name ist Stein. Was kann ich für Sie tun? Kundin: Meine neue Spülmaschine funktioniert nicht. Sie piept nur und zeigt einen Fehler an: E vierundzwanzig. Mitarbeiter: Haben Sie schon in der Bedienungsanleitung nachgeschaut? Kundin: Ja, aber ich verstehe den Text nicht. Mitarbeiter: Der Fehler bedeutet, dass das Wasser nicht abläuft. Bitte kontrollieren Sie zuerst den Filter. Kundin: Den Filter habe ich schon sauber gemacht. Mitarbeiter: Dann schicke ich Ihnen einen Techniker. Das Gerät hat noch Garantie, deshalb ist die Reparatur kostenlos. Der Kollege kommt am Mittwoch zwischen acht und zwölf Uhr.",
       "questions": [
         {
-          "prompt": "Wie alt war Klaus, als die Mauer gebaut wurde?",
+          "prompt": "Welches Gerät ist kaputt?",
           "options": [
-            "sechs",
-            "acht",
-            "achtzehn"
+            "die Waschmaschine",
+            "die Spülmaschine",
+            "der Kühlschrank"
           ],
           "answer": 1
         },
         {
-          "prompt": "Wo gab es jeden Montag Demonstrationen?",
+          "prompt": "Was bedeutet der Fehler?",
           "options": [
-            "in Berlin",
-            "in Leipzig",
-            "in Dresden"
-          ],
-          "answer": 1
-        },
-        {
-          "prompt": "Wie erfuhr Klaus von der offenen Grenze?",
-          "options": [
-            "aus dem Radio",
-            "im Fernsehen",
-            "von seiner Tante"
-          ],
-          "answer": 1
-        },
-        {
-          "prompt": "Was passierte in West-Berlin?",
-          "options": [
-            "Fremde umarmten sie.",
-            "Sie wurden kontrolliert.",
-            "Sie trafen die Tante."
+            "Das Wasser läuft nicht ab.",
+            "Es gibt keinen Strom.",
+            "Die Tür ist offen."
           ],
           "answer": 0
+        },
+        {
+          "prompt": "Warum ist die Reparatur kostenlos?",
+          "options": [
+            "Das Gerät hat noch Garantie.",
+            "Der Techniker ist ein Freund.",
+            "Es ist ein Sonderangebot."
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Wann kommt der Techniker?",
+          "options": [
+            "Mittwochvormittag",
+            "Montagnachmittag",
+            "heute Abend"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    "reading": {
+      "title": "Reparieren statt wegwerfen",
+      "examPart": "Goethe B1 · Lesen Teil 2 (Zeitungsartikel)",
+      "textType": "Zeitungsartikel",
+      "text": "Jeden ersten Samstag im Monat wird das Nachbarschaftszentrum in Bochum zum Repair-Café. Ehrenamtliche Experten helfen hier jedem Kunden, kaputte Geräte selbst zu reparieren – kostenlos. Heute bringt ein junger Student seinen Toaster mit, ein älterer Herr einen Staubsauger. Der Elektriker Herr Kowalski erklärt dem Jungen geduldig, wie man das Gerät öffnet. „Viele Hersteller bauen Produkte so, dass man sie kaum reparieren kann“, kritisiert er. Die EU hat deshalb ein Recht auf Reparatur beschlossen: Hersteller müssen Ersatzteile länger anbieten. Für den Nachbarn mit dem Staubsauger kommt das zu spät, sein Modell gibt es nicht mehr. Trotzdem findet ein Kollege eine Lösung.",
+      "questions": [
+        {
+          "prompt": "Das Repair-Café findet jede Woche statt.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Die Hilfe im Repair-Café kostet nichts.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Herr Kowalski kritisiert, dass viele Geräte schwer zu reparieren sind.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Der Staubsauger konnte nicht repariert werden.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
         }
       ]
     },
     "writing": {
-      "task": "Erzähl ein wichtiges historisches Ereignis aus deinem Heimatland oder aus der Geschichte deiner Familie (im Präteritum).",
+      "task": "Dein Laptop, Handy oder Haushaltsgerät ist kaputt. Schreib eine Reklamation an den Händler.",
       "points": [
-        "Wann und wo passierte es?",
-        "Was war vorher?",
-        "Was geschah genau?",
-        "Was waren die Folgen – bis heute?"
+        "Was hast du wann gekauft?",
+        "Was funktioniert nicht?",
+        "Was hast du schon probiert?",
+        "Was erwartest du (Reparatur, neues Gerät, Geld)?"
       ],
       "wordRange": {
         "min": 80,
-        "max": 160
+        "max": 120
       },
       "checklist": [
         {
-          "label": "Präteritum unregelmäßig (kam, ging, war, wurde …)",
-          "pattern": "\\b(kam|kamen|ging|gingen|war|waren|wurde|wurden|fiel|blieb|begann|floh|flohen|stand|sah)\\b"
+          "label": "formelle Anrede",
+          "pattern": "^\\s*sehr geehrte"
         },
         {
-          "label": "Präteritum regelmäßig (-te)",
-          "pattern": "\\b\\w+(te|ten)\\b"
+          "label": "funktioniert nicht / kaputt",
+          "pattern": "(funktioniert nicht|kaputt|defekt)"
         },
         {
-          "label": "seit / vor + Zeit",
-          "pattern": "\\b(seit|vor)\\s+\\S+"
+          "label": "Garantie",
+          "pattern": "garantie"
         },
         {
-          "label": "nach / während / ab / bis",
-          "pattern": "\\b(nach|während|ab|bis)\\b"
+          "label": "n-Deklination (Kunden/Kollegen/Experten/Techniker…)",
+          "pattern": "\\b(kunden|kollegen|experten|technikern|nachbarn|herrn)\\b"
         },
         {
-          "label": "Folgen bis heute",
-          "pattern": "(bis heute|heute|folge)"
+          "label": "Forderung (Ich erwarte / Bitte …)",
+          "pattern": "(erwarte|bitte|möchte)"
         }
       ],
       "phrases": [
-        "Im Jahr … geschah etwas, das …",
-        "Damals lebten …",
-        "Vor … Jahren …",
-        "Während …",
-        "Nach … begann …",
-        "Bis heute …"
+        "Sehr geehrte Damen und Herren,",
+        "am … habe ich bei Ihnen … gekauft.",
+        "Leider funktioniert … seit … nicht mehr.",
+        "Ich habe schon …",
+        "Das Gerät hat noch Garantie.",
+        "Ich bitte Sie, …",
+        "Mit freundlichen Grüßen"
       ],
-      "modelText": "Im Jahr 1990, also vor über dreißig Jahren, geschah im Jemen etwas Historisches: Der Norden und der Süden vereinigten sich zu einem Staat. Vorher gab es zwei jemenitische Staaten mit unterschiedlichen politischen Systemen. Meine Großeltern lebten damals in Aden im Süden, aber ein Teil der Familie wohnte im Norden. Während der Teilung konnten sie sich nur selten besuchen. Am 22. Mai 1990 feierten die Menschen auf den Straßen. Mein Großvater erzählte oft, dass er an diesem Tag weinte. Nach der Vereinigung begann aber keine ruhige Zeit: Schon 1994 kam es zu einem Bürgerkrieg. Bis heute ist die Lage schwierig, und viele Familien leben im Ausland."
+      "modelText": "Sehr geehrte Damen und Herren,\n\nam 12. Januar habe ich in Ihrem Geschäft einen Laptop der Marke Nova gekauft. Leider funktioniert der Akku seit einer Woche nicht mehr richtig: Der Laptop geht nach zwanzig Minuten aus.\n\nIch habe schon alle Updates installiert und einen Kollegen gefragt, der Experte für Computer ist. Er meint, dass der Akku defekt ist. Das Gerät hat noch zwei Jahre Garantie.\n\nIch bitte Sie, den Laptop zu reparieren oder mir ein neues Gerät zu schicken. Als Kunde erwarte ich eine schnelle Lösung, weil ich den Laptop für die Arbeit brauche.\n\nMit freundlichen Grüßen\nAhmed Balabid"
     },
     "dialogue": {
-      "title": "Im Museum am Checkpoint Charlie",
-      "situation": "A student and a guide talk at the Berlin Wall museum.",
+      "title": "Im Elektronikladen",
+      "situation": "A customer wants to buy a new phone.",
       "lines": [
         {
-          "speaker": "Studentin",
-          "german": "Wann wurde die Mauer {gebaut}?",
-          "english": "When was the Wall built?"
+          "speaker": "Verkäufer",
+          "german": "Guten Tag! Kann ich Ihnen {helfen}?",
+          "english": "Hello! Can I help you?"
         },
         {
-          "speaker": "Führer",
-          "german": "Im August 1961. Über Nacht {standen} Soldaten an der Grenze.",
-          "english": "In August 1961. Overnight soldiers stood at the border."
+          "speaker": "Kundin",
+          "german": "Ja, ich suche ein Handy für meinen {Neffen}. Er ist sechzehn.",
+          "english": "Yes, I am looking for a phone for my nephew. He is sixteen."
         },
         {
-          "speaker": "Studentin",
-          "german": "Warum {baute} die DDR die Mauer?",
-          "english": "Why did the GDR build the Wall?"
+          "speaker": "Verkäufer",
+          "german": "Dieses Modell ist sehr beliebt bei {Studenten} und Schülern.",
+          "english": "This model is very popular with students and pupils."
         },
         {
-          "speaker": "Führer",
-          "german": "Zu viele Menschen {flohen} in den Westen – fast drei Millionen.",
-          "english": "Too many people fled to the West – almost three million."
+          "speaker": "Kundin",
+          "german": "Wie lange hält der {Akku}?",
+          "english": "How long does the battery last?"
         },
         {
-          "speaker": "Studentin",
-          "german": "Und wie viele Menschen starben {an} der Mauer?",
-          "english": "And how many people died at the Wall?"
+          "speaker": "Verkäufer",
+          "german": "Ungefähr zwei Tage. Und es hat zwei Jahre {Garantie}.",
+          "english": "About two days. And it has a two-year warranty."
         },
         {
-          "speaker": "Führer",
-          "german": "Mindestens 140. {Während} der Teilung versuchten viele die Flucht.",
-          "english": "At least 140. During the division many attempted to escape."
+          "speaker": "Kundin",
+          "german": "Kann ich es umtauschen, wenn es dem {Jungen} nicht gefällt?",
+          "english": "Can I exchange it if the boy does not like it?"
         },
         {
-          "speaker": "Studentin",
-          "german": "Unglaublich. Und {seit} wann gibt es dieses Museum?",
-          "english": "Incredible. And since when has this museum existed?"
+          "speaker": "Verkäufer",
+          "german": "Ja, innerhalb von vierzehn {Tagen}.",
+          "english": "Yes, within fourteen days."
         },
         {
-          "speaker": "Führer",
-          "german": "Seit 1962 – also schon {vor} dem Mauerfall.",
-          "english": "Since 1962 – so even before the fall of the Wall."
+          "speaker": "Kundin",
+          "german": "Super, dann nehme ich es. Kann ich mit {Karte} zahlen?",
+          "english": "Great, then I will take it. Can I pay by card?"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 3 (über ein Thema sprechen)",
+      "task": "Du rufst bei einer Hotline an, weil dein Gerät kaputt ist. Benutze Nomen der n-Deklination (Kunde, Kollege, Experte, Herr …).",
+      "points": [
+        "Wer bist du und was ist kaputt?",
+        "Was hast du schon probiert?",
+        "Was erwartest du?",
+        "Frag nach einem Techniker."
+      ],
+      "phrases": [
+        "Ich bin Kunde / Kundin bei Ihnen seit …",
+        "Ich habe schon einen Kollegen gefragt.",
+        "Könnten Sie mir einen Experten schicken?",
+        "Ich möchte mit Herrn … sprechen."
+      ],
+      "modelAnswer": "Guten Tag, ich bin seit fünf Jahren Kunde bei Ihnen. Meine Waschmaschine, die ich vor einem Jahr gekauft habe, pumpt kein Wasser mehr ab. Ich habe schon den Filter sauber gemacht und einen Kollegen um Rat gefragt, aber das hat nicht geholfen. Das Gerät hat noch Garantie. Könnten Sie mir bitte einen Experten oder einen Techniker schicken? Am besten wäre ein Termin am Vormittag. Letzte Woche habe ich schon mit Herrn Schulz gesprochen, er wollte mich zurückrufen."
     },
     "quizzes": {
       "grammar": [
         {
-          "prompt": "Präteritum von „sehen“ (wir):",
+          "prompt": "Ich habe den ___ angerufen.",
           "options": [
-            "sahen",
-            "sehten",
-            "gesehen"
+            "Kunde",
+            "Kunden",
+            "Kundes"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Der ___ hat eine Frage.",
+          "options": [
+            "Student",
+            "Studenten",
+            "Studente"
           ],
           "answer": 0
         },
         {
-          "prompt": "Präteritum von „denken“ (ich):",
+          "prompt": "Wir helfen dem ___.",
           "options": [
-            "dachte",
-            "denkte",
-            "dank"
+            "Nachbarn",
+            "Nachbar",
+            "Nachbare"
           ],
           "answer": 0
         },
         {
-          "prompt": "„Ich lerne ___ drei Jahren Deutsch.“ (still learning)",
+          "prompt": "Welches Nomen gehört zur n-Deklination?",
           "options": [
-            "seit",
-            "vor",
-            "nach"
+            "der Lehrer",
+            "der Kollege",
+            "der Tisch"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
-          "prompt": "„Vor zehn Jahren“ bedeutet …",
+          "prompt": "Ich schreibe Herrn Wolf. „Herrn“ ist …",
           "options": [
-            "ten years ago",
-            "for ten years",
-            "in ten years"
-          ],
-          "answer": 0
-        },
-        {
-          "prompt": "Welche Form ist richtig?",
-          "options": [
-            "1989 fiel die Mauer.",
-            "In 1989 fiel die Mauer.",
-            "Im 1989 fiel die Mauer."
+            "Dativ der n-Deklination",
+            "Plural",
+            "ein Fehler"
           ],
           "answer": 0
         }
       ],
       "mixed": [
         {
-          "prompt": "Wann fiel die Berliner Mauer?",
+          "prompt": "Was liest man, wenn man ein Gerät nicht versteht?",
           "options": [
-            "am 9. November 1989",
-            "am 3. Oktober 1990",
-            "am 13. August 1961"
+            "die Bedienungsanleitung",
+            "die Rechnung",
+            "den Vertrag"
           ],
           "answer": 0
         },
         {
-          "prompt": "Was ist ein „Zeitzeuge“?",
+          "prompt": "„funktionieren“ – Gegenteil:",
           "options": [
-            "jemand, der eine historische Zeit erlebt hat",
-            "ein Historiker",
-            "ein Uhrmacher"
+            "kaputt sein",
+            "einschalten",
+            "reparieren"
           ],
           "answer": 0
         },
         {
-          "prompt": "Im Hörtext: Was riefen die Menschen in Leipzig?",
+          "prompt": "Im Hörtext: Was hat die Kundin schon sauber gemacht?",
           "options": [
-            "Wir sind das Volk!",
-            "Die Mauer muss weg!",
-            "Freiheit jetzt!"
+            "die Tür",
+            "den Filter",
+            "den Boden"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "„die Erfindung“ kommt von …",
+          "options": [
+            "erfinden",
+            "finden",
+            "empfinden"
           ],
           "answer": 0
         },
         {
-          "prompt": "„fliehen“ – Perfekt:",
+          "prompt": "„einschalten“ – Gegenteil:",
           "options": [
-            "ist geflohen",
-            "hat geflohen",
-            "ist geflieht"
-          ],
-          "answer": 0
-        },
-        {
-          "prompt": "Wann ist der Tag der Deutschen Einheit?",
-          "options": [
-            "3. Oktober",
-            "9. November",
-            "1. Mai"
+            "ausschalten",
+            "umschalten",
+            "anschalten"
           ],
           "answer": 0
         }
@@ -1509,6 +1668,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Umfrage: Junge Menschen und Politik",
+      "examPart": "Goethe B1 · Lesen Teil 2 (Zeitungsartikel)",
+      "textType": "Zeitungsartikel",
+      "text": "Junge Menschen in Deutschland interessieren sich mehr für Politik als oft angenommen. Das ist das Ergebnis einer neuen Meinungsumfrage. 68 Prozent der 16- bis 25-Jährigen gaben an, regelmäßig Nachrichten zu verfolgen. Die Studienleiterin erklärte, das Interesse sei vor allem bei Themen wie Klima und Wohnen gestiegen. Allerdings fühlen sich viele von den Parteien nicht vertreten. Ein Befragter sagte, die Politiker verstünden die Probleme junger Leute nicht. Eine Mehrheit wünscht sich deshalb, dass schon ab 16 bei der Bundestagswahl gewählt werden darf. Kritiker meinen dagegen, Jugendliche seien dafür noch nicht reif genug. Die Regierung will das Gesetz im nächsten Jahr prüfen.",
+      "questions": [
+        {
+          "prompt": "Wie viele junge Menschen verfolgen regelmäßig Nachrichten?",
+          "options": [
+            "16 Prozent",
+            "25 Prozent",
+            "68 Prozent"
+          ],
+          "answer": 2
+        },
+        {
+          "prompt": "Bei welchen Themen ist das Interesse gestiegen?",
+          "options": [
+            "Klima und Wohnen",
+            "Sport und Musik",
+            "Wirtschaft und Steuern"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Was wünscht sich eine Mehrheit der Befragten?",
+          "options": [
+            "Wahlrecht ab 16 bei der Bundestagswahl",
+            "weniger Parteien",
+            "keine Umfragen mehr"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Was sagen die Kritiker?",
+          "options": [
+            "Jugendliche seien nicht reif genug.",
+            "Die Umfrage sei falsch.",
+            "Die Regierung sei zu jung."
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib eine kurze Zeitungsmeldung über eine (erfundene) Diskussion in deiner Stadt. Gib mindestens drei Meinungen in indirekter Rede wieder.",
       "points": [
@@ -1597,6 +1800,23 @@ export default [
           "english": "Very good. The most important thing is that you go and vote!"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 3 (über ein Thema sprechen)",
+      "task": "Gib wieder, was in einer Nachricht oder Diskussion gesagt wurde (indirekte Rede), und sag dann deine eigene Meinung.",
+      "points": [
+        "Wer hat etwas gesagt?",
+        "Was wurde behauptet?",
+        "Welche Gegenmeinung gab es?",
+        "Was denkst du?"
+      ],
+      "phrases": [
+        "Der Minister sagte, er sei …",
+        "Laut der Studie habe …",
+        "Kritiker meinen, … werde …",
+        "Ich persönlich finde, dass …"
+      ],
+      "modelAnswer": "Gestern habe ich in den Nachrichten einen Bericht über den öffentlichen Verkehr gesehen. Die Verkehrsministerin sagte, das Deutschlandticket sei ein großer Erfolg. Laut einer Studie fahre jetzt jeder Vierte häufiger mit Bus und Bahn. Kritiker meinten dagegen, das Ticket sei zu teuer für den Staat, und die Züge würden immer voller. Ein Pendler erzählte, er habe jeden Tag Verspätung. Ich persönlich finde das Ticket sehr gut, aber man muss gleichzeitig in die Bahn investieren."
     },
     "quizzes": {
       "grammar": [
@@ -1923,6 +2143,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Die lange Reise einer Jeans",
+      "examPart": "Goethe B1 · Lesen Teil 2 (Zeitungsartikel)",
+      "textType": "Zeitungsartikel",
+      "text": "Bevor eine Jeans in einem deutschen Geschäft hängt, hat sie oft schon 50.000 Kilometer hinter sich. Die Baumwolle wächst in Indien, gefärbt wird in China, genäht in Bangladesch. Je länger die Lieferkette ist, desto schwieriger ist es zu kontrollieren, unter welchen Bedingungen gearbeitet wird. Seit 2023 gilt deshalb in Deutschland das Lieferkettengesetz. Große Unternehmen müssen nachweisen, dass ihre Zulieferer Menschenrechte achten. Kritiker aus der Wirtschaft klagen über mehr Bürokratie und Kosten. Menschenrechtsorganisationen sagen dagegen: Je mehr Druck auf die Firmen ausgeübt wird, umso besser werden die Arbeitsbedingungen. Für Kunden bleibt es trotzdem schwer, fair zu kaufen.",
+      "questions": [
+        {
+          "prompt": "Die Jeans wird komplett in einem Land produziert.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Lange Lieferketten sind schwer zu kontrollieren.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Das Lieferkettengesetz gilt für alle kleinen Läden.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Die Wirtschaft kritisiert die zusätzliche Bürokratie.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib einen Kommentar: „Globalisierung – Chance oder Gefahr?“",
       "points": [
@@ -2012,6 +2272,23 @@ export default [
           "english": "Agreed. The sooner we act, the better."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+      "task": "Präsentiere Vor- und Nachteile der Globalisierung an einem Beispiel aus deinem Alltag. Benutze je … desto / umso.",
+      "points": [
+        "Dein Beispiel",
+        "Vorteile",
+        "Nachteile",
+        "Dein Fazit"
+      ],
+      "phrases": [
+        "Ein gutes Beispiel ist …",
+        "Je billiger …, desto …",
+        "Je mehr …, umso …",
+        "Insgesamt …"
+      ],
+      "modelAnswer": "Ein gutes Beispiel für Globalisierung ist mein Handy. Es wurde in den USA entwickelt, in China gebaut und die Rohstoffe kommen aus Afrika. Ein Vorteil ist der Preis: Je mehr Geräte weltweit verkauft werden, desto günstiger werden sie. Außerdem kann ich mit meiner Familie auf der ganzen Welt sprechen. Ein Nachteil sind die Arbeitsbedingungen in den Minen. Je mehr wir kaufen, umso mehr Müll entsteht auch. Insgesamt sollten wir Geräte länger benutzen."
     },
     "quizzes": {
       "grammar": [
@@ -2359,6 +2636,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Leserbrief: Freundschaft auf Distanz",
+      "examPart": "Goethe B1 · Lesen Teil 1 (Blogtext)",
+      "textType": "Leserbrief",
+      "text": "Liebe Redaktion, Ihr Artikel über Freundschaften hat mich sehr berührt. Meine beste Freundin Clara und ich kennen uns seit der Grundschule. Vor vier Jahren ist sie nach Kanada gezogen. Am Anfang haben wir uns jeden Tag geschrieben, dann immer seltener. Irgendwann war ich enttäuscht und habe mir Sorgen gemacht, dass wir uns verlieren. Letzten Sommer haben wir uns endlich wiedergesehen und offen miteinander gesprochen. Clara hatte genau die gleiche Angst! Seitdem telefonieren wir jeden Sonntag. Ich habe mir vorgenommen, nicht mehr zu warten, bis sie sich meldet. Eine Freundschaft muss man pflegen – auch über 6.000 Kilometer. Mit freundlichen Grüßen, Anja Böhm",
+      "questions": [
+        {
+          "prompt": "Anja und Clara kennen sich seit der Universität.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Nach Claras Umzug haben sie sich immer seltener geschrieben.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Clara hatte keine Angst, die Freundschaft zu verlieren.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Die beiden telefonieren jetzt regelmäßig.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Ein Freund / eine Freundin hat dich enttäuscht. Schreib ihm/ihr eine ehrliche, aber freundliche Nachricht.",
       "points": [
@@ -2448,6 +2765,23 @@ export default [
           "english": "Of course. We can rely on each other."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+      "task": "Sprich über eine wichtige Freundschaft. Benutze Reflexivpronomen im Dativ und einander.",
+      "points": [
+        "Wie habt ihr euch kennengelernt?",
+        "Was schätzt ihr aneinander?",
+        "Gab es einen Konflikt?",
+        "Was wünschst du dir für die Zukunft?"
+      ],
+      "phrases": [
+        "Wir haben uns … kennengelernt.",
+        "Wir vertrauen einander.",
+        "Ich mache mir Sorgen, dass …",
+        "Ich wünsche mir, dass …"
+      ],
+      "modelAnswer": "Meinen besten Freund habe ich an der Universität kennengelernt. Wir haben uns gegenseitig bei den Prüfungen geholfen und viel voneinander gelernt. Wir vertrauen einander völlig. Einmal hatten wir einen großen Streit, weil er sich mein Auto geliehen und einen Unfall gehabt hatte. Ich war enttäuscht, weil er es mir nicht sofort erzählt hat. Später haben wir uns ausgesprochen. Heute wohnen wir in verschiedenen Ländern. Ich wünsche mir, dass wir uns trotzdem nicht aus den Augen verlieren."
     },
     "quizzes": {
       "grammar": [
@@ -2777,6 +3111,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Buchtipp der Woche",
+      "examPart": "Goethe B1 · Lesen Teil 3 (Anzeigen)",
+      "textType": "Rezension",
+      "text": "In ihrem neuen Roman erzählt die Schriftstellerin Marta Lindner die Geschichte einer Familie, deren Bauernhof im Schwarzwald seit 300 Jahren existiert. Die Hauptfigur ist Johanna, eine junge Ärztin, deren Großvater plötzlich stirbt. Sie muss entscheiden, ob sie den Hof übernimmt oder in Berlin bleibt. Lindner, deren erstes Buch in zwölf Sprachen übersetzt wurde, beschreibt die Landschaft mit großer Liebe zum Detail. Manche Kritiker finden die Handlung etwas langsam. Wer aber Geduld hat, wird mit einem überraschenden Ende belohnt. Am 12. März liest die Autorin in der Stadtbibliothek. Eintritt 8 Euro, Karten an der Abendkasse.",
+      "questions": [
+        {
+          "prompt": "Wo spielt der Roman?",
+          "options": [
+            "in Berlin",
+            "im Schwarzwald",
+            "in zwölf Ländern"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Wer ist Johanna?",
+          "options": [
+            "die Autorin",
+            "eine junge Ärztin",
+            "die Großmutter"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was kritisieren manche Kritiker?",
+          "options": [
+            "die langsame Handlung",
+            "das Ende",
+            "die Landschaftsbeschreibung"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Wo kann man Karten für die Lesung kaufen?",
+          "options": [
+            "online",
+            "an der Abendkasse",
+            "im Buchladen"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib eine Buch-, Film- oder Ausstellungskritik für einen Blog.",
       "points": [
@@ -2866,6 +3244,23 @@ export default [
           "english": "Yes, in March at the city library. I will reserve seats for us!"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+      "task": "Stell ein Buch oder einen Film vor, das/den du empfehlen würdest. Benutze dessen und deren.",
+      "points": [
+        "Titel und Autor/Regisseur",
+        "Worum geht es?",
+        "Was gefällt dir besonders?",
+        "Für wen ist es geeignet?"
+      ],
+      "phrases": [
+        "Es geht um einen Mann, dessen …",
+        "Die Autorin, deren …",
+        "Besonders gefallen hat mir …",
+        "Ich empfehle es allen, die …"
+      ],
+      "modelAnswer": "Ich möchte euch den Roman „Der Hals der Giraffe“ von Judith Schalansky vorstellen. Es geht um eine Biologielehrerin, deren Schule in einer ostdeutschen Kleinstadt bald geschlossen wird. Sie ist eine strenge Frau, deren Leben nur aus Regeln besteht. Besonders gefallen hat mir die Sprache, die oft ironisch ist. Die Autorin, deren Bücher auch sehr schön gestaltet sind, hat viele Preise bekommen. Ich empfehle das Buch allen, die sich für Biologie und für Menschen interessieren."
     },
     "quizzes": {
       "grammar": [
@@ -3195,6 +3590,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Carsharing: So funktioniert’s",
+      "examPart": "Goethe B1 · Lesen Teil 5 (Hinweise und Regeln)",
+      "textType": "Nutzungsbedingungen",
+      "text": "Unsere Elektroautos lassen sich ganz einfach per App öffnen und starten. Die Registrierung ist in fünf Minuten erledigt; der Führerschein muss allerdings einmal in einer Partnerfiliale geprüft werden. Bitte beachten Sie: Die Fahrzeuge sind nur innerhalb des Geschäftsgebiets abzustellen. Ein Fahrzeug, das außerhalb abgestellt wird, kostet eine Gebühr von 50 Euro. Liegt der Ladestand unter 20 Prozent, schließen Sie das Auto bitte an einer Ladestation an – dafür bekommen Sie 15 Freiminuten. Rauchen und Tiere sind im Fahrzeug nicht erlaubt. Schäden sind vor Fahrtbeginn in der App zu melden. Die Reichweite beträgt je nach Modell 250 bis 400 Kilometer.",
+      "questions": [
+        {
+          "prompt": "Wie öffnet man die Autos?",
+          "options": [
+            "mit einem Schlüssel",
+            "mit der App",
+            "mit dem Führerschein"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was passiert, wenn man das Auto außerhalb des Gebiets abstellt?",
+          "options": [
+            "Man bekommt Freiminuten.",
+            "Man zahlt 50 Euro.",
+            "Nichts."
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Wann bekommt man 15 Freiminuten?",
+          "options": [
+            "wenn man das Auto lädt",
+            "wenn man Schäden meldet",
+            "bei der Registrierung"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Wann muss man Schäden melden?",
+          "options": [
+            "nach der Fahrt",
+            "vor Fahrtbeginn",
+            "nur bei Unfällen"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib einen Vorschlag an deine Stadtverwaltung, wie der Verkehr verbessert werden kann.",
       "points": [
@@ -3284,6 +3723,23 @@ export default [
           "english": "Yes, it can be ordered directly with the car and is easy to install."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 3 (über ein Thema sprechen)",
+      "task": "Wie sollte der Verkehr in deiner Stadt in Zukunft aussehen? Benutze Passiversatz (man, lässt sich, ist zu …, -bar).",
+      "points": [
+        "Was ist heute das Problem?",
+        "Was lässt sich leicht ändern?",
+        "Was ist schwer umsetzbar?",
+        "Dein Vorschlag"
+      ],
+      "phrases": [
+        "Das Problem lässt sich lösen, indem …",
+        "Man könnte …",
+        "… ist leicht machbar.",
+        "… ist kaum zu bezahlen."
+      ],
+      "modelAnswer": "In meiner Stadt gibt es zu viele Autos und zu wenig Platz. Dieses Problem lässt sich aber teilweise lösen. Man könnte zum Beispiel mehr Fahrradstraßen einrichten, das ist relativ leicht machbar. Auch Carsharing-Angebote sind schnell umsetzbar. Schwieriger ist der Ausbau der U-Bahn, denn neue Linien sind kaum zu bezahlen und dauern Jahrzehnte. Mein Vorschlag: Die Innenstadt sollte nur noch für Busse, Taxis und Lieferverkehr befahrbar sein."
     },
     "quizzes": {
       "grammar": [
@@ -3624,6 +4080,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "E-Mail: Vegan zu Weihnachten?",
+      "examPart": "Goethe B1 · Lesen Teil 1 (Blogtext)",
+      "textType": "Persönliche E-Mail",
+      "text": "Hallo Mama, ich wollte dir eigentlich schon letzte Woche schreiben. Du weißt ja, dass Tim seit einem Jahr vegan lebt. Ich habe es auch mal ausprobiert und, ehrlich gesagt, schmeckt es mir richtig gut! Kannst du an Weihnachten vielleicht mal ein Gericht ohne Fleisch kochen? Du musst ja nicht gleich das ganze Menü ändern. Papa wird halt seine Gans essen wollen, das ist eben Tradition. Aber zusätzlich wäre doch ein Rotkohl mit Maronen und Knödeln toll. Wir bringen auch einen Nachtisch mit, aus regionalen Äpfeln. Ruf mich doch heute Abend mal an, dann können wir alles besprechen. Liebe Grüße, Hanna",
+      "questions": [
+        {
+          "prompt": "Hanna lebt seit einem Jahr vegan.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Hanna möchte, dass die Mutter das ganze Weihnachtsmenü ändert.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Der Vater möchte wahrscheinlich Gans essen.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Hanna und Tim bringen einen Nachtisch mit.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib eine lockere Nachricht an Freunde: Du lädst sie zu einem Essen mit Gerichten aus deinem Land ein.",
       "points": [
@@ -3713,6 +4209,23 @@ export default [
           "english": "My parents are coming tomorrow – did you forget?"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 1 (gemeinsam etwas planen)",
+      "task": "Ihr plant ein Abendessen für Freunde, von denen einige vegetarisch essen. Klingt natürlich – benutze Modalpartikeln.",
+      "points": [
+        "Was kochen wir?",
+        "Wer kauft ein?",
+        "Was gibt es zum Nachtisch?",
+        "Um wie viel Uhr?"
+      ],
+      "phrases": [
+        "Lass uns doch mal …",
+        "Das ist ja eine gute Idee!",
+        "Dann nehmen wir eben …",
+        "Eigentlich wollte ich …"
+      ],
+      "modelAnswer": "Lass uns doch mal etwas Neues ausprobieren! Lena und Max essen ja kein Fleisch. Wie wäre es mit einem großen Gemüsecurry? Das schmeckt eigentlich allen. Ich kann morgen mal auf den Markt gehen und das Gemüse kaufen. Kannst du dann den Reis und die Getränke besorgen? Zum Nachtisch machen wir halt einen einfachen Obstsalat, das geht schnell. Eigentlich wollte ich ja Kuchen backen, aber dafür habe ich keine Zeit. Passt dir sieben Uhr? Dann treffen wir uns doch um sechs zum Kochen."
     },
     "quizzes": {
       "grammar": [
@@ -4040,6 +4553,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Anerkennung ausländischer Abschlüsse",
+      "examPart": "Goethe B1 · Lesen Teil 5 (Hinweise und Regeln)",
+      "textType": "Behördeninformation",
+      "text": "Sie haben Ihren Berufsabschluss im Ausland gemacht und möchten in Deutschland in Ihrem Beruf arbeiten? In vielen Berufen, zum Beispiel als Arzt oder Lehrerin, brauchen Sie eine offizielle Anerkennung. Ingenieure dürfen oft auch ohne Anerkennung arbeiten, statt auf einen Bescheid zu warten. Für die Blaue Karte EU muss Ihr Hochschulabschluss aber in der Datenbank „anabin“ als vergleichbar gelten. Reichen Sie Ihre Unterlagen nicht ein, ohne sie vorher übersetzen zu lassen: Nur beglaubigte Übersetzungen werden akzeptiert. Das Verfahren dauert bis zu drei Monate und kostet zwischen 100 und 600 Euro. Die Beratungsstellen des Programms „Integration durch Qualifizierung“ helfen kostenlos.",
+      "questions": [
+        {
+          "prompt": "Ärzte brauchen in Deutschland eine offizielle Anerkennung.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Ingenieure müssen immer auf eine Anerkennung warten.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Man darf die Unterlagen auch ohne Übersetzung einreichen.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Die Beratung von „Integration durch Qualifizierung“ ist kostenlos.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib einen Ratgeber-Text für neue Fachkräfte in Deutschland: „Fünf Tipps für einen guten Start“.",
       "points": [
@@ -4129,6 +4682,23 @@ export default [
           "english": "Great, thank you very much for the advice!"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+      "task": "Präsentiere, was Deutschland tun sollte, um ausländische Fachkräfte besser zu integrieren. Benutze statt … zu, ohne … zu, anstatt dass.",
+      "points": [
+        "Welche Probleme gibt es?",
+        "Was läuft schon gut?",
+        "Was sollte sich ändern?",
+        "Deine Erfahrung oder Meinung"
+      ],
+      "phrases": [
+        "Statt … zu …, sollte man …",
+        "Viele beginnen zu arbeiten, ohne …",
+        "Anstatt dass die Behörden …, …",
+        "Aus meiner Sicht …"
+      ],
+      "modelAnswer": "Deutschland braucht dringend Fachkräfte, aber viele Verfahren sind zu kompliziert. Ein Problem ist, dass man oft monatelang wartet, ohne zu wissen, wann der Bescheid kommt. Gut finde ich, dass es kostenlose Beratungsstellen gibt. Statt Papierformulare zu verlangen, sollten die Behörden alles digital anbieten. Anstatt dass jedes Bundesland eigene Regeln hat, sollte es ein einheitliches System geben. Aus meiner Sicht sind auch berufsbezogene Deutschkurse sehr wichtig, damit die Integration im Team funktioniert."
     },
     "quizzes": {
       "grammar": [
@@ -4460,6 +5030,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Ihre Beschwerde vom 3. Mai",
+      "examPart": "Goethe B1 · Lesen Teil 5 (Hinweise und Regeln)",
+      "textType": "Formeller Brief",
+      "text": "Sehr geehrte Frau Petrović, vielen Dank für Ihr Schreiben bezüglich der Verspätung Ihres Fluges LX 1102 nach Zürich. Wir bedauern sehr, dass Sie am Zielort erst mit vier Stunden Verspätung angekommen sind. Nach Prüfung Ihres Falls können wir Ihnen eine Entschädigung in Höhe von 250 Euro anbieten. Der Betrag wird innerhalb von 14 Tagen auf Ihr Konto überwiesen. Eine Erstattung der Hotelkosten ist leider nicht möglich, da Sie am selben Tag weiterreisen konnten. Sollten Sie mit unserer Entscheidung nicht einverstanden sein, können Sie sich an die Schlichtungsstelle wenden. Für die entstandenen Unannehmlichkeiten bitten wir um Entschuldigung. Mit freundlichen Grüßen, Ihr Kundenservice",
+      "questions": [
+        {
+          "prompt": "Wie viel Verspätung hatte der Flug?",
+          "options": [
+            "zwei Stunden",
+            "vier Stunden",
+            "einen Tag"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was bietet die Fluggesellschaft an?",
+          "options": [
+            "250 Euro Entschädigung",
+            "einen Gutschein",
+            "einen kostenlosen Flug"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Warum werden die Hotelkosten nicht erstattet?",
+          "options": [
+            "Frau Petrović hatte keine Rechnung.",
+            "Sie konnte am selben Tag weiterreisen.",
+            "Die Frist ist abgelaufen."
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was kann sie tun, wenn sie nicht einverstanden ist?",
+          "options": [
+            "sich an die Schlichtungsstelle wenden",
+            "den Flug stornieren",
+            "nichts mehr"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Prüfungsaufgabe: Du hast in einem Online-Shop eine Kaffeemaschine bestellt. Sie kam zehn Tage zu spät und ist beschädigt. Schreib eine Beschwerde.",
       "points": [
@@ -4551,6 +5165,23 @@ export default [
           "english": "Gladly. Thank you very much for your help."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 3 (über ein Thema sprechen)",
+      "task": "Du rufst bei einem Hotel an und beschwerst dich höflich, aber bestimmt. Benutze formelle Sprache.",
+      "points": [
+        "Grund der Beschwerde",
+        "Was genau war das Problem?",
+        "Was erwartest du?",
+        "Bis wann?"
+      ],
+      "phrases": [
+        "Ich rufe bezüglich … an.",
+        "Leider musste ich feststellen, dass …",
+        "Ich würde Sie bitten, …",
+        "Ich erwarte eine Antwort bis …"
+      ],
+      "modelAnswer": "Guten Tag, mein Name ist Weber. Ich rufe bezüglich meines Aufenthalts in Ihrem Hotel vom 4. bis 7. Juni an. Leider musste ich feststellen, dass die Klimaanlage in meinem Zimmer nicht funktionierte. Ich habe das zweimal an der Rezeption gemeldet, aber es wurde nichts repariert. Bei über dreißig Grad konnte ich kaum schlafen. Ich würde Sie daher bitten, mir einen angemessenen Teil des Zimmerpreises zu erstatten. Ich erwarte Ihre Antwort bis Ende nächster Woche. Vielen Dank für Ihr Verständnis."
     },
     "quizzes": {
       "grammar": [
@@ -4889,6 +5520,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Prüfungstipps von einer Prüferin",
+      "examPart": "Goethe B1 · Lesen Teil 2 (Zeitungsartikel)",
+      "textType": "Interview",
+      "text": "Frau Yilmaz, Sie sind seit zehn Jahren Prüferin für das Goethe-Zertifikat B1. Was machen die Kandidaten am häufigsten falsch? „Viele lesen die Aufgabenstellung nicht genau. Im Schreibteil müssen alle Punkte bearbeitet werden, sonst gibt es Abzüge, auch wenn der Text sonst gut ist.“ Und beim Sprechen? „Die Nervosität ist das größte Problem. Dabei erwarten wir keine perfekte Grammatik. Wichtiger ist, dass man flüssig spricht und auf den Partner reagiert.“ Wie bereitet man sich am besten vor? „Machen Sie Modelltests unter Prüfungsbedingungen, also mit Uhr. Und hören Sie jeden Tag deutsches Radio. Wer regelmäßig übt, statt alles in der letzten Woche zu lernen, hat die besten Chancen.“",
+      "questions": [
+        {
+          "prompt": "Viele Kandidaten lesen die Aufgabenstellung nicht genau.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Im Schreibteil kann man einzelne Punkte weglassen, wenn der Text gut ist.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Beim Sprechen ist perfekte Grammatik am wichtigsten.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Frau Yilmaz empfiehlt, Modelltests mit Uhr zu machen.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Prüfungsaufgabe (Forum, Schreiben Teil 2): „Sollte man für die Einbürgerung einen Sprachnachweis verlangen?“ Schreib deine Meinung (ca. 80–100 Wörter).",
       "points": [
@@ -4978,6 +5649,23 @@ export default [
           "english": "Exactly. I will take care of the present, and you write everyone an invitation."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe B1 · Sprechen Teil 1 (gemeinsam etwas planen)",
+      "task": "Ihr wollt euch zusammen auf die B1-Prüfung vorbereiten. Plant einen Lernplan für die letzten vier Wochen.",
+      "points": [
+        "Wann und wo lernt ihr?",
+        "Welche Prüfungsteile übt ihr wann?",
+        "Welche Materialien nutzt ihr?",
+        "Wie belohnt ihr euch?"
+      ],
+      "phrases": [
+        "Ich schlage vor, dass wir …",
+        "Was hältst du davon, wenn …?",
+        "Das ist eine gute Idee, aber …",
+        "Dann machen wir es so: …"
+      ],
+      "modelAnswer": "Ich schlage vor, dass wir uns zweimal pro Woche in der Bibliothek treffen, zum Beispiel dienstags und samstags. Was hältst du davon, wenn wir jede Woche einen Prüfungsteil schwerpunktmäßig üben? In der ersten Woche Lesen, dann Hören, dann Schreiben und am Ende Sprechen. Für das Schreiben können wir unsere Texte gegenseitig korrigieren. Außerdem machen wir am Ende jeder Woche einen Modelltest mit Uhr. Und wenn wir fertig sind, gehen wir zusammen essen. Dann machen wir es so!"
     },
     "quizzes": {
       "grammar": [

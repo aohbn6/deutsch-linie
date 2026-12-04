@@ -547,3 +547,113 @@ textarea {
   background: #fffaf0;
   font-size: 15px;
 }
+
+/* ---------- Reading ---------- */
+
+.reading-text {
+  padding: 18px 20px;
+  border: 1.5px solid var(--color-paper-border);
+  border-radius: var(--radius-medium);
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.reading-text h3 { margin: 2px 0 10px; }
+.reading-text p { margin: 0 0 10px; }
+
+.reading-type {
+  color: var(--color-text-muted-on-paper);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Speaking ---------- */
+
+.repeat-lines {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.repeat-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-small);
+  background: #fff;
+}
+
+.repeat-line .grow { flex: 1 1 260px; font-size: 15.5px; }
+.repeat-controls { display: flex; gap: 6px; }
+.repeat-result { flex-basis: 100%; font-size: 14px; }
+.repeat-result:empty { display: none; }
+
+.recorder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 10px;
+}
+
+.recorder audio { width: min(100%, 320px); }
+
+.recorder.is-recording .counter::before {
+  content: '●';
+  margin-right: 6px;
+  color: var(--color-wrong);
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink { to { visibility: hidden; } }
+
+.transcript {
+  padding: 10px 14px;
+  border: 1.5px dashed var(--color-paper-border);
+  border-radius: var(--radius-medium);
+  background: #fffaf0;
+}
+
+.transcript p { margin: 4px 0 0; }
+
+.self-check {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.self-check label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.self-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--color-correct); }
+
+/* ---------- Modultest ---------- */
+
+.test-part h2 { margin-top: 0; }
+.test-part > .counter { margin-top: 10px; font-weight: 700; }
+.test-reading + .test-reading { margin-top: 22px; padding-top: 22px; border-top: 1.5px solid var(--color-paper-border); }
+.test-result { text-align: center; }
+.test-result .row { justify-content: center; }
+
+.grammar-review { margin-top: 14px; text-align: left; }
+
+.phrase-chip {
+  padding: 5px 11px;
+  border: 1.5px solid var(--color-paper-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-ink-text);
+  font-size: 14px;
+}

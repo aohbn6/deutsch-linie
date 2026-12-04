@@ -12,6 +12,8 @@ import { $, escapeHtml, list } from '../utils/dom.js';
 import * as vocabularyStep from '../components/steps/vocabulary.js';
 import * as grammarStep from '../components/steps/grammar.js';
 import * as listeningStep from '../components/steps/listening.js';
+import * as readingStep from '../components/steps/reading.js';
+import * as speakingStep from '../components/steps/speaking.js';
 import * as writingStep from '../components/steps/writing.js';
 import * as dialogueStep from '../components/steps/dialogue.js';
 import * as quizStep from '../components/steps/quiz.js';
@@ -21,8 +23,10 @@ const STEP_COMPONENTS = {
   vocabulary: vocabularyStep,
   grammar: grammarStep,
   listening: listeningStep,
+  reading: readingStep,
   writing: writingStep,
   dialogue: dialogueStep,
+  speaking: speakingStep,
   quiz: quizStep,
   games: gamesStep,
 };
@@ -76,16 +80,21 @@ function renderPanelFooter(session) {
     return `<button class="button button-ink" data-action="open-step" data-step="${nextStep.id}">Weiter: ${nextStep.label} ›</button>`;
   }
   const { next } = getNeighbours(session);
-  return next
-    ? `<a class="button button-ink" href="#${next.id}">Nächste Station: ${escapeHtml(next.title)} ›</a>`
-    : `<a class="button button-ink" href="#${session.level}">Zur Linie ›</a>`;
+  if (!next) {
+    return `<a class="button button-gold" href="#${session.level}-test">Weiter zum Modultest ${LEVELS[session.level].name} ›</a>`;
+  }
+  return `<a class="button button-ink" href="#${next.id}">Nächste Station: ${escapeHtml(next.title)} ›</a>`;
 }
+
+let activeComponent = null;
 
 function renderPanel() {
   const panel = $('#step-panel');
   if (!panel) return;
   const { session, stepId, mode } = sessionContext;
   const component = STEP_COMPONENTS[stepId];
+  if (activeComponent && activeComponent !== component) activeComponent.leave?.();
+  activeComponent = component;
 
   panel.innerHTML = `
     ${component.render(session, mode ?? undefined)}

@@ -70,6 +70,15 @@ test('every session renders all steps, modes, quizzes and games without errors',
     await click('[data-action="listening-check"]');
     await click('[data-action="dictation-check"]');
 
+    await click('[data-action="open-step"][data-step="reading"]');
+    assert.equal(await page.locator('.reading-text').count(), 1, `${session.id}: reading text missing`);
+    await click('[data-action="reading-check"]');
+
+    await click('[data-action="open-step"][data-step="speaking"]');
+    assert.ok(await page.locator('.repeat-line').count() >= 4, `${session.id}: too few repeat lines`);
+    await click('[data-action="speaking-toggle-model"]');
+    await click('[data-action="speaking-submit"]');
+
     await click('[data-action="open-step"][data-step="writing"]');
     await page.fill('#writing-text', session.writing.modelText);
 
@@ -131,7 +140,7 @@ test('words not known go to the review queue and can be reviewed on the dashboar
 
   await page.evaluate(() => { location.hash = 'fortschritt'; });
   await page.waitForSelector('.review-card');
-  assert.match(await page.locator('.review-card').innerText(), /3 Wörter sind heute fällig/);
+  assert.match(await page.locator('.review-card').innerText(), /Heute fällig: 3 Wörter und 0 Grammatikaufgaben/);
 
   await click('[data-action="review-start"]');
   for (let i = 0; i < 3; i += 1) await click('#review-area [data-action="flashcards-known"]');
@@ -193,4 +202,107 @@ test('grammar index opens the grammar step of a session', async () => {
   await click('[data-action="open-grammar"][data-session="b12-4"]');
   await page.waitForSelector('#step-panel h2');
   assert.match(await page.locator('#step-panel h2').first().innerText(), /Konjunktiv I/);
+});
+
+/* ---------- reading, speaking, grammar review and Modultest ---------- */
+
+/** Options are shuffled on screen, so the right one is found by its exact text. */
+async function answerCorrectly(group, questions) {
+  for (const [index, question] of questions.entries()) {
+    const buttons = page.locator(`[data-action="choice-select"][data-group="${group}"][data-question="${index}"]`);
+    const texts = (await buttons.allInnerTexts()).map((text) => text.trim());
+    await buttons.nth(texts.indexOf(question.options[question.answer])).click();
+  }
+}
+
+test('reading step is mastered with correct answers', async () => {
+  await resetProgress();
+  const session = SESSIONS.find((s) => s.id === 'b11-4');
+  await openSession(session.id);
+  await click('[data-action="open-step"][data-step="reading"]');
+  await answerCorrectly('reading', session.reading.questions);
+  await click('[data-action="reading-check"]');
+  assert.equal(await page.locator('#step-nav button.is-done[data-step="reading"]').count(), 1);
+});
+
+test('speaking step works without speech recognition (self-rating) and is mastered', async () => {
+  const context = await browser.newContext();
+  await context.addInitScript(() => {
+    delete window.SpeechRecognition;
+    delete window.webkitSpeechRecognition;
+  });
+  const isolated = await context.newPage();
+  await isolated.goto(`${BASE_URL}#a22-10`);
+  await isolated.click('[data-action="open-step"][data-step="speaking"]');
+  assert.equal(await isolated.locator('[data-action="speaking-repeat"]').count(), 0);
+  for (const button of await isolated.locator('[data-action="speaking-rate"][data-score="1"]').all()) await button.click();
+  for (const box of await isolated.locator('.self-check input').all()) await box.check();
+  await isolated.click('[data-action="speaking-submit"]');
+  assert.equal(await isolated.locator('#step-nav button.is-done[data-step="speaking"]').count(), 1);
+  await context.close();
+});
+
+test('wrong grammar answers go to the review and can be practised on the dashboard', async () => {
+  await resetProgress();
+  await openSession('a22-10');
+  await click('[data-action="open-step"][data-step="grammar"]');
+  await page.fill('[data-exercise="0"]', 'falsch');
+  await click('[data-action="grammar-check"]');
+
+  await page.evaluate(() => { location.hash = 'fortschritt'; });
+  await page.waitForSelector('.review-card');
+  assert.match(await page.locator('.review-card').innerText(), /0 Wörter und 1 Grammatikaufgaben/);
+
+  await click('[data-action="review-grammar-start"]');
+  const session = SESSIONS.find((s) => s.id === 'a22-10');
+  await page.fill('[data-review-gap="0"]', session.grammar.exercises[0].answers[0]);
+  await click('[data-action="review-grammar-check"]');
+  await click('[data-action="review-grammar-close"]');
+  await page.waitForSelector('.review-card');
+  assert.match(await page.locator('.review-card').innerText(), /Heute ist nichts fällig/);
+  assert.match(await page.locator('.boxes').innerText(), /1\s*Box 2/);
+});
+
+test('Modultest has four parts, scores a submission and shows the result on the level page', async () => {
+  await resetProgress();
+  await page.evaluate(() => { location.hash = 'a21-test'; });
+  await page.waitForSelector('.test-part');
+  assert.equal(await page.locator('.test-part').count(), 4);
+  assert.equal(await page.locator('[data-test-gap]').count(), 12);
+  await click('[data-action="test-submit"]');
+  assert.match(await page.locator('#test-result').innerText(), /noch nicht bestanden/);
+
+  await page.evaluate(() => { location.hash = 'a21'; });
+  await page.waitForSelector('.station-test');
+  assert.match(await page.locator('.station-test').innerText(), /Bestes Ergebnis 0 %/);
+  assert.deepEqual(pageErrors, []);
+});
+
+test('dashboard recommends the Modultest once every session of a level is mastered', async () => {
+  const { STEPS } = await import('../js/config.js');
+  const a21 = SESSIONS.filter((s) => s.level === 'a21').map((s) => s.id);
+  await page.evaluate(({ ids, steps }) => {
+    const sessions = {};
+    for (const id of ids) {
+      sessions[id] = { completed: Object.fromEntries(steps.map((step) => [step, true])), bestScores: {}, quizScores: {} };
+    }
+    localStorage.setItem('deutsch-linie:progress:v2', JSON.stringify({ sessions, updatedAt: Date.now() }));
+  }, { ids: a21, steps: STEPS.map((step) => step.id) });
+  await page.goto(BASE_URL);
+  await page.reload();
+  await page.evaluate(() => { location.hash = 'fortschritt'; });
+  await page.waitForSelector('.next-card');
+  assert.match(await page.locator('.next-card h3').innerText(), /Modultest A2\.1/);
+});
+
+test('saved progress is loaded again after a full page reload', async () => {
+  await resetProgress();
+  await openSession('a21-1');
+  await click('[data-action="open-step"][data-step="grammar"]');
+  await click('[data-action="grammar-show-solutions"]');
+  await click('[data-action="grammar-check"]');
+  await page.reload();
+  await page.waitForSelector('#step-nav button');
+  assert.equal(await page.locator('#step-nav button.is-done[data-step="grammar"]').count(), 1);
+  assert.deepEqual(pageErrors, []);
 });

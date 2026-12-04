@@ -52,13 +52,14 @@ function renderHero() {
         <div>
           <h1>Deine Linie von A2 nach B1</h1>
           <p class="lead">
-            ${SESSIONS.length} interaktive Stationen in vier Linien. Jede Station hat sieben Halte:
-            Wortschatz, Grammatik, Hören, Schreiben, Dialog, drei Quizze und Spiele.
+            ${SESSIONS.length} interaktive Stationen in vier Linien. Jede Station hat neun Halte:
+            Wortschatz, Hören, Lesen, Grammatik, Dialog, Sprechen, Schreiben, drei Quizze und Spiele.
+            Jede Linie endet mit einem Modultest.
           </p>
           <div class="row">
             ${continueButton}
             <a class="button button-ghost" href="#fortschritt">
-              Mein Fortschritt${dueCount ? ` · ${dueCount} Wörter fällig` : ''}
+              Mein Fortschritt${dueCount ? ` · ${dueCount} Karten fällig` : ''}
             </a>
           </div>
           <div class="overall-progress">

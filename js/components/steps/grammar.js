@@ -3,7 +3,7 @@
  * The explanation is trusted HTML from the course content.
  */
 import { registerActions } from '../../core/actions.js';
-import { sessionContext, submitStepResult } from '../../core/session-context.js';
+import { reviewGrammarLater, sessionContext, submitStepResult } from '../../core/session-context.js';
 import { $, $$, escapeHtml, list } from '../../utils/dom.js';
 import { isAcceptedAnswer } from '../../utils/german.js';
 import { speakButton, umlautKeyboard } from '../shared.js';
@@ -76,6 +76,7 @@ function checkExercises() {
       ? '<span class="text-correct">Richtig ✓</span>'
       : `<span class="text-wrong">Richtig ist: ${escapeHtml(exercise.answers[0])}</span>`;
     if (isCorrect) correct += 1;
+    else if (input.value.trim()) reviewGrammarLater(Number(input.dataset.exercise));
   }
 
   $('#grammar-score').textContent = `${correct} / ${exercises.length} richtig`;

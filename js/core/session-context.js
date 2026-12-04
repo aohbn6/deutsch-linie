@@ -3,7 +3,8 @@
  * which sub-mode a step shows, and how to repaint the page parts.
  * The session view installs the repaint hooks; components report results here.
  */
-import { addToReview, recordQuizScore, recordStepResult } from '../services/progress.js';
+import { STEPS } from '../config.js';
+import { addGrammarReview, addToReview, recordQuizScore, recordStepResult } from '../services/progress.js';
 import { showToast } from '../utils/dom.js';
 
 export const sessionContext = {
@@ -38,7 +39,7 @@ export function setMode(mode) {
 function announce({ passed, threshold, sessionFinished }, percent, label) {
   hooks.renderStepNav();
   if (sessionFinished) {
-    showToast('Station geschafft! Alle 7 Teile gemeistert.');
+    showToast(`Station geschafft! Alle ${STEPS.length} Teile gemeistert.`);
   } else if (passed) {
     showToast(`${label} gemeistert ✓ (${Math.round(percent)} %)`);
   } else {
@@ -59,7 +60,7 @@ export function submitStepResult(stepId, percent, label = 'Teil') {
 export function saveQuizResult(quizId, percent) {
   const result = recordQuizScore(sessionContext.session.id, quizId, percent);
   hooks.renderStepNav();
-  if (result.sessionFinished) showToast('Station geschafft! Alle 7 Teile gemeistert.');
+  if (result.sessionFinished) showToast(`Station geschafft! Alle ${STEPS.length} Teile gemeistert.`);
   else if (result.quizStepDone) showToast('Alle drei Quizze bestanden ✓');
   return result;
 }
@@ -67,4 +68,9 @@ export function saveQuizResult(quizId, percent) {
 /** Puts a vocabulary entry of the open session into the review queue. */
 export function reviewLater(entry) {
   addToReview(sessionContext.session.id, entry.word);
+}
+
+/** Puts a grammar exercise of the open session into the review queue. */
+export function reviewGrammarLater(exerciseIndex) {
+  addGrammarReview(sessionContext.session.id, exerciseIndex);
 }

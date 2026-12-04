@@ -12,7 +12,9 @@
  *     }
  *   },
  *   drafts:        { [sessionId]: { text, at } },
- *   review:        { [word]: { sessionId, box: 1–5, due: 'YYYY-MM-DD', at } },
+ *   review:        { [key]: { sessionId, kind, exercise?, box: 1–6, due: 'YYYY-MM-DD', at } },
+ *                  key = the word (kind 'word') or 'grammar:<sessionId>:<index>' (kind 'grammar')
+ *   tests:         { [levelId]: { best: percent, passed: boolean } },  // Modultest results
  *   activeDays:    ['YYYY-MM-DD', …],
  *   lastSessionId: string | null,
  *   slowSpeech:    boolean,          // device setting, not synced
@@ -25,9 +27,8 @@ import { MASTERY, QUIZZES, REVIEW_INTERVALS, STEPS, STORAGE_KEY, LEGACY_STORAGE_
 import { emptyProgress, mergeProgress, normalizeProgress } from './progress-merge.js';
 
 const emptyState = emptyProgress;
+const normalize = normalizeProgress;
 const saveListeners = new Set();
-
-let state = load();
 
 /* ---------- storage ---------- */
 
@@ -60,14 +61,15 @@ function migrateLegacy(legacy) {
   return migrated;
 }
 
-const normalize = normalizeProgress;
-
 function load() {
   const current = readStorage(STORAGE_KEY);
   if (current) return normalize(current);
   const legacy = readStorage(LEGACY_STORAGE_KEY);
   return legacy ? migrateLegacy(legacy) : emptyState();
 }
+
+/** Loaded once at start-up, after the helpers above are defined. */
+let state = load();
 
 function writeLocal() {
   try {
@@ -264,7 +266,17 @@ const LAST_BOX = REVIEW_INTERVALS.length;
 
 /** Adds a word that was not known, or sends it back to box 1. */
 export function addToReview(sessionId, word) {
-  state.review[word] = { sessionId, box: 1, due: localDate(), at: Date.now() };
+  state.review[word] = { sessionId, kind: 'word', box: 1, due: localDate(), at: Date.now() };
+  save();
+}
+
+export const grammarReviewKey = (sessionId, exerciseIndex) => `grammar:${sessionId}:${exerciseIndex}`;
+
+/** Adds a grammar exercise that was answered wrongly, or sends it back to box 1. */
+export function addGrammarReview(sessionId, exerciseIndex) {
+  state.review[grammarReviewKey(sessionId, exerciseIndex)] = {
+    sessionId, kind: 'grammar', exercise: exerciseIndex, box: 1, due: localDate(), at: Date.now(),
+  };
   save();
 }
 
@@ -286,11 +298,13 @@ export function recordReview(word, known) {
   save();
 }
 
-export function dueReviewItems() {
+/** Review items due today. `kind` is 'word' (default) or 'grammar'. */
+export function dueReviewItems(kind) {
   const today = localDate();
   return Object.entries(state.review)
     .filter(([, item]) => item.box <= LAST_BOX && item.due <= today)
-    .map(([word, item]) => ({ word, ...item }));
+    .map(([key, item]) => ({ word: key, key, ...item, kind: item.kind ?? 'word' }))
+    .filter((item) => !kind || item.kind === kind);
 }
 
 export function reviewBoxCounts() {
@@ -300,6 +314,24 @@ export function reviewBoxCounts() {
   }
   return counts;
 }
+
+/* ---------- end-of-level mock exams ---------- */
+
+/**
+ * Stores the result of a Modultest.
+ * @returns {{ passed: boolean, best: number, firstPass: boolean }}
+ */
+export function recordTestResult(levelId, percent, passMark) {
+  const previous = state.tests[levelId];
+  const passed = percent >= passMark;
+  const best = Math.max(previous?.best ?? 0, Math.round(percent));
+  state.tests[levelId] = { best, passed: Boolean(previous?.passed) || passed };
+  recordActivity();
+  save();
+  return { passed, best, firstPass: passed && !previous?.passed };
+}
+
+export const testResult = (levelId) => state.tests[levelId] ?? null;
 
 /* ---------- backup and reset ---------- */
 

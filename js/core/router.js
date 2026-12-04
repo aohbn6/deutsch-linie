@@ -3,6 +3,7 @@
  *   #            → home
  *   #a21         → level overview
  *   #a21-3       → session 3 of level A2.1
+ *   #a21-test    → end-of-level mock exam (Modultest)
  *   #wortschatz  → vocabulary trainer
  *   #grammatik   → grammar index
  *   #lehrplan    → curriculum and progression
@@ -16,6 +17,8 @@ export function parseRoute(hash = location.hash) {
 
   if (getSession(id)) return { name: 'session', sessionId: id };
   if (LEVELS[id]) return { name: 'level', levelId: id };
+  const testMatch = id.match(/^(\w+)-test$/);
+  if (testMatch && LEVELS[testMatch[1]]) return { name: 'level-test', levelId: testMatch[1] };
   if (id === 'wortschatz') return { name: 'vocabulary-bank' };
   if (id === 'grammatik') return { name: 'grammar-index' };
   if (id === 'lehrplan') return { name: 'curriculum' };

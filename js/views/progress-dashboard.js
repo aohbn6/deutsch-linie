@@ -2,7 +2,7 @@
  * "Mein Fortschritt": overall progress, recommended next session, study streak,
  * spaced-repetition review, mastery per grammar strand, weak spots and backup.
  */
-import { LEVELS, LEVEL_ORDER, MASTERY, STEPS } from '../config.js';
+import { LEVELS, LEVEL_ORDER, LEVEL_TEST, MASTERY, STEPS } from '../config.js';
 import { SESSIONS, getSession, getSessionsByLevel } from '../../data/index.js';
 import { STRANDS, prerequisitesOf } from '../../data/curriculum.js';
 import { registerActions } from '../core/actions.js';
@@ -10,8 +10,10 @@ import { navigate } from '../core/router.js';
 import {
   activeDayCount, allQuizScores, bestScore, completedStepCount, currentStreak, dueReviewItems,
   exportProgress, importProgress, isSessionCompleted, isStepCompleted, recentActivity, recordReview,
-  reviewBoxCounts,
+  reviewBoxCounts, testResult,
 } from '../services/progress.js';
+import { isAcceptedAnswer } from '../utils/german.js';
+import { umlautKeyboard } from '../components/shared.js';
 import { createDeck, clearDeck, renderDeck } from '../components/flashcards.js';
 import { $, escapeHtml, list, showToast } from '../utils/dom.js';
 import {
@@ -33,6 +35,20 @@ export function recommendedSession() {
   return SESSIONS.find((session) => !isSessionCompleted(session.id)) ?? null;
 }
 
+/**
+ * What to do next, in course order: the first unfinished session, or — once every
+ * session of a level is mastered — that level's Modultest until it is passed.
+ * @returns {{ kind: 'session', session } | { kind: 'test', levelId } | null}
+ */
+export function recommendedStep() {
+  for (const levelId of LEVEL_ORDER) {
+    const open = getSessionsByLevel(levelId).find((session) => !isSessionCompleted(session.id));
+    if (open) return { kind: 'session', session: open };
+    if (!testResult(levelId)?.passed) return { kind: 'test', levelId };
+  }
+  return null;
+}
+
 function weakSpots() {
   const spots = [];
   for (const session of SESSIONS) {
@@ -48,6 +64,11 @@ function weakSpots() {
 
 function findVocabularyEntry(item) {
   return getSession(item.sessionId)?.vocabulary.find((entry) => entry.word === item.word) ?? null;
+}
+
+function findGrammarExercise(item) {
+  const exercise = getSession(item.sessionId)?.grammar.exercises[item.exercise];
+  return exercise ? { ...item, exercise } : null;
 }
 
 /* ---------- rendering ---------- */
@@ -73,14 +94,27 @@ function renderStats() {
 }
 
 function renderNext() {
-  const next = recommendedSession();
-  if (!next) {
-    return `<div class="next-card"><h3>Alle 48 Stationen gemeistert</h3>
-      <p>Zeit für die B1-Prüfung. Wiederhole schwache Wörter unten.</p></div>`;
+  const step = recommendedStep();
+  if (!step) {
+    return `<div class="next-card"><h3>Alle 48 Stationen und 4 Modultests geschafft</h3>
+      <p>Zeit für die B1-Prüfung. Wiederhole schwache Wörter und Grammatik unten.</p></div>`;
   }
+  if (step.kind === 'test') {
+    const level = LEVELS[step.levelId];
+    const result = testResult(step.levelId);
+    return `
+      <div class="next-card" style="--line-color:${level.color}">
+        <div class="hint">Empfohlen als Nächstes</div>
+        <h3>Modultest ${level.name}</h3>
+        <p>Alle Stationen der Linie sind gemeistert. Zeig im Test, dass du das Niveau sicher beherrschst
+          (${LEVEL_TEST.passMark} % zum Bestehen${result ? `, bisher ${result.best} %` : ''}).</p>
+        <a class="button button-ink" href="#${step.levelId}-test">Test starten ›</a>
+      </div>`;
+  }
+  const next = step.session;
   const level = LEVELS[next.level];
   const missing = prerequisitesOf(next.id).filter((id) => !isSessionCompleted(id)).map(getSession);
-  const openSteps = STEPS.filter((step) => !isStepCompleted(next.id, step.id)).map((step) => step.label);
+  const openSteps = STEPS.filter((s) => !isStepCompleted(next.id, s.id)).map((s) => s.label);
 
   return `
     <div class="next-card" style="--line-color:${level.color}">
@@ -94,18 +128,25 @@ function renderNext() {
 }
 
 function renderReview() {
-  const due = dueReviewItems();
+  const dueWords = dueReviewItems('word');
+  const dueGrammar = dueReviewItems('grammar');
   const boxes = reviewBoxCounts();
   const total = boxes.reduce((a, b) => a + b, 0);
+  const dueText = dueWords.length || dueGrammar.length
+    ? `Heute fällig: <b>${dueWords.length}</b> Wörter und <b>${dueGrammar.length}</b> Grammatikaufgaben.`
+    : 'Heute ist nichts fällig.';
   return `
     <div class="review-card">
       <h3>Wiederholung</h3>
-      <p>${due.length ? `<b>${due.length}</b> Wörter sind heute fällig.` : 'Heute ist nichts fällig.'}
-         ${total ? `${total} Wörter in deinen Lernboxen.` : 'Nicht gewusste Wörter aus Karteikarten, Quiz und Spielen landen hier.'}</p>
+      <p>${dueText}
+         ${total ? `${total} Karten in deinen Lernboxen.` : 'Nicht gewusste Wörter und falsche Grammatikaufgaben landen hier.'}</p>
       <div class="boxes" aria-label="Lernboxen">
         ${list(boxes, (count, index) => `<div><b>${count}</b><span>Box ${index + 1}</span></div>`)}
       </div>
-      <button class="button button-gold" data-action="review-start" ${due.length ? '' : 'disabled'}>Jetzt wiederholen</button>
+      <div class="row">
+        <button class="button button-gold" data-action="review-start" ${dueWords.length ? '' : 'disabled'}>Wörter wiederholen</button>
+        <button class="button button-gold" data-action="review-grammar-start" ${dueGrammar.length ? '' : 'disabled'}>Grammatik wiederholen</button>
+      </div>
       <div id="review-area"></div>
     </div>`;
 }
@@ -114,9 +155,11 @@ function renderLevels() {
   return list(LEVEL_ORDER, (levelId) => {
     const level = LEVELS[levelId];
     const percent = percentOfSteps(getSessionsByLevel(levelId));
+    const test = testResult(levelId);
+    const testLabel = test ? `Modultest ${test.best} %${test.passed ? ' ✓' : ''}` : 'Modultest offen';
     return `
       <a class="progress-row" href="#${levelId}" style="--line-color:${level.color}">
-        <span>${level.name} · ${level.title}</span>
+        <span>${level.name} · ${level.title}<small>${testLabel}</small></span>
         <div class="bar"><i style="width:${percent}%"></i></div>
         <b>${percent} %</b>
       </a>`;
@@ -260,6 +303,30 @@ async function revealSyncKey() {
   }
 }
 
+let grammarReview = [];
+
+function renderGrammarReview() {
+  return `
+    <div class="grammar-review">
+      ${umlautKeyboard()}
+      ${list(grammarReview, (item, index) => {
+        const session = getSession(item.sessionId);
+        const input = `<input type="text" data-review-gap="${index}" autocomplete="off" autocapitalize="off"
+                              spellcheck="false" aria-label="Lücke ${index + 1}">`;
+        return `
+          <div class="exercise">
+            <div class="hint">${LEVELS[session.level].name} · ${session.number} ${escapeHtml(session.grammarTopic)}</div>
+            <div class="exercise-sentence">${escapeHtml(item.exercise.sentence).replace('___', input)}</div>
+            ${item.exercise.hint ? `<div class="hint">Tipp: ${escapeHtml(item.exercise.hint)}</div>` : ''}
+            <div class="feedback" id="review-gap-feedback-${index}"></div>
+          </div>`;
+      })}
+      <div class="row" id="review-grammar-done">
+        <button class="button button-ink" data-action="review-grammar-check">Prüfen</button>
+      </div>
+    </div>`;
+}
+
 function renderReviewArea() {
   const area = $('#review-area');
   if (area) area.innerHTML = renderDeck();
@@ -267,7 +334,7 @@ function renderReviewArea() {
 
 registerActions({
   'review-start'() {
-    const entries = dueReviewItems().map(findVocabularyEntry).filter(Boolean).slice(0, MAX_REVIEW_CARDS);
+    const entries = dueReviewItems('word').map(findVocabularyEntry).filter(Boolean).slice(0, MAX_REVIEW_CARDS);
     if (entries.length === 0) return;
     createDeck(entries, {
       onChange: renderReviewArea,
@@ -279,6 +346,36 @@ registerActions({
       },
     });
     renderReviewArea();
+  },
+
+  'review-grammar-start'() {
+    grammarReview = dueReviewItems('grammar').map(findGrammarExercise).filter(Boolean).slice(0, MAX_REVIEW_CARDS);
+    if (grammarReview.length === 0) return;
+    $('#review-area').innerHTML = renderGrammarReview();
+  },
+
+  'review-grammar-check'() {
+    let correct = 0;
+    for (const input of document.querySelectorAll('[data-review-gap]')) {
+      const item = grammarReview[Number(input.dataset.reviewGap)];
+      const known = isAcceptedAnswer(input.value, item.exercise.answers);
+      recordReview(item.key, known);
+      input.classList.toggle('is-correct', known);
+      input.classList.toggle('is-wrong', !known);
+      input.disabled = true;
+      $(`#review-gap-feedback-${input.dataset.reviewGap}`).innerHTML = known
+        ? '<span class="text-correct">Richtig ✓ – kommt in die nächste Box</span>'
+        : `<span class="text-wrong">Richtig ist: ${escapeHtml(item.exercise.answers[0])} – zurück in Box 1</span>`;
+      if (known) correct += 1;
+    }
+    $('#review-grammar-done').innerHTML = `
+      <span class="counter">${correct} / ${grammarReview.length} richtig</span>
+      <button class="button button-outline" data-action="review-grammar-close">Fertig</button>`;
+    grammarReview = [];
+  },
+
+  'review-grammar-close'() {
+    navigate('fortschritt');
   },
 
   async 'sync-create'() {

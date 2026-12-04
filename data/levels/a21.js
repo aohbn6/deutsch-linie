@@ -259,6 +259,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Ein Tag wie jeder andere?",
+      "examPart": "Goethe A2 · Lesen Teil 3 (E-Mail)",
+      "textType": "E-Mail",
+      "text": "Liebe Sara, was für ein Montag! Mein Wecker hat nicht geklingelt und ich habe verschlafen. Ich bin erst um halb acht aufgestanden. Ich habe nicht gefrühstückt, sondern bin sofort zum Bus gelaufen. Natürlich ist er direkt vor meiner Nase abgefahren. Dann habe ich ein Taxi genommen – das war teuer! Im Büro hat mein Chef zum Glück nichts gesagt, denn er ist selbst zu spät gekommen. In der Mittagspause habe ich endlich etwas gegessen. Nach dem Feierabend bin ich noch einkaufen gegangen und habe für meine Mitbewohnerin gekocht. Jetzt bin ich sehr müde. Und wie war dein Wochenende? Bist du wirklich nach Hamburg gefahren? Schreib mir bald! Viele Grüße, Lena",
+      "questions": [
+        {
+          "prompt": "Warum ist Lena zu spät aufgestanden?",
+          "options": [
+            "Der Wecker hat nicht geklingelt.",
+            "Sie war krank.",
+            "Sie hatte frei."
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Wie ist Lena ins Büro gekommen?",
+          "options": [
+            "mit dem Bus",
+            "mit dem Taxi",
+            "zu Fuß"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was hat der Chef gemacht?",
+          "options": [
+            "Er hat mit Lena geschimpft.",
+            "Er ist auch zu spät gekommen.",
+            "Er hat Lena nach Hause geschickt."
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was hat Lena nach der Arbeit gemacht?",
+          "options": [
+            "Sie ist nach Hamburg gefahren.",
+            "Sie hat eingekauft und gekocht.",
+            "Sie hat sofort geschlafen."
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib eine kurze E-Mail an eine Freundin: Wie war dein letzter Montag?",
       "points": [
@@ -348,6 +392,23 @@ export default [
           "english": "Nice. Oh, it is already nine – the meeting is starting!"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 2 (über sich erzählen)",
+      "task": "Erzähl, was du gestern gemacht hast – vom Aufstehen bis zum Abend.",
+      "points": [
+        "Wann bist du aufgestanden?",
+        "Was hast du am Vormittag gemacht?",
+        "Was hast du gegessen?",
+        "Was hast du am Abend gemacht?"
+      ],
+      "phrases": [
+        "Zuerst bin ich …",
+        "Danach habe ich …",
+        "Am Nachmittag …",
+        "Am Abend bin ich …"
+      ],
+      "modelAnswer": "Gestern bin ich um sechs Uhr aufgestanden. Zuerst habe ich geduscht und Kaffee getrunken. Dann bin ich mit dem Fahrrad zur Arbeit gefahren. Am Vormittag habe ich viele E-Mails geschrieben. In der Mittagspause habe ich mit Kollegen in der Kantine gegessen. Nach dem Feierabend bin ich einkaufen gegangen. Am Abend habe ich gekocht und ein bisschen ferngesehen. Um elf Uhr bin ich ins Bett gegangen."
     },
     "quizzes": {
       "grammar": [
@@ -716,6 +777,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Meine Kindheit auf dem Dorf",
+      "examPart": "Goethe A2 · Lesen Teil 1 (Zeitungstext)",
+      "textType": "Leserbrief",
+      "text": "In unserer Serie „Damals“ erzählen Leser von ihrer Kindheit. Heute: Martin Weber, 68 Jahre. „Ich bin in einem kleinen Dorf in Bayern aufgewachsen. Wir hatten keinen Fernseher und nur ein Telefon für das ganze Haus. Spielzeug hatte ich nicht viel, aber ich war trotzdem glücklich. Nach der Schule war ich immer draußen. Ich durfte im Wald spielen, aber ich musste um sechs Uhr zu Hause sein. Mein Vater war sehr streng. Am Wochenende musste ich auf dem Bauernhof helfen – das wollte ich nie! Meine Grundschule hatte nur zwei Klassenzimmer. Unsere Lehrerin war sehr nett, aber wir waren oft frech. Heute wohne ich in München, aber ich denke gern an diese Zeit zurück.“",
+      "questions": [
+        {
+          "prompt": "Was hatte Martins Familie nicht?",
+          "options": [
+            "ein Telefon",
+            "einen Fernseher",
+            "ein Haus"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Bis wann musste Martin zu Hause sein?",
+          "options": [
+            "bis fünf Uhr",
+            "bis sechs Uhr",
+            "bis acht Uhr"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was musste Martin am Wochenende machen?",
+          "options": [
+            "auf dem Bauernhof helfen",
+            "für die Schule lernen",
+            "im Wald arbeiten"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Wie war die Grundschule?",
+          "options": [
+            "sehr groß",
+            "klein, mit zwei Klassenzimmern",
+            "in München"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib einen kurzen Text über deine Kindheit.",
       "points": [
@@ -805,6 +910,23 @@ export default [
           "english": "Yes, I had to take out the rubbish every day."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 2 (über sich erzählen)",
+      "task": "Erzähl von deiner Kindheit: Wo hast du gewohnt und was durftest oder musstest du machen?",
+      "points": [
+        "Wo hast du als Kind gewohnt?",
+        "Was durftest du (nicht) machen?",
+        "Was musstest du zu Hause machen?",
+        "Was war dein Lieblingsspielzeug?"
+      ],
+      "phrases": [
+        "Als Kind wohnte ich in …",
+        "Ich durfte (nicht) …",
+        "Ich musste immer …",
+        "Mein Lieblingsspielzeug war …"
+      ],
+      "modelAnswer": "Als Kind wohnte ich in Izmir. Wir hatten eine große Wohnung und viele Nachbarn mit Kindern. Ich durfte jeden Abend mit meinen Freunden Fußball spielen, aber ich musste vorher meine Hausaufgaben machen. Am Wochenende musste ich meiner Mutter helfen. Ich wollte immer Pilot werden. Mein Lieblingsspielzeug war ein kleines Flugzeug aus Metall. Meine Eltern waren nicht sehr streng, aber ich durfte nicht allein in die Stadt fahren."
     },
     "quizzes": {
       "grammar": [
@@ -1139,6 +1261,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Schwarzes Brett im Wohnheim",
+      "examPart": "Goethe A2 · Lesen Teil 2 (Informationstafel)",
+      "textType": "Aushang",
+      "text": "Liebe Bewohnerinnen und Bewohner, am Samstag ziehen in Haus B drei neue Studenten ein. Bitte stellt eure Fahrräder nicht in den Flur, sondern in den Keller. Der Umzugswagen steht von 9 bis 13 Uhr vor dem Eingang. Die alten Möbel aus Zimmer 12 stehen jetzt im Gemeinschaftsraum: ein Regal, zwei Stühle und eine Lampe. Wer etwas braucht, kann es bis Freitag mitnehmen. Danach bringen wir alles zum Sperrmüll. Der Schlüssel für den Keller hängt in der Küche neben dem Kühlschrank. Bitte legt ihn nach der Benutzung wieder an seinen Platz. Kartons könnt ihr nicht in die Papiertonne werfen – bringt sie bitte zum Wertstoffhof. Danke! Eure Hausverwaltung",
+      "questions": [
+        {
+          "prompt": "Die Fahrräder sollen im Flur stehen.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Die alten Möbel stehen im Gemeinschaftsraum.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Der Kellerschlüssel liegt im Kühlschrank.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Kartons soll man zum Wertstoffhof bringen.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Beschreib dein Zimmer oder dein Wohnzimmer für einen Freund, der dich besuchen will.",
       "points": [
@@ -1228,6 +1390,23 @@ export default [
           "english": "Great. Now let us hang the pictures on the wall together."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 2 (über sich erzählen)",
+      "task": "Beschreib dein Zimmer: Wo steht, liegt oder hängt was? Und was möchtest du ändern?",
+      "points": [
+        "Welche Möbel hast du?",
+        "Wo stehen sie?",
+        "Was hängt an der Wand?",
+        "Wohin möchtest du etwas Neues stellen?"
+      ],
+      "phrases": [
+        "In meinem Zimmer gibt es …",
+        "Der Schreibtisch steht am/vor dem …",
+        "An der Wand hängt …",
+        "Ich möchte … in die Ecke stellen."
+      ],
+      "modelAnswer": "Mein Zimmer ist nicht sehr groß, aber hell. Das Bett steht an der Wand, direkt unter dem Fenster. Der Schreibtisch steht neben dem Bett, und auf dem Schreibtisch liegt mein Laptop. Über dem Schreibtisch hängt ein Bild vom Meer. Der Schrank steht neben der Tür. Auf dem Boden liegt ein grauer Teppich. Ich möchte noch ein Regal kaufen. Das stelle ich dann in die Ecke neben den Schrank."
     },
     "quizzes": {
       "grammar": [
@@ -1575,6 +1754,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Krank – was nun?",
+      "examPart": "Goethe A2 · Lesen Teil 1 (Zeitungstext)",
+      "textType": "Ratgeber",
+      "text": "Jedes Jahr bekommen viele Menschen im Herbst eine Erkältung. Was soll man tun? Wer Fieber hat, darf nicht zur Arbeit gehen. Ab dem vierten Krankheitstag braucht man eine Krankmeldung vom Arzt. Manche Firmen wollen sie schon am ersten Tag sehen. Gegen Husten helfen Tee mit Honig und viel Schlaf. Antibiotika soll man nur nehmen, wenn der Arzt sie verschreibt – bei einer normalen Erkältung helfen sie nicht. Viele Medikamente bekommt man ohne Rezept in der Apotheke. Fragen Sie aber den Apotheker, wie viele Tabletten Sie nehmen dürfen. Ein wichtiger Tipp: Waschen Sie oft die Hände. So können Sie Ihre Familie und Ihre Kollegen schützen.",
+      "questions": [
+        {
+          "prompt": "Ab wann braucht man normalerweise eine Krankmeldung?",
+          "options": [
+            "ab dem ersten Tag",
+            "ab dem vierten Tag",
+            "nach einer Woche"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was hilft laut Text gegen Husten?",
+          "options": [
+            "Antibiotika",
+            "Tee mit Honig und Schlaf",
+            "Sport"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Wann soll man Antibiotika nehmen?",
+          "options": [
+            "bei jeder Erkältung",
+            "nur wenn der Arzt sie verschreibt",
+            "nie"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Warum soll man oft die Hände waschen?",
+          "options": [
+            "um andere zu schützen",
+            "weil es im Herbst kalt ist",
+            "weil der Apotheker es verlangt"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Du bist krank. Schreib eine E-Mail an deinen Deutschkurs-Lehrer.",
       "points": [
@@ -1670,6 +1893,23 @@ export default [
           "english": "You are welcome. Get well soon!"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 3 (etwas gemeinsam planen)",
+      "task": "Dein Freund ist erkältet und muss morgen eine Prüfung schreiben. Gib ihm Ratschläge.",
+      "points": [
+        "Was soll er heute machen?",
+        "Was darf er nicht machen?",
+        "Muss er zum Arzt?",
+        "Was kannst du für ihn tun?"
+      ],
+      "phrases": [
+        "Du sollst / solltest …",
+        "Du darfst nicht …",
+        "Du musst unbedingt …",
+        "Ich kann dir … bringen."
+      ],
+      "modelAnswer": "Oh, das tut mir leid! Du sollst heute viel Tee trinken und früh ins Bett gehen. Du darfst nicht so lange am Computer lernen, das ist zu anstrengend. Wenn du Fieber hast, musst du zum Arzt gehen. Vielleicht brauchst du eine Krankmeldung für die Uni. Dann kannst du die Prüfung später schreiben. Ich kann dir heute Abend Suppe und Tabletten aus der Apotheke bringen. Gute Besserung!"
     },
     "quizzes": {
       "grammar": [
@@ -2000,6 +2240,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Warum ich meinen Job liebe",
+      "examPart": "Goethe A2 · Lesen Teil 1 (Zeitungstext)",
+      "textType": "Porträt",
+      "text": "Aylin Demir, 29, arbeitet seit drei Jahren als Krankenpflegerin in Köln. „Ich habe diesen Beruf gewählt, weil ich gern mit Menschen arbeite“, sagt sie. Ihre Arbeit ist nicht leicht. Sie macht oft Nachtschichten und hat viele Überstunden. „Ich finde, dass das Gehalt zu niedrig ist“, erzählt sie. „Aber ich bleibe, weil meine Kollegen toll sind.“ Ihre wichtigste Aufgabe ist es, den Patienten zu helfen. Besonders schön findet Aylin, dass sie jeden Tag etwas Neues lernt. Im nächsten Jahr möchte sie eine Weiterbildung machen. Sie hofft, dass sie dann Stationsleiterin wird. Ihr Tipp für junge Leute: „Macht ein Praktikum, bevor ihr euch entscheidet!“",
+      "questions": [
+        {
+          "prompt": "Warum ist Aylin Krankenpflegerin geworden?",
+          "options": [
+            "weil das Gehalt gut ist",
+            "weil sie gern mit Menschen arbeitet",
+            "weil ihre Mutter das wollte"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was findet Aylin nicht gut?",
+          "options": [
+            "ihre Kollegen",
+            "das Gehalt",
+            "die Patienten"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Warum bleibt sie in ihrem Job?",
+          "options": [
+            "wegen der Kollegen",
+            "wegen der Nachtschichten",
+            "weil sie keine andere Stelle findet"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Was ist ihr Tipp für junge Leute?",
+          "options": [
+            "viel Geld sparen",
+            "ein Praktikum machen",
+            "eine Weiterbildung machen"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib in einem Forum über deinen Traumberuf oder deinen jetzigen Job.",
       "points": [
@@ -2089,6 +2373,23 @@ export default [
           "english": "Oh, I understand. Good luck!"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 1 (Fragen zur Person)",
+      "task": "Stell dich und deinen Beruf vor. Sag auch, was dir gefällt und was nicht – mit weil und dass.",
+      "points": [
+        "Was bist du von Beruf?",
+        "Was sind deine Aufgaben?",
+        "Was gefällt dir – und warum?",
+        "Was findest du nicht so gut?"
+      ],
+      "phrases": [
+        "Ich arbeite als …",
+        "Meine Aufgaben sind …",
+        "Mir gefällt, dass …",
+        "… weil ich …"
+      ],
+      "modelAnswer": "Ich bin Ingenieurin. Ich habe in Stuttgart studiert, weil die Universität dort in diesem Bereich sehr gut ist. Meine Aufgaben sind Berechnungen und Simulationen von Bauteilen. Mir gefällt, dass die Arbeit sehr technisch und genau ist. Ich mag meinen Beruf auch, weil man im Team arbeitet. Ich finde aber, dass man manchmal zu viele Überstunden macht. Ich hoffe, dass ich bald eine feste Stelle in Deutschland finde."
     },
     "quizzes": {
       "grammar": [
@@ -2428,6 +2729,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Neue Mitglieder gesucht!",
+      "examPart": "Goethe A2 · Lesen Teil 4 (Anzeigen)",
+      "textType": "Vereinsanzeige",
+      "text": "Interessierst du dich für Sport, aber nicht für Wettkämpfe? Dann melde dich beim Lauftreff Isar an! Wir treffen uns jeden Dienstag und Donnerstag um 18:30 Uhr an der Reichenbachbrücke. Wir laufen langsam und unterhalten uns dabei – niemand muss sich beeilen. Nach dem Training entspannen wir uns oft im Biergarten. Die Mitgliedschaft kostet 5 Euro im Monat. Anfänger sind herzlich willkommen: Im März beginnt ein Kurs für Leute, die sich noch nie für Laufen interessiert haben. Du brauchst nur gute Schuhe. Wir freuen uns auf dich! Anmeldung per E-Mail an info@lauftreff-isar.de oder einfach am Dienstag vorbeikommen.",
+      "questions": [
+        {
+          "prompt": "Der Lauftreff ist für Leute, die Wettkämpfe laufen wollen.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Die Gruppe trifft sich zweimal pro Woche.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Die Mitgliedschaft ist kostenlos.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Man kann sich auch ohne E-Mail anmelden.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Du willst in einem Verein Mitglied werden. Schreib eine kurze E-Mail an den Verein.",
       "points": [
@@ -2518,6 +2859,23 @@ export default [
           "english": "Will do. See you Saturday!"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 1 (Fragen zur Person)",
+      "task": "Erzähl von deiner Freizeit: Wofür interessierst du dich und wie entspannst du dich?",
+      "points": [
+        "Wofür interessierst du dich?",
+        "Wann und wo triffst du dich mit Freunden?",
+        "Wie entspannst du dich?",
+        "Worauf freust du dich am Wochenende?"
+      ],
+      "phrases": [
+        "Ich interessiere mich für …",
+        "Ich treffe mich oft mit …",
+        "Ich entspanne mich, wenn …",
+        "Ich freue mich auf …"
+      ],
+      "modelAnswer": "In meiner Freizeit interessiere ich mich vor allem für Flugzeuge und Technik. Ich treffe mich am Wochenende oft mit Freunden im Englischen Garten. Wir spielen Fußball oder unterhalten uns einfach. Am besten entspanne ich mich beim Kochen oder bei einem langen Spaziergang. Seit einem Monat bin ich auch Mitglied in einem Sportverein. Ich habe mich für einen Schwimmkurs angemeldet. Am Wochenende freue ich mich auf einen Ausflug in die Berge."
     },
     "quizzes": {
       "grammar": [
@@ -2850,6 +3208,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Umtausch und Rückgabe",
+      "examPart": "Goethe A2 · Lesen Teil 2 (Informationstafel)",
+      "textType": "Kundeninformation",
+      "text": "Liebe Kundinnen und Kunden, Sie haben ein Kleidungsstück gekauft, aber die Größe passt nicht? Kein Problem! Sie können die Ware innerhalb von 30 Tagen umtauschen. Bitte bringen Sie den Kassenbon mit. Die neue Ware muss ungetragen sein und das Etikett muss noch dran sein. Reduzierte Artikel aus dem Sommerschlussverkauf können wir leider nicht zurücknehmen. Unterwäsche und Badeanzüge sind aus hygienischen Gründen auch vom Umtausch ausgeschlossen. Haben Sie online bestellt? Dann können Sie die Kleidung auch in jeder Filiale zurückgeben. Die Umkleidekabinen finden Sie im ersten und zweiten Stock. Die Kasse für Umtausch ist im Erdgeschoss neben dem Haupteingang.",
+      "questions": [
+        {
+          "prompt": "Wie lange kann man Kleidung umtauschen?",
+          "options": [
+            "14 Tage",
+            "30 Tage",
+            "ein Jahr"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was braucht man für den Umtausch?",
+          "options": [
+            "den Kassenbon",
+            "einen Ausweis",
+            "eine Kundenkarte"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Was kann man nicht umtauschen?",
+          "options": [
+            "online bestellte Kleidung",
+            "reduzierte Artikel",
+            "Jacken"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Wo ist die Umtauschkasse?",
+          "options": [
+            "im ersten Stock",
+            "im zweiten Stock",
+            "im Erdgeschoss"
+          ],
+          "answer": 2
+        }
+      ]
+    },
     "writing": {
       "task": "Du hast online eine Hose bestellt, aber es gibt ein Problem. Schreib eine E-Mail an den Kundenservice.",
       "points": [
@@ -2934,6 +3336,23 @@ export default [
           "english": "Over there. And do not forget the receipt!"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 3 (etwas gemeinsam planen)",
+      "task": "Du bist mit einer Freundin im Kaufhaus. Sie probiert zwei Jacken an. Sag deine Meinung.",
+      "points": [
+        "Welche Jacke gefällt dir besser?",
+        "Wie passt die Größe?",
+        "Welche Farbe steht ihr?",
+        "Was sagst du zum Preis?"
+      ],
+      "phrases": [
+        "Die blaue Jacke steht dir besser.",
+        "Die schwarze Jacke ist zu …",
+        "Probier mal die kleinere Größe!",
+        "Der Preis ist …"
+      ],
+      "modelAnswer": "Also, die blaue Jacke steht dir wirklich gut. Die Farbe passt zu deinen Augen. Die schwarze Jacke finde ich ein bisschen zu lang, und die Ärmel sind zu weit. Probier doch die blaue Jacke noch in Größe M an, vielleicht passt die kleinere Größe besser. Der Preis von der blauen Jacke ist auch günstiger. Ich würde die blaue Jacke nehmen. Komm, wir gehen zur Kasse!"
     },
     "quizzes": {
       "grammar": [
@@ -3266,6 +3685,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Neu in der Stadt: Restaurant „Zur Linde“",
+      "examPart": "Goethe A2 · Lesen Teil 1 (Zeitungstext)",
+      "textType": "Restaurantkritik",
+      "text": "Seit einem Monat gibt es in der Altstadt ein neues Restaurant: „Zur Linde“. Der Koch kommt aus Österreich und bietet eine kleine, aber feine Speisekarte. Als Vorspeise hatten wir eine leckere Kürbissuppe. Danach gab es ein großes Schnitzel mit einem frischen Kartoffelsalat. Für Vegetarier gibt es jeden Tag ein anderes Gericht – an unserem Abend war es ein scharfes Gemüsecurry. Die Nachspeise, ein warmer Apfelstrudel, war der Höhepunkt. Der Service war freundlich, aber ein bisschen langsam: Auf die Rechnung haben wir zwanzig Minuten gewartet. Die Preise sind fair, ein Hauptgericht kostet etwa 16 Euro. Montags ist Ruhetag. Unser Tipp: Reservieren Sie am Wochenende einen Tisch!",
+      "questions": [
+        {
+          "prompt": "Woher kommt der Koch?",
+          "options": [
+            "aus Deutschland",
+            "aus Österreich",
+            "aus Indien"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was war das vegetarische Gericht?",
+          "options": [
+            "eine Kürbissuppe",
+            "ein Gemüsecurry",
+            "ein Kartoffelsalat"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was hat dem Autor nicht so gut gefallen?",
+          "options": [
+            "der langsame Service",
+            "die hohen Preise",
+            "das Essen"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Wann ist das Restaurant geschlossen?",
+          "options": [
+            "am Sonntag",
+            "am Montag",
+            "am Wochenende"
+          ],
+          "answer": 1
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib eine Bewertung über ein Restaurant für eine Online-Plattform.",
       "points": [
@@ -3355,6 +3818,23 @@ export default [
           "english": "No, thanks. Later I would like a dessert."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 3 (etwas gemeinsam planen)",
+      "task": "Ihr wollt am Freitag mit Kollegen essen gehen. Plant zusammen: Welches Restaurant, wann, was?",
+      "points": [
+        "Was für ein Restaurant?",
+        "Um wie viel Uhr?",
+        "Wer reserviert?",
+        "Was möchtet ihr essen?"
+      ],
+      "phrases": [
+        "Wie wäre es mit einem …?",
+        "Ich kenne ein gemütliches …",
+        "Passt dir 19 Uhr?",
+        "Ich reserviere einen Tisch."
+      ],
+      "modelAnswer": "Wie wäre es mit einem italienischen Restaurant? Ich kenne ein kleines, gemütliches Lokal in der Nähe vom Büro. Dort gibt es eine sehr gute Pizza und auch ein leckeres vegetarisches Gericht. Passt dir Freitag um sieben Uhr? Das ist ein guter Zeitpunkt, denn dann sind alle mit der Arbeit fertig. Ich rufe morgen an und reserviere einen großen Tisch für acht Personen. Kannst du die anderen Kollegen fragen?"
     },
     "quizzes": {
       "grammar": [
@@ -3702,6 +4182,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Reiseinformation der Bahn",
+      "examPart": "Goethe A2 · Lesen Teil 2 (Informationstafel)",
+      "textType": "Information",
+      "text": "Wegen Bauarbeiten fahren vom 3. bis 17. August keine Züge zwischen München und Augsburg. Bitte fahren Sie mit den Ersatzbussen. Die Busse fahren vom Busbahnhof neben dem Hauptbahnhof ab, nicht vom Bahnsteig. Die Fahrt dauert etwa 30 Minuten länger. Reisende nach Stuttgart steigen in Augsburg in den Zug um. Fahrräder können Sie in den Bussen leider nicht mitnehmen. Ihre Fahrkarte gilt auch im Bus. Wenn Sie zum Flughafen wollen, nehmen Sie die S-Bahn – hier gibt es keine Änderungen. Bei Verspätungen von mehr als 60 Minuten bekommen Sie 25 Prozent des Fahrpreises zurück. Mehr Informationen bekommen Sie im Reisezentrum oder in unserer App.",
+      "questions": [
+        {
+          "prompt": "Zwischen München und Augsburg fahren im August Busse statt Züge.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Die Busse fahren vom Bahnsteig ab.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Man braucht für den Bus eine neue Fahrkarte.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Die S-Bahn zum Flughafen fährt normal.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib eine Postkarte (oder Nachricht) aus dem Urlaub an deine Kollegen.",
       "points": [
@@ -3791,6 +4311,23 @@ export default [
           "english": "Yes, just over there, next to the bakery."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 2 (über sich erzählen)",
+      "task": "Erzähl von deiner letzten Reise: Wohin bist du gefahren und wie war die Fahrt?",
+      "points": [
+        "Wohin bist du gefahren?",
+        "Mit welchem Verkehrsmittel?",
+        "Wo hast du gewohnt?",
+        "Was hast du dort gemacht?"
+      ],
+      "phrases": [
+        "Ich bin nach … gefahren.",
+        "Ich war bei … / in …",
+        "Ich musste in … umsteigen.",
+        "Wir sind an den Strand / auf den Berg …"
+      ],
+      "modelAnswer": "Letzten Sommer bin ich nach Italien gefahren. Ich bin mit dem Zug von München nach Venedig gefahren. Ich musste in Verona umsteigen, und der Zug hatte eine halbe Stunde Verspätung. In Venedig habe ich bei einer Freundin gewohnt. Wir sind jeden Tag in die Stadt gegangen und haben viele Museen besucht. Am Wochenende sind wir an den Strand gefahren. Die Reise war wunderschön."
     },
     "quizzes": {
       "grammar": [
@@ -4140,6 +4677,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Einladung zur Hochzeit",
+      "examPart": "Goethe A2 · Lesen Teil 3 (E-Mail)",
+      "textType": "Einladung",
+      "text": "Liebe Freunde, wir heiraten! Am Samstag, dem 14. Juni, sagen wir im Rathaus „Ja“. Danach möchten wir mit euch feiern: ab 15 Uhr im Garten von Jonas’ Eltern in Freising. Bitte sagt uns bis zum 1. Mai, ob ihr kommen könnt. Wir haben schon fast alles für unsere Wohnung. Deshalb wünschen wir uns keine Geschenke, sondern einen kleinen Beitrag für unsere Hochzeitsreise nach Portugal. Wenn ihr uns eine Freude machen wollt, bringt gute Laune und Tanzschuhe mit! Für Gäste, die übernachten wollen, haben wir im Hotel Post Zimmer reserviert. Sagt uns einfach Bescheid. Wir freuen uns auf euch! Eure Marie und Jonas",
+      "questions": [
+        {
+          "prompt": "Wo ist die Feier?",
+          "options": [
+            "im Rathaus",
+            "im Garten von Jonas’ Eltern",
+            "im Hotel Post"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Bis wann soll man antworten?",
+          "options": [
+            "bis zum 1. Mai",
+            "bis zum 14. Juni",
+            "bis Samstag"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Was wünschen sich Marie und Jonas?",
+          "options": [
+            "Möbel für die Wohnung",
+            "Geld für die Hochzeitsreise",
+            "Tanzschuhe"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was haben sie für die Gäste gemacht?",
+          "options": [
+            "Hotelzimmer reserviert",
+            "einen Bus bestellt",
+            "Geschenke gekauft"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Du bist zu einer Hochzeit eingeladen, aber du kannst nicht kommen. Schreib eine Antwort.",
       "points": [
@@ -4229,6 +4810,23 @@ export default [
           "english": "Okay. I buy the tickets and you help me with the card."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 3 (etwas gemeinsam planen)",
+      "task": "Eure Kollegin hat Geburtstag. Plant zusammen ein Geschenk: Was schenkt ihr ihr?",
+      "points": [
+        "Was gefällt ihr?",
+        "Was schenken wir ihr?",
+        "Wie viel Geld gibt jeder?",
+        "Wer kauft das Geschenk?"
+      ],
+      "phrases": [
+        "Ihr gefällt …",
+        "Wir könnten ihr … schenken.",
+        "Das gefällt ihr bestimmt.",
+        "Ich kann es ihr morgen geben."
+      ],
+      "modelAnswer": "Nächste Woche hat Anna Geburtstag. Was schenken wir ihr? Ich weiß, dass ihr Pflanzen sehr gut gefallen. Wir könnten ihr eine schöne Orchidee für ihr Büro schenken. Oder wir schenken ihr einen Gutschein für das neue Café, sie trinkt doch so gern Kaffee. Ich finde den Gutschein besser. Jeder gibt fünf Euro. Ich kaufe den Gutschein, und du schreibst die Karte. Am Freitag gratulieren wir ihr alle zusammen."
     },
     "quizzes": {
       "grammar": [
@@ -4578,6 +5176,50 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Leben auf dem Land – die bessere Wahl?",
+      "examPart": "Goethe A2 · Lesen Teil 1 (Zeitungstext)",
+      "textType": "Zeitungsartikel",
+      "text": "Immer mehr junge Familien ziehen von der Stadt aufs Land. Der wichtigste Grund: Die Mieten sind dort viel niedriger als in München oder Frankfurt. Auf dem Land ist die Luft sauberer und es ist ruhiger. Die Kinder haben mehr Platz zum Spielen. Aber das Leben auf dem Land hat auch Nachteile. Der Weg zur Arbeit ist oft länger, und man braucht fast immer ein Auto. Busse fahren selten, besonders am Wochenende. Auch Ärzte und Geschäfte sind weiter weg. „Am schönsten ist es hier im Frühling“, sagt Familie Huber aus dem Allgäu. „Im Winter ist es allerdings härter: Es gibt mehr Schnee als in der Stadt, und es wird früher dunkel.“",
+      "questions": [
+        {
+          "prompt": "Warum ziehen viele Familien aufs Land?",
+          "options": [
+            "weil die Mieten niedriger sind",
+            "weil es dort mehr Arbeit gibt",
+            "weil die Busse besser fahren"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Was ist ein Nachteil auf dem Land?",
+          "options": [
+            "die schlechte Luft",
+            "der lange Weg zur Arbeit",
+            "der Lärm"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Wann ist es laut Familie Huber am schönsten?",
+          "options": [
+            "im Winter",
+            "im Frühling",
+            "im Herbst"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Was ist im Winter auf dem Land anders?",
+          "options": [
+            "Es gibt mehr Schnee.",
+            "Es ist wärmer.",
+            "Es wird später dunkel."
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Vergleiche deine Heimatstadt mit deiner Stadt in Deutschland.",
       "points": [
@@ -4666,6 +5308,23 @@ export default [
           "english": "I prefer living in the country. And you?"
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 2 (über sich erzählen)",
+      "task": "Vergleich deine Heimatstadt mit dem Ort, wo du jetzt wohnst.",
+      "points": [
+        "Wo ist es wärmer oder kälter?",
+        "Wo ist es größer oder lauter?",
+        "Was gefällt dir am besten?",
+        "Wo möchtest du am liebsten leben?"
+      ],
+      "phrases": [
+        "In … ist es wärmer als in …",
+        "… ist genauso … wie …",
+        "Am besten gefällt mir …",
+        "Am liebsten möchte ich …"
+      ],
+      "modelAnswer": "Meine Heimatstadt Valencia ist viel wärmer als München. Im Sommer ist es dort oft fast vierzig Grad heiß, in München sind es meistens nur fünfundzwanzig Grad. Dafür ist der Winter in München viel kälter, und manchmal schneit es. München ist ruhiger und grüner als Valencia. Am besten gefällt mir hier, dass man überall mit dem Fahrrad fahren kann. Am meisten vermisse ich das Meer. Am liebsten möchte ich in einer Stadt am Meer in Europa wohnen."
     },
     "quizzes": {
       "grammar": [
@@ -4995,6 +5654,46 @@ export default [
         }
       ]
     },
+    "reading": {
+      "title": "Digitale Pause – eine Woche ohne Handy",
+      "examPart": "Goethe A2 · Lesen Teil 1 (Zeitungstext)",
+      "textType": "Erfahrungsbericht",
+      "text": "Die Schülerin Lea, 17, hat ein Experiment gemacht: eine Woche ohne Smartphone. „Am ersten Tag war es schlimm“, erzählt sie. „Wenn ich mich gelangweilt habe, wollte ich sofort meine Nachrichten lesen.“ Ihre Freunde konnten sie nur über das Festnetz anrufen. Deshalb hat sie viele Termine verpasst. Aber nach drei Tagen wurde es besser. Sie hat wieder Bücher gelesen und ist mehr spazieren gegangen. „Ich habe besser geschlafen, weil der Bildschirm abends nicht mehr geleuchtet hat.“ Am Ende der Woche war sie froh, ihr Handy zurückzubekommen. Trotzdem will sie jetzt jeden Sonntag offline sein. „Wenn man ständig online ist, verpasst man das echte Leben.“",
+      "questions": [
+        {
+          "prompt": "Lea fand den ersten Tag ohne Handy einfach.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Lea hat ohne Handy einige Termine verpasst.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Lea hat in dieser Woche schlechter geschlafen.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Lea will jetzt einmal pro Woche offline sein.",
+          "options": [
+            "Richtig",
+            "Falsch"
+          ],
+          "answer": 0
+        }
+      ]
+    },
     "writing": {
       "task": "Schreib deine Meinung in einem Forum: Wie wichtig ist das Handy für dich?",
       "points": [
@@ -5084,6 +5783,23 @@ export default [
           "english": "No problem – the Wi-Fi password is on that note."
         }
       ]
+    },
+    "speaking": {
+      "examPart": "Goethe A2 · Sprechen Teil 1 (Fragen zur Person)",
+      "task": "Erzähl, wie du Handy und Internet benutzt. Verwende wenn und deshalb.",
+      "points": [
+        "Wofür benutzt du dein Handy?",
+        "Wie viele Stunden bist du online?",
+        "Was machst du, wenn das Internet nicht funktioniert?",
+        "Was ist ein Problem?"
+      ],
+      "phrases": [
+        "Ich benutze mein Handy vor allem für …",
+        "Wenn ich Zeit habe, …",
+        "…, deshalb …",
+        "Ein Problem ist, dass …"
+      ],
+      "modelAnswer": "Ich benutze mein Handy vor allem für Nachrichten an meine Familie in der Türkei. Wenn ich im Zug sitze, lerne ich mit einer App Deutsch. Ich bin wahrscheinlich vier Stunden am Tag online, deshalb möchte ich weniger am Bildschirm sein. Wenn das Internet nicht funktioniert, lese ich ein Buch oder gehe spazieren. Ein Problem ist, dass man abends oft zu lange im Netz surft. Deshalb lege ich das Handy jetzt um zehn Uhr weg."
     },
     "quizzes": {
       "grammar": [

@@ -33,8 +33,10 @@ npm run docs       # regenerate docs/CURRICULUM.md
 | `vocabulary` | array | ≥ 10 entries, ≥ 3 singular nouns |
 | `grammar` | object | see below |
 | `listening` | object | see below |
+| `reading` | object | see below |
 | `writing` | object | see below |
 | `dialogue` | object | see below |
+| `speaking` | object | see below |
 | `quizzes` | object | `{ grammar: Question[], mixed: Question[] }`, ≥ 5 each |
 
 ### Vocabulary entry
@@ -69,6 +71,34 @@ npm run docs       # regenerate docs/CURRICULUM.md
 
 The text is read sentence by sentence; avoid abbreviations with dots (`z. B.`) and decimal numbers.
 Two medium-length sentences (5–13 words, not the first) are used for the dictation.
+
+### Reading
+
+```js
+{
+  title: '…',
+  examPart: 'Goethe B1 · Lesen Teil 1 (Blogtext)',  // must name a Goethe A2/B1 Lesen part
+  textType: 'Blog',                                  // shown above the text: E-Mail, Anzeige, Zeitungsartikel …
+  text: '…',                                         // A2 ≥ 80 words, B1 ≥ 85 words (short practice texts)
+  questions: [Question],                             // ≥ 4; richtig/falsch = options ['Richtig', 'Falsch']
+}
+```
+
+The text should use the session's vocabulary and grammar and avoid structures from later sessions.
+
+### Speaking
+
+```js
+{
+  examPart: 'Goethe A2 · Sprechen Teil 2 (über sich erzählen)',  // must name a Goethe A2/B1 Sprechen part
+  task: '…',            // shown as the exam task
+  points: ['…'],        // ≥ 3 content points; also the learner's self-check list
+  phrases: ['…'],       // ≥ 3 useful phrases
+  modelAnswer: '…',     // ≥ 50 words, spoken style, uses the session grammar; read aloud by the browser
+}
+```
+
+The repetition part (Nachsprechen) uses the first six dialogue lines, so no extra content is needed.
 
 ### Writing
 

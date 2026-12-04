@@ -4,15 +4,19 @@
 
 An interactive German course website: **48 sessions** in four levels (A2.1, A2.2, B1.1, B1.2), styled as a U-Bahn network map — every level is a line, every session a station.
 
-Each session has seven parts:
+Each session has nine parts, covering all four exam skills:
 
 1. **Wortschatz** (Vorentlastung) – 12 words with gender colours, audio and example sentences; flashcards
 2. **Hören** (Input) – text read aloud (normal / slow), comprehension questions, dictation
-3. **Grammatik** (Formfokus) – explanation, table, examples, typing drill
-4. **Dialog** (gelenkte Übung) – listen and read, fill the gaps, role-play
-5. **Schreiben** (freie Produktion) – writing task with live checklist, useful phrases and a model text
-6. **Quiz ×3** – vocabulary (generated), grammar, mixed
-7. **Spiele** – Memory, der/die/das, word scramble, sentence builder, hear & type
+3. **Lesen** (Input) – an exam-style text (Goethe Lesen part) with multiple-choice or richtig/falsch questions
+4. **Grammatik** (Formfokus) – explanation, table, examples, typing drill
+5. **Dialog** (gelenkte Übung) – listen and read, fill the gaps, role-play
+6. **Sprechen** (mündliche Produktion) – repeat model sentences (checked by speech recognition in Chrome, Edge and Safari), then record an exam-style speaking task, listen back, self-check and compare with a model answer
+7. **Schreiben** (schriftliche Produktion) – writing task with live checklist, useful phrases and a model text
+8. **Quiz ×3** – vocabulary (generated), grammar, mixed
+9. **Spiele** – Memory, der/die/das, word scramble, sentence builder, hear & type
+
+Each level ends with a **Modultest** (`#a21-test` …): a mock exam with vocabulary, grammar, reading and listening drawn at random from all twelve sessions. 60 % passes, as in the Goethe exams.
 
 Plus a searchable **vocabulary trainer** (576 words), a **grammar index** and a **curriculum page** (`#lehrplan`).
 
@@ -22,9 +26,9 @@ The course is aligned with the CEFR (GER) and the Goethe/ÖSD A2 and B1 exams. E
 
 ## Progress
 
-- **Mastery, not clicks.** A step is ticked only when its best result reaches the mastery score: Wortschatz 70 %, Hören 75 %, Grammatik 65 %, Dialog 60 %, Schreiben 80 % of the checklist (and the minimum word count), each of the three quizzes 60 %, Spiele finished. Scores below the target are shown in the step bar.
-- **Mein Fortschritt** (`#fortschritt`): overall and per-level progress, the recommended next session, study days and streak, mastery per grammar strand and the steps not yet passed.
-- **Wiederholung:** words you did not know (flashcards, vocabulary quiz, article and dictation games) go into a five-box spaced-repetition queue (review after 0, 1, 3, 7, 14 days).
+- **Mastery, not clicks.** A step is ticked only when its best result reaches the mastery score: Wortschatz 70 %, Hören 75 %, Lesen 75 %, Grammatik 65 %, Dialog 60 %, Sprechen 70 % (half repetition, half self-check), Schreiben 80 % of the checklist (and the minimum word count), each of the three quizzes 60 %, Spiele finished. Scores below the target are shown in the step bar.
+- **Mein Fortschritt** (`#fortschritt`): overall and per-level progress with Modultest results, the recommended next session (or the Modultest once a level is complete), study days and streak, mastery per grammar strand and the steps not yet passed.
+- **Wiederholung:** words you did not know (flashcards, vocabulary quiz, article and dictation games) and grammar exercises you got wrong (grammar step, Modultest) go into a five-box spaced-repetition queue (review after 0, 1, 3, 7, 14 days).
 - **Sync across browsers:** two ways, both with the same merge rules (mastered steps and best scores are never lost; a reset applies everywhere):
   - **Cloudflare** (main deployment): a Worker serves the site and a sync API backed by D1. You create a sync key on your first device and enter it on the others. See **[docs/DEPLOY.md](docs/DEPLOY.md)**.
   - **Claude artifact:** on claude.ai progress syncs through your Claude account, no setup.
@@ -65,21 +69,22 @@ npm run build        # → dist/deutsch-linie.html (one self-contained file)
 ├── css/
 │   ├── base.css                Design tokens, reset, buttons, form fields
 │   ├── layout.css              Header, home, level page, session frame, trainer, grammar index
-│   └── components.css          The seven session steps
+│   └── components.css          The nine session steps
 ├── js/
 │   ├── main.js                 Entry point: routing, header controls
 │   ├── config.js               Levels, steps, quizzes, storage keys
 │   ├── core/
 │   │   ├── actions.js          Event delegation (data-action / data-input-action)
-│   │   ├── router.js           Hash routes (#a21, #a21-3, #wortschatz, #grammatik)
+│   │   ├── router.js           Hash routes (#a21, #a21-3, #a21-test, #wortschatz, #grammatik)
 │   │   └── session-context.js  State of the open session + repaint hooks
 │   ├── services/
-│   │   ├── progress.js         Scores, mastery, study days, review queue, backup (localStorage)
+│   │   ├── progress.js         Scores, mastery, study days, review queue, Modultest results, backup
 │   │   ├── progress-merge.js   Pure merge of two progress copies (tested in Node)
 │   │   ├── cloud-sync.js       Cross-browser sync: Claude artifact store or own server (sync key)
-│   │   └── speech.js           Text-to-speech
+│   │   ├── speech.js           Text-to-speech
+│   │   └── voice-input.js      Speech recognition and audio recording (speaking step)
 │   ├── utils/                  dom.js, german.js (answer checking, articles), random.js
-│   ├── views/                  home, level, session, vocabulary-bank, grammar-index, curriculum, progress-dashboard
+│   ├── views/                  home, level, level-test, session, vocabulary-bank, grammar-index, curriculum, progress-dashboard
 │   └── components/
 │       ├── shared.js           Speaker button, umlaut keyboard
 │       ├── flashcards.js       Flashcard deck
@@ -106,7 +111,7 @@ npm run build        # → dist/deutsch-linie.html (one self-contained file)
 ### How it fits together
 
 - **Views** return HTML strings for a page; `main.js` puts them into `<main>` when the URL hash changes.
-- **Step components** (`js/components/steps/*`) each export `render(session, mode)` and, if needed, `afterRender()`. They register their click handlers by name with `registerActions()`; elements use `data-action="name"`.
+- **Step components** (`js/components/steps/*`) each export `render(session, mode)` and, if needed, `afterRender()`. They register their click handlers by name with `registerActions()`; elements use `data-action="name"`. A step that holds a resource (the microphone in Sprechen) exports `leave()`, called when another step opens.
 - **session-context.js** holds the open session, step and sub-mode, and gives components `markStepDone()` and `renderPanel()` without importing the view.
 - All content text goes through `escapeHtml()`; only `grammar.explanation` is trusted HTML.
 

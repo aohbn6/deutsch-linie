@@ -1,9 +1,9 @@
 /**
  * Level page: the 12 stations of one line with their progress.
  */
-import { LEVELS, STEPS } from '../config.js';
+import { LEVELS, LEVEL_TEST, STEPS } from '../config.js';
 import { getSessionsByLevel } from '../../data/index.js';
-import { isSessionCompleted, isStepCompleted } from '../services/progress.js';
+import { isSessionCompleted, isStepCompleted, testResult } from '../services/progress.js';
 import { escapeHtml, list } from '../utils/dom.js';
 
 function renderStation(session) {
@@ -23,6 +23,23 @@ function renderStation(session) {
     </a>`;
 }
 
+function renderTestStation(levelId) {
+  const level = LEVELS[levelId];
+  const result = testResult(levelId);
+  const status = result
+    ? `Bestes Ergebnis ${result.best} %${result.passed ? ' · bestanden ✓' : ` · ${LEVEL_TEST.passMark} % zum Bestehen`}`
+    : `Prüfungssimulation · ${LEVEL_TEST.passMark} % zum Bestehen`;
+  return `
+    <a class="station-row station-test ${result?.passed ? 'is-complete' : ''}" href="#${levelId}-test">
+      <span class="station-number">✎</span>
+      <div>
+        <h3>Modultest ${level.name}</h3>
+        <p>Wortschatz, Grammatik, Lesen und Hören aus allen Stationen dieser Linie</p>
+        <p class="station-meta">${status}</p>
+      </div>
+    </a>`;
+}
+
 export function renderLevel(levelId) {
   const level = LEVELS[levelId];
   return `
@@ -34,7 +51,10 @@ export function renderLevel(levelId) {
           <p class="lead">GER ${level.cefrBand} · ${level.description}</p>
           <ul class="level-goals">${list(level.canDo, (goal) => `<li>${goal}</li>`)}</ul>
         </div>
-        <div class="station-list">${list(getSessionsByLevel(levelId), renderStation)}</div>
+        <div class="station-list">
+          ${list(getSessionsByLevel(levelId), renderStation)}
+          ${renderTestStation(levelId)}
+        </div>
       </div>
     </section>`;
 }

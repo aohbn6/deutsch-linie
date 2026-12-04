@@ -855,3 +855,12 @@
   font-size: 15px;
   letter-spacing: 0.06em;
 }
+
+.station-test { border: 2px dashed var(--line-color); }
+.station-test .station-number { border-style: double; }
+
+.progress-row small {
+  display: block;
+  color: var(--color-text-muted-on-paper);
+  font-size: 12px;
+}

@@ -6,6 +6,7 @@
  *   - mastered steps are never lost (logical OR)
  *   - scores keep the best value
  *   - study days are the union of both
+ *   - Modultest results keep the best score; a pass is never lost
  *   - drafts and review items keep the most recently changed version
  *   - lastSessionId comes from the copy changed most recently
  *   - a reset wipes everything that was changed before the reset
@@ -17,6 +18,7 @@ export function emptyProgress() {
     sessions: {},
     drafts: {},
     review: {},
+    tests: {},
     activeDays: [],
     lastSessionId: null,
     slowSpeech: false,
@@ -49,6 +51,13 @@ export function normalizeProgress(raw) {
     Object.entries(result.review ?? {}).map(([word, item]) => [word, { ...item, at: item?.at ?? 0 }]),
   );
 
+  result.tests = Object.fromEntries(
+    Object.entries(result.tests ?? {}).map(([levelId, test]) => [
+      levelId,
+      { best: Number(test?.best) || 0, passed: Boolean(test?.passed) },
+    ]),
+  );
+
   result.activeDays = [...new Set(result.activeDays ?? [])].sort();
   return result;
 }
@@ -62,6 +71,17 @@ function mergeMaxMap(a = {}, b = {}) {
 function mergeOrMap(a = {}, b = {}) {
   const result = { ...a };
   for (const [key, value] of Object.entries(b)) if (value) result[key] = true;
+  return result;
+}
+
+function mergeTests(a = {}, b = {}) {
+  const result = { ...a };
+  for (const [levelId, test] of Object.entries(b)) {
+    const current = result[levelId];
+    result[levelId] = current
+      ? { best: Math.max(current.best, test.best), passed: current.passed || test.passed }
+      : test;
+  }
   return result;
 }
 
@@ -103,6 +123,7 @@ export function mergeProgress(localRaw, remoteRaw) {
       sessions,
       drafts: mergeByTimestamp(acc.drafts, source.drafts),
       review: mergeByTimestamp(acc.review, source.review),
+      tests: mergeTests(acc.tests, source.tests),
       activeDays: [...new Set([...acc.activeDays, ...source.activeDays])].sort(),
     };
   }, base);

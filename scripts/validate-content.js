@@ -20,6 +20,11 @@ const RULES = {
   minDictationSentences: 2,
   minDialogueGaps: 5,
   objectivesPerSession: 3,
+  minReadingQuestions: 4,
+  minReadingWords: { A2: 80, B1: 85 }, // short practice texts; the exam's own texts are longer
+  minSpeakingPoints: 3,
+  minSpeakingPhrases: 3,
+  minModelAnswerWords: 50,
 };
 
 const CEFR_VALUES = ['A2', 'A2/B1', 'B1', 'B1/B2', 'B2'];
@@ -41,7 +46,8 @@ function checkQuestion(session, where, question) {
 
 function checkSession(session) {
   const required = ['id', 'level', 'number', 'title', 'theme', 'grammarTopic', 'cefr', 'grammarFocus', 'domain',
-    'examFocus', 'checkpoint', 'objectives', 'vocabulary', 'grammar', 'listening', 'writing', 'dialogue', 'quizzes'];
+    'examFocus', 'checkpoint', 'objectives', 'vocabulary', 'grammar', 'listening', 'reading', 'writing', 'dialogue',
+    'speaking', 'quizzes'];
   for (const key of required) {
     if (session[key] === undefined) fail(session, `missing field "${key}"`);
   }
@@ -92,6 +98,33 @@ function checkSession(session) {
   }
   if (pickDictationSentences(listening.text).length < RULES.minDictationSentences) {
     fail(session, 'listening text has too few medium-length sentences for the dictation');
+  }
+
+  // Reading: an exam-style text of level-appropriate length
+  const { reading } = session;
+  if (reading) {
+    if (!/^Goethe (A2|B1) · Lesen Teil \d/.test(reading.examPart)) fail(session, 'reading.examPart must name a Goethe Lesen part');
+    if (!reading.title || !reading.textType) fail(session, 'reading needs a title and a textType');
+    const band = session.level.startsWith('a') ? 'A2' : 'B1';
+    const words = countWords(reading.text);
+    if (words < RULES.minReadingWords[band]) {
+      fail(session, `reading text has ${words} words, below ${RULES.minReadingWords[band]} for ${band}`);
+    }
+    if (reading.questions.length < RULES.minReadingQuestions) fail(session, 'too few reading questions');
+    reading.questions.forEach((question) => checkQuestion(session, 'reading', question));
+  }
+
+  // Speaking: an exam-style task with points, phrases and a model answer
+  const { speaking } = session;
+  if (speaking) {
+    if (!/^Goethe (A2|B1) · Sprechen Teil \d/.test(speaking.examPart)) fail(session, 'speaking.examPart must name a Goethe Sprechen part');
+    if (!speaking.task) fail(session, 'speaking needs a task');
+    if (speaking.points.length < RULES.minSpeakingPoints) fail(session, 'too few speaking points');
+    if (speaking.phrases.length < RULES.minSpeakingPhrases) fail(session, 'too few speaking phrases');
+    const modelWords = countWords(speaking.modelAnswer);
+    if (modelWords < RULES.minModelAnswerWords) {
+      fail(session, `speaking model answer has ${modelWords} words, below ${RULES.minModelAnswerWords}`);
+    }
   }
 
   // Writing: every checklist pattern must compile and the model text must satisfy all of them

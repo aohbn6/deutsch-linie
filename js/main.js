@@ -12,6 +12,7 @@ import { $, $$, list, showToast } from './utils/dom.js';
 
 import { renderHome } from './views/home.js';
 import { renderLevel } from './views/level.js';
+import { renderLevelTest } from './views/level-test.js';
 import { mountSession, renderSession } from './views/session.js';
 import { mountVocabularyBank, renderVocabularyBank } from './views/vocabulary-bank.js';
 import { renderGrammarIndex } from './views/grammar-index.js';
@@ -49,6 +50,9 @@ function renderRoute({ keepScroll = false } = {}) {
       break;
     case 'level':
       app.innerHTML = renderLevel(route.levelId);
+      break;
+    case 'level-test':
+      app.innerHTML = renderLevelTest(route.levelId);
       break;
     case 'vocabulary-bank':
       app.innerHTML = renderVocabularyBank();
@@ -90,8 +94,9 @@ function renderSyncStatus(status = getSyncStatus()) {
 
 /** Progress from another device arrived: refresh what is on screen without losing input. */
 function showRemoteProgress() {
-  if (parseRoute().name === 'session') refreshStepNav();
-  else renderRoute({ keepScroll: true });
+  const { name } = parseRoute();
+  if (name === 'session') refreshStepNav();
+  else if (name !== 'level-test') renderRoute({ keepScroll: true });
 }
 
 function renderSpeedToggle() {

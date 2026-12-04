@@ -29,7 +29,7 @@ export const LEVELS = {
     canDo: [
       'Personen und Dinge mit Relativsätzen genauer beschreiben',
       'Ratschläge und Wünsche im Konjunktiv II formulieren',
-      'Ziele, Zeitabläufe und Vorgänge ausdrücken (um … zu, als/wenn, Passiv)',
+      'Ziele, Zeitabläufe und Vorgänge ausdrücken (um … zu, als/wenn, Präteritum, Passiv)',
     ],
   },
   b11: {
@@ -61,18 +61,21 @@ export const LEVELS = {
 export const LEVEL_ORDER = Object.keys(LEVELS);
 
 /**
- * The seven parts of every session, in teaching order.
- * The order follows an input-before-output cycle: vocabulary is pre-taught,
- * the listening text presents the topic and the grammar in context, the
- * grammar step focuses on form, the dialogue gives guided practice, writing is
- * free production, the quizzes check learning and the games consolidate it.
+ * The nine parts of every session, in teaching order.
+ * The order follows an input-before-output cycle and covers all four exam skills:
+ * vocabulary is pre-taught, the listening and reading texts present the topic and
+ * the grammar in context, the grammar step focuses on form, the dialogue gives
+ * guided practice, speaking and writing are free production, the quizzes check
+ * learning and the games consolidate it.
  */
 export const STEPS = [
   { id: 'vocabulary', label: 'Wortschatz', phase: 'Vorentlastung', summary: 'Word cards with audio, gender colours and flashcards' },
   { id: 'listening', label: 'Hören', phase: 'Input', summary: 'Listen normal or slow, answer, then take dictation' },
+  { id: 'reading', label: 'Lesen', phase: 'Input', summary: 'An exam-style text with comprehension questions' },
   { id: 'grammar', label: 'Grammatik', phase: 'Formfokus', summary: 'Rule, table, examples and a typing drill' },
   { id: 'dialogue', label: 'Dialog', phase: 'Gelenkte Übung', summary: 'Fill the gaps, then role-play one speaker' },
-  { id: 'writing', label: 'Schreiben', phase: 'Freie Produktion', summary: 'A real task with live checklist and model text' },
+  { id: 'speaking', label: 'Sprechen', phase: 'Mündliche Produktion', summary: 'Repeat after the model, then record an exam task' },
+  { id: 'writing', label: 'Schreiben', phase: 'Schriftliche Produktion', summary: 'A real task with live checklist and model text' },
   { id: 'quiz', label: 'Quiz ×3', phase: 'Lernkontrolle', summary: 'Vocabulary, grammar and a mixed quiz' },
   { id: 'games', label: 'Spiele', phase: 'Festigung', summary: 'Memory, der-die-das, word salad, sentence builder, hear & type' },
 ];
@@ -84,11 +87,24 @@ export const STEPS = [
 export const MASTERY = {
   vocabulary: 70, // known on first try in the flashcard check
   listening: 75, // comprehension questions
+  reading: 75, // comprehension questions
   grammar: 65, // gap-fill drill
   dialogue: 60, // gap-fill; completing the role-play counts as 100
+  speaking: 70, // half repetition accuracy, half exam-task self-check
   writing: 80, // checklist items met, and the minimum word count reached
   quiz: 60, // each of the three quizzes
   games: 0, // finishing any game
+};
+
+/**
+ * End-of-level mock exam (Modultest). Pass mark as in the Goethe exams: 60 %.
+ * Sections are drawn at random from all sessions of the level.
+ */
+export const LEVEL_TEST = {
+  passMark: 60,
+  vocabularyQuestions: 10,
+  readingTexts: 2,
+  listeningTexts: 1,
 };
 
 /** Spaced-repetition intervals in days for review boxes 1–5. */
