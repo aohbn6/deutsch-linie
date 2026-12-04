@@ -244,8 +244,8 @@ export default [
         "Wie hat dich das geprägt?"
       ],
       "wordRange": {
-        "min": 100,
-        "max": 150
+        "min": 80,
+        "max": 130
       },
       "checklist": [
         {
@@ -671,8 +671,8 @@ export default [
         "Was sollte noch verbessert werden?"
       ],
       "wordRange": {
-        "min": 100,
-        "max": 150
+        "min": 80,
+        "max": 130
       },
       "checklist": [
         {
@@ -1084,8 +1084,8 @@ export default [
         "Was hast du daraus gelernt?"
       ],
       "wordRange": {
-        "min": 100,
-        "max": 150
+        "min": 80,
+        "max": 130
       },
       "checklist": [
         {
@@ -1512,8 +1512,8 @@ export default [
         "Was wirst du auf jeden Fall tun, was vermutlich?"
       ],
       "wordRange": {
-        "min": 100,
-        "max": 150
+        "min": 80,
+        "max": 130
       },
       "checklist": [
         {
@@ -1940,7 +1940,7 @@ export default [
         "Deine Meinung: Wie beeinflusst Werbung dich?"
       ],
       "wordRange": {
-        "min": 80,
+        "min": 70,
         "max": 130
       },
       "checklist": [
@@ -2367,8 +2367,8 @@ export default [
         "Eine eigene Erfahrung"
       ],
       "wordRange": {
-        "min": 100,
-        "max": 150
+        "min": 80,
+        "max": 130
       },
       "checklist": [
         {
@@ -2790,8 +2790,8 @@ export default [
         "Deine Meinung und deine Erfahrung"
       ],
       "wordRange": {
-        "min": 120,
-        "max": 160
+        "min": 80,
+        "max": 140
       },
       "checklist": [
         {
@@ -3213,8 +3213,8 @@ export default [
         "Fazit"
       ],
       "wordRange": {
-        "min": 120,
-        "max": 160
+        "min": 80,
+        "max": 140
       },
       "checklist": [
         {
@@ -4909,8 +4909,8 @@ export default [
         "Deine Meinung mit Begründung"
       ],
       "wordRange": {
-        "min": 130,
-        "max": 180
+        "min": 80,
+        "max": 160
       },
       "checklist": [
         {

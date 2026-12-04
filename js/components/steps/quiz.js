@@ -2,9 +2,9 @@
  * Step 6 – three quizzes: vocabulary (generated from the word list),
  * grammar and mixed (both from the course content).
  */
-import { QUIZZES } from '../../config.js';
+import { MASTERY, QUIZZES } from '../../config.js';
 import { registerActions } from '../../core/actions.js';
-import { sessionContext, saveQuizResult, renderPanel } from '../../core/session-context.js';
+import { sessionContext, saveQuizResult, renderPanel, reviewLater } from '../../core/session-context.js';
 import { quizScore } from '../../services/progress.js';
 import { $, escapeHtml, list } from '../../utils/dom.js';
 import { genderOf, isNoun, withoutArticle } from '../../utils/german.js';
@@ -22,16 +22,19 @@ export function generateVocabularyQuiz(vocabulary) {
     prompt: `Was bedeutet „${entry.word}“?`,
     options: [entry.english, ...distractors(english, entry.english)],
     answer: 0,
+    entry,
   }));
   const translation = pickRandom(vocabulary, 3).map((entry) => ({
     prompt: `Wie sagt man „${entry.english}“ auf Deutsch?`,
     options: [entry.word, ...distractors(german, entry.word)],
     answer: 0,
+    entry,
   }));
   const articles = pickRandom(vocabulary.filter(isNoun), 3).map((entry) => ({
     prompt: `Welcher Artikel? ___ ${withoutArticle(entry.word)}`,
     options: ARTICLES,
     answer: ARTICLES.indexOf(genderOf(entry)),
+    entry,
   }));
 
   return shuffle([...meaning, ...translation, ...articles]);
@@ -46,6 +49,7 @@ function shuffleOptions(question) {
     prompt: question.prompt,
     options: ordered.map((option) => option.text),
     answer: ordered.findIndex((option) => option.correct),
+    entry: question.entry ?? null,
   };
 }
 
@@ -75,6 +79,8 @@ function renderResult() {
     <div class="quiz-card center">
       <div class="score">${percent}%</div>
       <p>${quiz.correct} von ${quiz.questions.length} richtig. ${verdict}</p>
+      <p class="hint">${percent >= MASTERY.quiz ? 'Bestanden ✓' : `Zum Bestehen brauchst du mindestens ${MASTERY.quiz} %.`}
+        Der Quiz-Teil ist abgeschlossen, wenn alle drei Quizze bestanden sind.</p>
       <div class="align-left">${review}</div>
       <button class="button button-ink" data-action="quiz-restart">Nochmal versuchen</button>
     </div>`;
@@ -139,6 +145,7 @@ registerActions({
     if (quiz.selected === question.answer) {
       quiz.correct += 1;
     } else {
+      if (question.entry) reviewLater(question.entry);
       quiz.mistakes.push({
         prompt: question.prompt,
         given: question.options[quiz.selected],

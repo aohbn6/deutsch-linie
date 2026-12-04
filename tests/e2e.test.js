@@ -101,10 +101,66 @@ test('writing checklist is fully ticked by the model text', async () => {
   assert.equal(open, 0);
 });
 
+async function resetProgress() {
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(BASE_URL);
+}
+
+test('a step is only ticked when the mastery score is reached', async () => {
+  await resetProgress();
+  await openSession('a21-1');
+  await click('[data-action="open-step"][data-step="grammar"]');
+  await click('[data-action="grammar-check"]');
+  assert.equal(await page.locator('#step-nav button.is-done').count(), 0, 'empty answers must not pass');
+
+  await click('[data-action="grammar-show-solutions"]');
+  await click('[data-action="grammar-check"]');
+  assert.equal(await page.locator('#step-nav button.is-done[data-step="grammar"]').count(), 1);
+});
+
 test('progress is saved and shown on the level page', async () => {
   await page.evaluate(() => { location.hash = 'a21'; });
   await page.waitForSelector('.station-row');
-  assert.ok(await page.locator('.pips i.is-done').count() > 0);
+  assert.equal(await page.locator('.pips i.is-done').count(), 1);
+});
+
+test('words not known go to the review queue and can be reviewed on the dashboard', async () => {
+  await openSession('a21-2');
+  await click('[data-action="set-mode"][data-mode="flashcards"]');
+  for (let i = 0; i < 3; i += 1) await click('[data-action="flashcards-again"]');
+
+  await page.evaluate(() => { location.hash = 'fortschritt'; });
+  await page.waitForSelector('.review-card');
+  assert.match(await page.locator('.review-card').innerText(), /3 Wörter sind heute fällig/);
+
+  await click('[data-action="review-start"]');
+  for (let i = 0; i < 3; i += 1) await click('#review-area [data-action="flashcards-known"]');
+  await page.waitForSelector('.review-card');
+  assert.match(await page.locator('.review-card').innerText(), /Heute ist nichts fällig/);
+  assert.match(await page.locator('.boxes').innerText(), /3\s*Box 2/);
+});
+
+test('dashboard recommends the first unfinished session', async () => {
+  await page.evaluate(() => { location.hash = 'fortschritt'; });
+  await page.waitForSelector('.next-card');
+  assert.match(await page.locator('.next-card h3').innerText(), /A2\.1 · 1 Mein Alltag/);
+});
+
+test('progress backup code restores the progress', async () => {
+  await page.evaluate(() => { location.hash = 'fortschritt'; });
+  await page.waitForSelector('.backup');
+  await page.click('.backup summary');
+  await click('[data-action="backup-export"]');
+  const code = await page.inputValue('#backup-code');
+
+  await resetProgress();
+  await page.evaluate(() => { location.hash = 'fortschritt'; });
+  await page.waitForSelector('.backup');
+  await page.click('.backup summary');
+  await page.fill('#backup-code', code);
+  await click('[data-action="backup-import"]');
+  await page.waitForSelector('.boxes');
+  assert.match(await page.locator('.boxes').innerText(), /3\s*Box 2/);
 });
 
 test('vocabulary trainer filters by search text', async () => {

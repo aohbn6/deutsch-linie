@@ -2,9 +2,10 @@
  * Step 1 – Wortschatz: word list with audio, or flashcards.
  */
 import { registerActions } from '../../core/actions.js';
-import { sessionContext, markStepDone, renderPanel } from '../../core/session-context.js';
+import { sessionContext, renderPanel, reviewLater, setMode, submitStepResult } from '../../core/session-context.js';
 import { speak, stopSpeaking } from '../../services/speech.js';
-import { escapeHtml, list, showToast } from '../../utils/dom.js';
+import { escapeHtml, list } from '../../utils/dom.js';
+import { MASTERY } from '../../config.js';
 import { genderOf, withoutArticle } from '../../utils/german.js';
 import { createDeck, getActiveDeck, renderDeck } from '../flashcards.js';
 import { speakButton } from '../shared.js';
@@ -53,7 +54,11 @@ export function render(session, mode = 'list') {
   if (mode === 'flashcards') {
     const deck = getActiveDeck();
     if (!deck || deck.source !== session.vocabulary) {
-      createDeck(session.vocabulary, { onChange: renderPanel, onFinish: () => markStepDone('vocabulary') });
+      createDeck(session.vocabulary, {
+        onChange: renderPanel,
+        onAnswer: (entry, known) => { if (!known) reviewLater(entry); },
+        onFinish: (percent) => submitStepResult('vocabulary', percent, 'Wortschatz'),
+      });
     }
     return header + renderDeck();
   }
@@ -62,8 +67,10 @@ export function render(session, mode = 'list') {
     <div class="word-grid">${list(session.vocabulary, renderWordCard)}</div>
     <div class="row">
       <button class="button button-outline" data-action="vocabulary-speak-all">Alle Wörter anhören</button>
-      <button class="button button-ink" data-action="vocabulary-done">Wörter gelernt ✓</button>
-    </div>`;
+      <button class="button button-ink" data-action="vocabulary-check">Jetzt mit Karteikarten prüfen ›</button>
+    </div>
+    <p class="hint">Abschluss: mindestens ${MASTERY.vocabulary} % der Karten beim ersten Versuch gewusst.
+      Nicht gewusste Wörter kommen in deine Wiederholung.</p>`;
 }
 
 registerActions({
@@ -71,8 +78,7 @@ registerActions({
     stopSpeaking();
     for (const entry of sessionContext.session.vocabulary) speak(entry.word, { queue: true });
   },
-  'vocabulary-done'() {
-    markStepDone('vocabulary');
-    showToast('Wortschatz erledigt ✓');
+  'vocabulary-check'() {
+    setMode('flashcards');
   },
 });

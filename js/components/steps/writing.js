@@ -3,13 +3,11 @@
  * The draft is saved while typing.
  */
 import { registerActions, registerInputActions } from '../../core/actions.js';
-import { sessionContext, markStepDone } from '../../core/session-context.js';
+import { sessionContext, submitStepResult } from '../../core/session-context.js';
 import { getDraft, saveDraft } from '../../services/progress.js';
 import { $, escapeHtml, list, showToast } from '../../utils/dom.js';
 import { countWords } from '../../utils/german.js';
 import { insertAtCursor, umlautKeyboard } from '../shared.js';
-
-const MIN_WORDS_TO_SUBMIT = 10;
 
 export function render(session) {
   const { writing } = session;
@@ -48,6 +46,13 @@ export function render(session) {
     </div>`;
 }
 
+/** Share of checklist items the text meets, in percent. */
+function checklistPercent(text) {
+  const { checklist } = sessionContext.session.writing;
+  const met = checklist.filter((item) => new RegExp(item.pattern, 'i').test(text)).length;
+  return (met / checklist.length) * 100;
+}
+
 function updateFeedback() {
   const textarea = $('#writing-text');
   if (!textarea) return;
@@ -82,12 +87,13 @@ registerActions({
     model.hidden = !model.hidden;
   },
   'writing-submit'() {
-    if (countWords($('#writing-text').value) < MIN_WORDS_TO_SUBMIT) {
-      showToast('Schreib zuerst ein paar Sätze');
+    const text = $('#writing-text').value;
+    const { min } = sessionContext.session.writing.wordRange;
+    if (countWords(text) < min) {
+      showToast(`Dein Text braucht mindestens ${min} Wörter.`);
       return;
     }
     updateFeedback();
-    markStepDone('writing');
-    showToast('Text gespeichert ✓ Vergleiche mit dem Mustertext.');
+    submitStepResult('writing', checklistPercent(text), 'Schreiben');
   },
 });

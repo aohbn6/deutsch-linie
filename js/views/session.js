@@ -6,7 +6,7 @@ import { getNeighbours, getSession, getSessionsByLevel } from '../../data/index.
 import { followUpsOf, prerequisitesOf } from '../../data/curriculum.js';
 import { registerActions } from '../core/actions.js';
 import { installHooks, sessionContext, setMode } from '../core/session-context.js';
-import { isStepCompleted, setLastSession } from '../services/progress.js';
+import { bestScore, isStepCompleted, setLastSession } from '../services/progress.js';
 import { $, escapeHtml, list } from '../utils/dom.js';
 
 import * as vocabularyStep from '../components/steps/vocabulary.js';
@@ -33,12 +33,14 @@ function renderStepNav() {
   const { session, stepId } = sessionContext;
   nav.innerHTML = list(STEPS, (step, index) => {
     const done = isStepCompleted(session.id, step.id);
+    const best = bestScore(session.id, step.id);
+    const status = !done && best !== undefined ? ` · ${best} %` : '';
     return `
       <button data-action="open-step" data-step="${step.id}"
               class="${step.id === stepId ? 'is-active' : ''} ${done ? 'is-done' : ''}"
               aria-current="${step.id === stepId ? 'step' : 'false'}">
         <i>${done ? '✓' : index + 1}</i>
-        <span>${step.label}<small>${step.phase}</small></span>
+        <span>${step.label}<small>${step.phase}${status}</small></span>
       </button>`;
   });
 }

@@ -3,7 +3,7 @@
  * The explanation is trusted HTML from the course content.
  */
 import { registerActions } from '../../core/actions.js';
-import { sessionContext, markStepDone } from '../../core/session-context.js';
+import { sessionContext, submitStepResult } from '../../core/session-context.js';
 import { $, $$, escapeHtml, list } from '../../utils/dom.js';
 import { isAcceptedAnswer } from '../../utils/german.js';
 import { speakButton, umlautKeyboard } from '../shared.js';
@@ -79,7 +79,7 @@ function checkExercises() {
   }
 
   $('#grammar-score').textContent = `${correct} / ${exercises.length} richtig`;
-  markStepDone('grammar');
+  submitStepResult('grammar', (correct / exercises.length) * 100, 'Grammatik');
 }
 
 registerActions({

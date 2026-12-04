@@ -77,6 +77,23 @@ export const STEPS = [
   { id: 'games', label: 'Spiele', phase: 'Festigung', summary: 'Memory, der-die-das, word salad, sentence builder, hear & type' },
 ];
 
+/**
+ * Minimum score (percent) for a step to count as mastered.
+ * A step is only ticked when its best result reaches this value.
+ */
+export const MASTERY = {
+  vocabulary: 70, // known on first try in the flashcard check
+  listening: 75, // comprehension questions
+  grammar: 65, // gap-fill drill
+  dialogue: 60, // gap-fill; completing the role-play counts as 100
+  writing: 80, // checklist items met, and the minimum word count reached
+  quiz: 60, // each of the three quizzes
+  games: 0, // finishing any game
+};
+
+/** Spaced-repetition intervals in days for review boxes 1–5. */
+export const REVIEW_INTERVALS = [0, 1, 3, 7, 14];
+
 export const QUIZZES = [
   { id: 'vocabulary', label: 'Quiz 1 · Wortschatz' },
   { id: 'grammar', label: 'Quiz 2 · Grammatik' },

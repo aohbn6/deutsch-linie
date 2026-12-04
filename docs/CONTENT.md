@@ -79,7 +79,7 @@ Two medium-length sentences (5–13 words, not the first) are used for the dicta
   wordRange: { min: 60, max: 90 },
   checklist: [{ label: 'weil-Satz', pattern: '\\bweil\\b' }],  // case-insensitive RegExp source
   phrases: ['Ich finde, dass …'],
-  modelText: '…',  // must satisfy every checklist pattern
+  modelText: '…',  // must satisfy every checklist pattern and reach wordRange.min
 }
 ```
 

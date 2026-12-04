@@ -7,7 +7,7 @@
  *   dictation – hear a word, type it
  */
 import { registerActions } from '../../core/actions.js';
-import { sessionContext, markStepDone } from '../../core/session-context.js';
+import { sessionContext, reviewLater, submitStepResult } from '../../core/session-context.js';
 import { speak } from '../../services/speech.js';
 import { $, escapeHtml, list } from '../../utils/dom.js';
 import { genderOf, isAcceptedAnswer, isNoun, removeGapMarkers, withoutArticle } from '../../utils/german.js';
@@ -212,7 +212,7 @@ export function render(session, mode = 'memory') {
 
 function finish() {
   game.finished = true;
-  markStepDone('games');
+  submitStepResult('games', 100, 'Spiele');
 }
 
 /** Shows feedback, then moves to the next round after a short pause. */
@@ -254,6 +254,7 @@ function checkDictation() {
   const withArticle = isAcceptedAnswer(typed, [entry.word]);
   const correct = withArticle || (isNoun(entry) && isAcceptedAnswer(typed, [withoutArticle(entry.word)]));
   const reminder = correct && !withArticle ? ' (lern den Artikel mit!)' : '';
+  if (!correct) reviewLater(entry);
   completeRound(
     correct,
     (correct ? correctText(`Richtig: ${escapeHtml(entry.word)}`) : wrongText(`Richtig: ${escapeHtml(entry.word)}`)) + reminder,
@@ -292,6 +293,7 @@ registerActions({
   'articles-answer'(button) {
     const entry = game.items[game.round];
     const correct = button.dataset.article === genderOf(entry);
+    if (!correct) reviewLater(entry);
     speak(entry.word);
     completeRound(correct, correct ? correctText(`Richtig: ${escapeHtml(entry.word)}`) : wrongText(`Falsch — ${escapeHtml(entry.word)}`));
   },

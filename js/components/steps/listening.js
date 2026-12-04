@@ -3,7 +3,7 @@
  * comprehension questions and a two-sentence dictation.
  */
 import { registerActions } from '../../core/actions.js';
-import { sessionContext, markStepDone } from '../../core/session-context.js';
+import { sessionContext, submitStepResult } from '../../core/session-context.js';
 import { speak, stopSpeaking } from '../../services/speech.js';
 import { $, $$, escapeHtml, list } from '../../utils/dom.js';
 import { normalizeAnswer, pickDictationSentences, splitSentences } from '../../utils/german.js';
@@ -109,7 +109,7 @@ function checkQuestions() {
   });
 
   $('#listening-score').textContent = `${correct} / ${questions.length} richtig`;
-  markStepDone('listening');
+  submitStepResult('listening', (correct / questions.length) * 100, 'Hören');
 }
 
 function checkDictation() {

@@ -7,7 +7,7 @@
 import { LEVELS } from '../js/config.js';
 import { SESSIONS } from '../data/index.js';
 import { STRANDS, courseOrder } from '../data/curriculum.js';
-import { gapsIn, pickDictationSentences, splitSentences } from '../js/utils/german.js';
+import { countWords, gapsIn, pickDictationSentences, splitSentences } from '../js/utils/german.js';
 
 const RULES = {
   sessionsPerLevel: 12,
@@ -97,6 +97,10 @@ function checkSession(session) {
   // Writing: every checklist pattern must compile and the model text must satisfy all of them
   const { writing } = session;
   if (writing.wordRange.min >= writing.wordRange.max) fail(session, 'writing word range is invalid');
+  const modelWords = countWords(writing.modelText);
+  if (modelWords < writing.wordRange.min) {
+    fail(session, `model text has ${modelWords} words, below the minimum of ${writing.wordRange.min}`);
+  }
   for (const item of writing.checklist) {
     let pattern;
     try {

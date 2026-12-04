@@ -5,14 +5,12 @@
  *   role  – role-play: the browser speaks one part, the learner the other
  */
 import { registerActions } from '../../core/actions.js';
-import { sessionContext, markStepDone } from '../../core/session-context.js';
+import { sessionContext, submitStepResult } from '../../core/session-context.js';
 import { isSpeechSupported, speak, stopSpeaking } from '../../services/speech.js';
 import { $, $$, escapeHtml, list } from '../../utils/dom.js';
 import { GAP_PATTERN, gapsIn, removeGapMarkers } from '../../utils/german.js';
 import { shuffle } from '../../utils/random.js';
 import { speakButton } from '../shared.js';
-
-const PASS_RATE_GAPS = 0.6;
 
 /** The first speaker is shown left (A), everyone else right (B). */
 function sideOf(line, lines) {
@@ -104,17 +102,14 @@ function playDialogue() {
     $(`#bubble-${index}`)?.classList.add('is-current');
   };
 
-  if (!isSpeechSupported()) {
-    markStepDone('dialogue');
-    return;
-  }
+  if (!isSpeechSupported()) return;
   stopSpeaking();
   lines.forEach((line, index) => {
     speak(line.german, {
       queue: true,
       ...voiceFor(sideOf(line, lines)),
       onStart: () => highlight(index),
-      onEnd: index === lines.length - 1 ? () => { highlight(-1); markStepDone('dialogue'); } : undefined,
+      onEnd: index === lines.length - 1 ? () => highlight(-1) : undefined,
     });
   });
 }
@@ -132,7 +127,7 @@ function checkGaps() {
   }
   const allRight = correct === selects.length;
   $('#gap-score').textContent = `${correct} / ${selects.length} richtig${allRight ? ' — perfekt!' : ' — wrong ones are red'}`;
-  if (correct / selects.length >= PASS_RATE_GAPS) markStepDone('dialogue');
+  submitStepResult('dialogue', (correct / selects.length) * 100, 'Dialog');
 }
 
 /* ---------- role-play mode ---------- */
@@ -146,7 +141,7 @@ function showNextRoleplayLine() {
 
   if (roleplay.index >= lines.length) {
     container.insertAdjacentHTML('beforeend', '<p class="center"><b>Super! Rollenspiel beendet.</b></p>');
-    markStepDone('dialogue');
+    submitStepResult('dialogue', 100, 'Dialog');
     return;
   }
 

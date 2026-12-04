@@ -16,9 +16,10 @@ let activeDeck = null;
  * @param {Array} entries vocabulary entries
  * @param {object} options
  * @param {Function} options.onChange called whenever the deck must be redrawn
- * @param {Function} [options.onFinish] called once when the last card is answered
+ * @param {Function} [options.onFinish] called with the first-try score (percent) after the last card
+ * @param {Function} [options.onAnswer] called with (entry, known) after every card
  */
-export function createDeck(entries, { onChange, onFinish = () => {} }) {
+export function createDeck(entries, { onChange, onFinish = () => {}, onAnswer = () => {} }) {
   activeDeck = {
     source: entries,
     cards: shuffle(entries),
@@ -28,6 +29,7 @@ export function createDeck(entries, { onChange, onFinish = () => {} }) {
     toRepeat: [],
     onChange,
     onFinish,
+    onAnswer,
   };
   return activeDeck;
 }
@@ -88,11 +90,13 @@ export function renderDeck(deck = activeDeck) {
 }
 
 function advance(deck, known) {
+  const entry = deck.cards[deck.index];
   if (known) deck.knownFirstTry += 1;
-  else deck.toRepeat.push(deck.cards[deck.index]);
+  else deck.toRepeat.push(entry);
+  deck.onAnswer(entry, known);
   deck.index += 1;
   deck.flipped = false;
-  if (deck.index >= deck.cards.length) deck.onFinish();
+  if (deck.index >= deck.cards.length) deck.onFinish((deck.knownFirstTry / deck.cards.length) * 100);
   deck.onChange();
 }
 
@@ -109,13 +113,13 @@ registerActions({
   'flashcards-known': () => activeDeck && advance(activeDeck, true),
   'flashcards-again': () => activeDeck && advance(activeDeck, false),
   'flashcards-repeat'() {
-    const { toRepeat, onChange, onFinish } = activeDeck;
-    createDeck(toRepeat, { onChange, onFinish });
+    const { toRepeat, onChange, onAnswer } = activeDeck;
+    createDeck(toRepeat, { onChange, onAnswer });
     onChange();
   },
   'flashcards-restart'() {
-    const { source, onChange, onFinish } = activeDeck;
-    createDeck(source, { onChange, onFinish });
+    const { source, onChange, onFinish, onAnswer } = activeDeck;
+    createDeck(source, { onChange, onFinish, onAnswer });
     onChange();
   },
 });

@@ -18,6 +18,13 @@ Plus a searchable **vocabulary trainer** (576 words), a **grammar index** and a 
 
 The course is aligned with the CEFR (GER) and the Goethe/ÖSD A2 and B1 exams. Every session has three can-do objectives, a CEFR placement of its grammar, a topic area and an exam link, and follows the same input-before-output cycle. Grammar areas form spiral strands across the four levels. The full syllabus is in **[docs/CURRICULUM.md](docs/CURRICULUM.md)**, generated from the course data.
 
+## Progress
+
+- **Mastery, not clicks.** A step is ticked only when its best result reaches the mastery score: Wortschatz 70 %, Hören 75 %, Grammatik 65 %, Dialog 60 %, Schreiben 80 % of the checklist (and the minimum word count), each of the three quizzes 60 %, Spiele finished. Scores below the target are shown in the step bar.
+- **Mein Fortschritt** (`#fortschritt`): overall and per-level progress, the recommended next session, study days and streak, mastery per grammar strand and the steps not yet passed.
+- **Wiederholung:** words you did not know (flashcards, vocabulary quiz, article and dictation games) go into a five-box spaced-repetition queue (review after 0, 1, 3, 7, 14 days).
+- **Backup:** progress is stored in the browser; a backup code moves it to another device.
+
 No framework and no runtime dependencies: plain HTML, CSS and JavaScript modules. Audio uses the browser's built-in German voice (Web Speech API). Progress is stored in the browser's `localStorage`.
 
 ## Getting started
@@ -60,10 +67,10 @@ npm run build        # → dist/deutsch-linie.html (one self-contained file)
 │   │   ├── router.js           Hash routes (#a21, #a21-3, #wortschatz, #grammatik)
 │   │   └── session-context.js  State of the open session + repaint hooks
 │   ├── services/
-│   │   ├── progress.js         Progress and drafts in localStorage
+│   │   ├── progress.js         Scores, mastery, study days, review queue, backup (localStorage)
 │   │   └── speech.js           Text-to-speech
 │   ├── utils/                  dom.js, german.js (answer checking, articles), random.js
-│   ├── views/                  home, level, session, vocabulary-bank, grammar-index, curriculum
+│   ├── views/                  home, level, session, vocabulary-bank, grammar-index, curriculum, progress-dashboard
 │   └── components/
 │       ├── shared.js           Speaker button, umlaut keyboard
 │       ├── flashcards.js       Flashcard deck

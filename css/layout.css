@@ -714,3 +714,112 @@
   transform: translateY(-50%);
   color: var(--color-text-muted);
 }
+
+/* ---------- Progress dashboard ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.stat {
+  padding: 16px;
+  border: 1px solid var(--color-ink-600);
+  border-radius: var(--radius-medium);
+  background: var(--color-ink-800);
+}
+
+.stat b {
+  display: block;
+  color: var(--color-gold);
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.1;
+}
+
+.stat span { color: var(--color-text-muted); font-size: 14px; }
+
+.activity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 14px 0 22px;
+}
+
+.activity i {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--color-ink-700);
+}
+
+.activity i.is-active { background: var(--color-gold); }
+.activity .hint { margin-left: 8px; color: var(--color-text-muted); }
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.next-card,
+.review-card,
+.dashboard-card {
+  padding: 20px;
+  border-radius: var(--radius-large);
+  background: var(--color-paper);
+  color: var(--color-ink-text);
+}
+
+.next-card { border-left: 10px solid var(--line-color, var(--color-gold)); }
+.next-card h3,
+.review-card h3,
+.dashboard-card h3 { margin-top: 0; }
+
+.dashboard-card { margin-bottom: 16px; }
+.dashboard-grid .dashboard-card { margin-bottom: 0; }
+
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+
+.boxes div {
+  padding: 8px 4px;
+  border-radius: var(--radius-small);
+  background: #fff;
+  text-align: center;
+}
+
+.boxes b { display: block; font-size: 20px; }
+.boxes span { color: var(--color-text-muted-on-paper); font-size: 12px; }
+
+.progress-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.progress-row b { text-align: right; }
+.progress-row .bar i { background: var(--line-color, var(--color-gold)); }
+
+.weak-spots { margin: 0; padding-left: 20px; }
+.weak-spots li { margin-bottom: 4px; }
+
+.backup {
+  padding: 16px 20px;
+  border: 1px solid var(--color-ink-600);
+  border-radius: var(--radius-medium);
+  background: var(--color-ink-800);
+}
+
+.backup summary { font-weight: 700; cursor: pointer; }
+.backup textarea { min-height: 80px; margin-top: 10px; font-family: monospace; font-size: 13px; }

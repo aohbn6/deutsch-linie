@@ -2,8 +2,8 @@
  * Home page: route map of all levels, level cards and how a session works.
  */
 import { LEVELS, LEVEL_ORDER, STEPS } from '../config.js';
-import { SESSIONS, getSession, getSessionsByLevel } from '../../data/index.js';
-import { completedStepCount, getLastSessionId } from '../services/progress.js';
+import { SESSIONS, getSessionsByLevel } from '../../data/index.js';
+import { completedStepCount, dueReviewItems, isSessionCompleted } from '../services/progress.js';
 import { escapeHtml, list } from '../utils/dom.js';
 
 function levelProgressPercent(levelId) {
@@ -37,14 +37,14 @@ export function renderRouteMap() {
 function renderHero() {
   const totalSteps = SESSIONS.length * STEPS.length;
   const doneSteps = SESSIONS.reduce((sum, session) => sum + completedStepCount(session.id), 0);
-  const lastSession = getSession(getLastSessionId());
-  const firstSession = getSessionsByLevel(LEVEL_ORDER[0])[0];
+  const next = SESSIONS.find((session) => !isSessionCompleted(session.id));
+  const dueCount = dueReviewItems().length;
 
-  const continueButton = lastSession
-    ? `<a class="button button-gold" href="#${lastSession.id}">
-         Weiter: ${LEVELS[lastSession.level].name} · ${lastSession.number}. ${escapeHtml(lastSession.title)}
+  const continueButton = next
+    ? `<a class="button button-gold" href="#${next.id}">
+         ${doneSteps ? 'Weiter' : 'Starten'}: ${LEVELS[next.level].name} · ${next.number}. ${escapeHtml(next.title)}
        </a>`
-    : `<a class="button button-gold" href="#${firstSession.id}">Mit A2.1 starten</a>`;
+    : '<a class="button button-gold" href="#fortschritt">Alle Stationen gemeistert</a>';
 
   return `
     <section class="band">
@@ -57,7 +57,9 @@ function renderHero() {
           </p>
           <div class="row">
             ${continueButton}
-            <a class="button button-ghost" href="#wortschatz">Wortschatz-Trainer</a>
+            <a class="button button-ghost" href="#fortschritt">
+              Mein Fortschritt${dueCount ? ` · ${dueCount} Wörter fällig` : ''}
+            </a>
           </div>
           <div class="overall-progress">
             <b>${Math.round((doneSteps / totalSteps) * 100)}%</b> geschafft · ${doneSteps} von ${totalSteps} Halten

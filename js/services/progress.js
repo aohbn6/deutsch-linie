@@ -4,17 +4,34 @@
  *
  * Shape:
  * {
- *   sessions: { [sessionId]: { completed: { [stepId]: true }, quizScores: { [quizId]: percent } } },
- *   drafts:   { [sessionId]: string },
+ *   sessions: {
+ *     [sessionId]: {
+ *       completed:  { [stepId]: true },      // step mastered (best score ≥ MASTERY)
+ *       bestScores: { [stepId]: percent },   // best result per step
+ *       quizScores: { [quizId]: percent }    // best result per quiz
+ *     }
+ *   },
+ *   drafts:        { [sessionId]: string },
+ *   review:        { [word]: { sessionId, box: 1–5, due: 'YYYY-MM-DD' } },
+ *   activeDays:    ['YYYY-MM-DD', …],
  *   lastSessionId: string | null,
- *   slowSpeech: boolean
+ *   slowSpeech:    boolean
  * }
  */
-import { STEPS, QUIZZES, STORAGE_KEY, LEGACY_STORAGE_KEY } from '../config.js';
+import { MASTERY, QUIZZES, REVIEW_INTERVALS, STEPS, STORAGE_KEY, LEGACY_STORAGE_KEY } from '../config.js';
 
-const emptyState = () => ({ sessions: {}, drafts: {}, lastSessionId: null, slowSpeech: false });
+const emptyState = () => ({
+  sessions: {},
+  drafts: {},
+  review: {},
+  activeDays: [],
+  lastSessionId: null,
+  slowSpeech: false,
+});
 
 let state = load();
+
+/* ---------- storage ---------- */
 
 function readStorage(key) {
   try {
@@ -32,7 +49,7 @@ function migrateLegacy(legacy) {
   const migrated = emptyState();
 
   for (const [sessionId, old] of Object.entries(legacy.done ?? {})) {
-    const entry = { completed: {}, quizScores: {} };
+    const entry = { completed: {}, bestScores: {}, quizScores: {} };
     for (const [key, value] of Object.entries(old)) {
       if (stepIds[key]) entry.completed[stepIds[key]] = true;
       if (quizIds[key]) entry.quizScores[quizIds[key]] = value;
@@ -45,9 +62,19 @@ function migrateLegacy(legacy) {
   return migrated;
 }
 
+function normalize(raw) {
+  const result = { ...emptyState(), ...raw };
+  for (const entry of Object.values(result.sessions)) {
+    entry.completed ??= {};
+    entry.bestScores ??= {};
+    entry.quizScores ??= {};
+  }
+  return result;
+}
+
 function load() {
   const current = readStorage(STORAGE_KEY);
-  if (current) return { ...emptyState(), ...current };
+  if (current) return normalize(current);
   const legacy = readStorage(LEGACY_STORAGE_KEY);
   return legacy ? migrateLegacy(legacy) : emptyState();
 }
@@ -60,10 +87,28 @@ function save() {
   }
 }
 
+/* ---------- dates ---------- */
+
+/** Local calendar date as YYYY-MM-DD (not UTC). */
+export function localDate(date = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+function addDays(isoDate, days) {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  return localDate(new Date(year, month - 1, day + days));
+}
+
+function recordActivity() {
+  const today = localDate();
+  if (!state.activeDays.includes(today)) state.activeDays.push(today);
+}
+
+/* ---------- sessions and steps ---------- */
+
 function sessionEntry(sessionId) {
-  if (!state.sessions[sessionId]) {
-    state.sessions[sessionId] = { completed: {}, quizScores: {} };
-  }
+  state.sessions[sessionId] ??= { completed: {}, bestScores: {}, quizScores: {} };
   return state.sessions[sessionId];
 }
 
@@ -79,27 +124,70 @@ export function isSessionCompleted(sessionId) {
   return completedStepCount(sessionId) === STEPS.length;
 }
 
-/** Marks a step as done. Returns true if this completed the whole session. */
-export function completeStep(sessionId, stepId) {
-  const wasComplete = isSessionCompleted(sessionId);
-  sessionEntry(sessionId).completed[stepId] = true;
-  state.lastSessionId = sessionId;
-  save();
-  return !wasComplete && isSessionCompleted(sessionId);
+export function bestScore(sessionId, stepId) {
+  return state.sessions[sessionId]?.bestScores[stepId];
 }
 
-/** Stores the best score of a quiz. The quiz step is done once all three were taken. */
+/**
+ * Records the result of a step. The step is marked as mastered once the best
+ * score reaches the MASTERY threshold.
+ * @returns {{ passed: boolean, threshold: number, sessionFinished: boolean }}
+ */
+export function recordStepResult(sessionId, stepId, percent) {
+  const entry = sessionEntry(sessionId);
+  const wasComplete = isSessionCompleted(sessionId);
+  const threshold = MASTERY[stepId];
+
+  entry.bestScores[stepId] = Math.max(entry.bestScores[stepId] ?? 0, Math.round(percent));
+  const passed = percent >= threshold;
+  if (passed) entry.completed[stepId] = true;
+
+  state.lastSessionId = sessionId;
+  recordActivity();
+  save();
+  return { passed, threshold, sessionFinished: !wasComplete && isSessionCompleted(sessionId) };
+}
+
+/**
+ * Stores the best score of a quiz. The quiz step is mastered once each of the
+ * three quizzes reaches the threshold; its step score is their average.
+ * @returns {{ passed: boolean, threshold: number, sessionFinished: boolean, quizStepDone: boolean }}
+ */
 export function recordQuizScore(sessionId, quizId, percent) {
   const entry = sessionEntry(sessionId);
-  entry.quizScores[quizId] = Math.max(entry.quizScores[quizId] ?? 0, percent);
+  const wasComplete = isSessionCompleted(sessionId);
+  entry.quizScores[quizId] = Math.max(entry.quizScores[quizId] ?? 0, Math.round(percent));
+
+  const scores = QUIZZES.map((quiz) => entry.quizScores[quiz.id]);
+  const allTaken = scores.every((score) => score !== undefined);
+  const allPassed = allTaken && scores.every((score) => score >= MASTERY.quiz);
+  if (allTaken) {
+    const average = Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length);
+    entry.bestScores.quiz = Math.max(entry.bestScores.quiz ?? 0, average);
+  }
+  if (allPassed) entry.completed.quiz = true;
+
+  state.lastSessionId = sessionId;
+  recordActivity();
   save();
-  const allTaken = QUIZZES.every((quiz) => entry.quizScores[quiz.id] !== undefined);
-  return allTaken ? completeStep(sessionId, 'quiz') : false;
+  return {
+    passed: percent >= MASTERY.quiz,
+    threshold: MASTERY.quiz,
+    sessionFinished: !wasComplete && isSessionCompleted(sessionId),
+    quizStepDone: allPassed,
+  };
 }
 
 export function quizScore(sessionId, quizId) {
   return state.sessions[sessionId]?.quizScores[quizId];
 }
+
+/** All quiz scores of all sessions (for averages on the dashboard). */
+export function allQuizScores() {
+  return Object.values(state.sessions).flatMap((entry) => Object.values(entry.quizScores));
+}
+
+/* ---------- drafts and settings ---------- */
 
 export function getDraft(sessionId) {
   return state.drafts[sessionId] ?? '';
@@ -122,6 +210,98 @@ export const isSlowSpeech = () => state.slowSpeech;
 export function setSlowSpeech(enabled) {
   state.slowSpeech = enabled;
   save();
+}
+
+/* ---------- study days ---------- */
+
+export function activeDayCount() {
+  return state.activeDays.length;
+}
+
+/** Consecutive study days up to today (or up to yesterday if not studied yet today). */
+export function currentStreak() {
+  const days = new Set(state.activeDays);
+  let day = localDate();
+  if (!days.has(day)) day = addDays(day, -1);
+  let streak = 0;
+  while (days.has(day)) {
+    streak += 1;
+    day = addDays(day, -1);
+  }
+  return streak;
+}
+
+/** Study activity for the last `count` days, oldest first. */
+export function recentActivity(count = 14) {
+  const days = new Set(state.activeDays);
+  const today = localDate();
+  return Array.from({ length: count }, (_, i) => {
+    const date = addDays(today, i - count + 1);
+    return { date, active: days.has(date) };
+  });
+}
+
+/* ---------- review queue (Leitner boxes) ---------- */
+
+const LAST_BOX = REVIEW_INTERVALS.length;
+
+/** Adds a word that was not known, or sends it back to box 1. */
+export function addToReview(sessionId, word) {
+  state.review[word] = { sessionId, box: 1, due: localDate() };
+  save();
+}
+
+/** Moves a reviewed word up one box (known) or back to box 1 (not known). */
+export function recordReview(word, known) {
+  const item = state.review[word];
+  if (!item) return;
+  recordActivity();
+  if (!known) {
+    state.review[word] = { ...item, box: 1, due: localDate() };
+  } else if (item.box >= LAST_BOX) {
+    delete state.review[word]; // mastered
+  } else {
+    const box = item.box + 1;
+    state.review[word] = { ...item, box, due: addDays(localDate(), REVIEW_INTERVALS[box - 1]) };
+  }
+  save();
+}
+
+export function dueReviewItems() {
+  const today = localDate();
+  return Object.entries(state.review)
+    .filter(([, item]) => item.due <= today)
+    .map(([word, item]) => ({ word, ...item }));
+}
+
+export function reviewBoxCounts() {
+  const counts = Array(LAST_BOX).fill(0);
+  for (const item of Object.values(state.review)) counts[item.box - 1] += 1;
+  return counts;
+}
+
+/* ---------- backup and reset ---------- */
+
+/** Progress as a compact text code that can be pasted on another device. */
+export function exportProgress() {
+  const bytes = new TextEncoder().encode(JSON.stringify(state));
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary);
+}
+
+/** @returns {boolean} true if the code was valid and has been loaded */
+export function importProgress(code) {
+  try {
+    const bytes = Uint8Array.from(atob(code.trim()), (char) => char.charCodeAt(0));
+    const parsed = JSON.parse(new TextDecoder().decode(bytes));
+    if (typeof parsed !== 'object' || typeof parsed.sessions !== 'object') return false;
+    state = normalize(parsed);
+    save();
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function resetProgress() {

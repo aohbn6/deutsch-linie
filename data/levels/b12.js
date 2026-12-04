@@ -244,8 +244,8 @@ export default [
         "Was hält dich im Moment zurück? (Wenn … doch …)"
       ],
       "wordRange": {
-        "min": 120,
-        "max": 170
+        "min": 80,
+        "max": 150
       },
       "checklist": [
         {
@@ -666,8 +666,8 @@ export default [
         "Wie wird es sich in Zukunft entwickeln?"
       ],
       "wordRange": {
-        "min": 120,
-        "max": 170
+        "min": 80,
+        "max": 150
       },
       "checklist": [
         {
@@ -1101,8 +1101,8 @@ export default [
         "Was waren die Folgen – bis heute?"
       ],
       "wordRange": {
-        "min": 130,
-        "max": 180
+        "min": 80,
+        "max": 160
       },
       "checklist": [
         {
@@ -1518,8 +1518,8 @@ export default [
         "Was sagen Bürger?"
       ],
       "wordRange": {
-        "min": 120,
-        "max": 170
+        "min": 80,
+        "max": 150
       },
       "checklist": [
         {
@@ -1932,8 +1932,8 @@ export default [
         "Fazit mit je … desto"
       ],
       "wordRange": {
-        "min": 130,
-        "max": 180
+        "min": 80,
+        "max": 160
       },
       "checklist": [
         {
@@ -2786,8 +2786,8 @@ export default [
         "Für wen empfiehlst du es?"
       ],
       "wordRange": {
-        "min": 130,
-        "max": 180
+        "min": 80,
+        "max": 160
       },
       "checklist": [
         {
@@ -3204,8 +3204,8 @@ export default [
         "Was kostet es / wer profitiert?"
       ],
       "wordRange": {
-        "min": 130,
-        "max": 180
+        "min": 80,
+        "max": 160
       },
       "checklist": [
         {
@@ -4050,8 +4050,8 @@ export default [
         "Ein persönlicher Tipp"
       ],
       "wordRange": {
-        "min": 140,
-        "max": 190
+        "min": 80,
+        "max": 170
       },
       "checklist": [
         {

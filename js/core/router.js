@@ -6,6 +6,7 @@
  *   #wortschatz  → vocabulary trainer
  *   #grammatik   → grammar index
  *   #lehrplan    → curriculum and progression
+ *   #fortschritt → progress dashboard
  */
 import { LEVELS } from '../config.js';
 import { getSession } from '../../data/index.js';
@@ -18,6 +19,7 @@ export function parseRoute(hash = location.hash) {
   if (id === 'wortschatz') return { name: 'vocabulary-bank' };
   if (id === 'grammatik') return { name: 'grammar-index' };
   if (id === 'lehrplan') return { name: 'curriculum' };
+  if (id === 'fortschritt') return { name: 'progress' };
   return { name: 'home' };
 }
 

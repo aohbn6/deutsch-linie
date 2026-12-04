@@ -1933,8 +1933,8 @@ export default [
         "Wann kannst du anfangen? Bitte um ein Gespräch."
       ],
       "wordRange": {
-        "min": 100,
-        "max": 150
+        "min": 80,
+        "max": 130
       },
       "checklist": [
         {

@@ -15,6 +15,7 @@ import { mountSession, renderSession } from './views/session.js';
 import { mountVocabularyBank, renderVocabularyBank } from './views/vocabulary-bank.js';
 import { renderGrammarIndex } from './views/grammar-index.js';
 import { renderCurriculum } from './views/curriculum.js';
+import { renderProgressDashboard } from './views/progress-dashboard.js';
 
 const RESET_CONFIRM_TIMEOUT = 4000;
 
@@ -30,7 +31,8 @@ function renderNavigation(route) {
   $('#main-nav').innerHTML = `${levelLinks}
     <a href="#wortschatz" class="${route.name === 'vocabulary-bank' ? 'is-active' : ''}">Wortschatz</a>
     <a href="#grammatik" class="${route.name === 'grammar-index' ? 'is-active' : ''}">Grammatik</a>
-    <a href="#lehrplan" class="${route.name === 'curriculum' ? 'is-active' : ''}">Lehrplan</a>`;
+    <a href="#lehrplan" class="${route.name === 'curriculum' ? 'is-active' : ''}">Lehrplan</a>
+    <a href="#fortschritt" class="${route.name === 'progress' ? 'is-active' : ''}">Fortschritt</a>`;
 }
 
 function renderRoute() {
@@ -56,6 +58,9 @@ function renderRoute() {
       break;
     case 'curriculum':
       app.innerHTML = renderCurriculum();
+      break;
+    case 'progress':
+      app.innerHTML = renderProgressDashboard();
       break;
     default:
       app.innerHTML = renderHome();
