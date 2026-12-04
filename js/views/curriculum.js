@@ -52,7 +52,7 @@ export function renderCurriculum() {
         <div class="section-header">
           <div>
             <h2>Lehrplan und Progression</h2>
-            <span class="muted">How the four levels build on each other</span>
+            <span class="muted">How the levels build on each other</span>
           </div>
         </div>
 

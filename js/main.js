@@ -17,6 +17,8 @@ import { mountSession, renderSession } from './views/session.js';
 import { mountVocabularyBank, renderVocabularyBank } from './views/vocabulary-bank.js';
 import { renderGrammarIndex } from './views/grammar-index.js';
 import { renderCurriculum } from './views/curriculum.js';
+import { renderMistakeBook } from './views/mistake-book.js';
+import { renderVerbTrainer } from './views/verb-trainer.js';
 import { renderProgressDashboard, renderSyncPanel } from './views/progress-dashboard.js';
 
 const RESET_CONFIRM_TIMEOUT = 4000;
@@ -33,7 +35,8 @@ function renderNavigation(route) {
   $('#main-nav').innerHTML = `${levelLinks}
     <a href="#wortschatz" class="${route.name === 'vocabulary-bank' ? 'is-active' : ''}">Wortschatz</a>
     <a href="#grammatik" class="${route.name === 'grammar-index' ? 'is-active' : ''}">Grammatik</a>
-    <a href="#lehrplan" class="${route.name === 'curriculum' ? 'is-active' : ''}">Lehrplan</a>
+    <a href="#verben" class="${route.name === 'verb-trainer' ? 'is-active' : ''}">Verben</a>
+    <a href="#fehlerheft" class="${route.name === 'mistake-book' ? 'is-active' : ''}">Fehlerheft</a>
     <a href="#fortschritt" class="${route.name === 'progress' ? 'is-active' : ''}">Fortschritt</a>`;
 }
 
@@ -67,6 +70,12 @@ function renderRoute({ keepScroll = false } = {}) {
     case 'progress':
       app.innerHTML = renderProgressDashboard();
       break;
+    case 'mistake-book':
+      app.innerHTML = renderMistakeBook();
+      break;
+    case 'verb-trainer':
+      app.innerHTML = renderVerbTrainer();
+      break;
     default:
       app.innerHTML = renderHome();
   }
@@ -96,7 +105,7 @@ function renderSyncStatus(status = getSyncStatus()) {
 function showRemoteProgress() {
   const { name } = parseRoute();
   if (name === 'session') refreshStepNav();
-  else if (name !== 'level-test') renderRoute({ keepScroll: true });
+  else if (!['level-test', 'mistake-book', 'verb-trainer', 'vocabulary-bank'].includes(name)) renderRoute({ keepScroll: true });
 }
 
 function renderSpeedToggle() {

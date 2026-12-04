@@ -1,7 +1,7 @@
 /**
  * Home page: route map of all levels, level cards and how a session works.
  */
-import { LEVELS, LEVEL_ORDER, STEPS } from '../config.js';
+import { LEVELS, LEVEL_ORDER, MAIN_LEVELS, STEPS } from '../config.js';
 import { SESSIONS, getSessionsByLevel } from '../../data/index.js';
 import { completedStepCount, dueReviewItems, isSessionCompleted } from '../services/progress.js';
 import { escapeHtml, list } from '../utils/dom.js';
@@ -37,7 +37,7 @@ export function renderRouteMap() {
 function renderHero() {
   const totalSteps = SESSIONS.length * STEPS.length;
   const doneSteps = SESSIONS.reduce((sum, session) => sum + completedStepCount(session.id), 0);
-  const next = SESSIONS.find((session) => !isSessionCompleted(session.id));
+  const next = SESSIONS.find((session) => MAIN_LEVELS.includes(session.level) && !isSessionCompleted(session.id));
   const dueCount = dueReviewItems().length;
 
   const continueButton = next
@@ -52,7 +52,7 @@ function renderHero() {
         <div>
           <h1>Deine Linie von A2 nach B1</h1>
           <p class="lead">
-            ${SESSIONS.length} interaktive Stationen in vier Linien. Jede Station hat neun Halte:
+            ${SESSIONS.length} interaktive Stationen: vier Linien von A2.1 bis B1.2 und die Linie Beruf für Bewerbung und Arbeitsalltag. Jede Station hat neun Halte:
             Wortschatz, Hören, Lesen, Grammatik, Dialog, Sprechen, Schreiben, drei Quizze und Spiele.
             Jede Linie endet mit einem Modultest.
           </p>
@@ -99,7 +99,7 @@ function renderLevelCards() {
     <section class="band no-padding-top">
       <div class="container">
         <div class="section-header">
-          <h2>Vier Linien</h2>
+          <h2>${LEVEL_ORDER.length} Linien</h2>
           <span class="muted">Each line ≈ 12 sessions of about 60 minutes</span>
         </div>
         <div class="level-grid">${cards}</div>

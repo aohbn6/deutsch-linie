@@ -2,7 +2,7 @@
 
 **Live:** https://deutsch-linie.aohbn6.workers.dev (Cloudflare Workers + D1, deployed by CI on every push to `main`)
 
-An interactive German course website: **48 sessions** in four levels (A2.1, A2.2, B1.1, B1.2), styled as a U-Bahn network map — every level is a line, every session a station.
+An interactive German course website: **48 sessions** in four levels (A2.1, A2.2, B1.1, B1.2) plus a parallel line **Beruf** (10 sessions of German for the job search and work), styled as a U-Bahn network map — every level is a line, every session a station.
 
 Each session has nine parts, covering all four exam skills:
 
@@ -18,7 +18,13 @@ Each session has nine parts, covering all four exam skills:
 
 Each level ends with a **Modultest** (`#a21-test` …): a mock exam with vocabulary, grammar, reading and listening drawn at random from all twelve sessions. 60 % passes, as in the Goethe exams.
 
-Plus a searchable **vocabulary trainer** (576 words), a **grammar index** and a **curriculum page** (`#lehrplan`).
+Plus:
+
+- **Beruf** (`#beruf`): job ads, CV in Nominalstil, cover letter, phone calls and networking, two interview sessions (career story; strengths, weaknesses, salary), employment contract, first week in the team, technical reports (engineering German) and project meetings. Same nine steps and a Modultest; it revises the B1 grammar in job situations and can run in parallel from B1.1.
+- **Fehlerheft** (`#fehlerheft`): your own mistakes, saved when you apply a LanguageTool suggestion, pasted from Claude's correction (the copy-for-Claude prompt asks for one line per mistake: `original → correction | category | explanation`) or entered by hand. Shows your most frequent mistake categories with the sessions that train them, and brings each mistake back for spaced review.
+- **Starke Verben** (`#verben`): 149 irregular verbs for A2–B1 (present, Präteritum, Perfekt), drilled in rounds of ten with spaced repetition.
+- **Vocabulary trainer** (`#wortschatz`, 696 course words): search and filter, flashcards, **own words** (they join the review), and **Anki export** of the current selection.
+- A **grammar index** and a **curriculum page** (`#lehrplan`).
 
 ## Curriculum
 
@@ -75,7 +81,7 @@ npm run build        # → dist/deutsch-linie.html (one self-contained file)
 │   ├── config.js               Levels, steps, quizzes, storage keys
 │   ├── core/
 │   │   ├── actions.js          Event delegation (data-action / data-input-action)
-│   │   ├── router.js           Hash routes (#a21, #a21-3, #a21-test, #wortschatz, #grammatik)
+│   │   ├── router.js           Hash routes (#a21, #a21-3, #a21-test, #wortschatz, #verben, #fehlerheft …)
 │   │   └── session-context.js  State of the open session + repaint hooks
 │   ├── services/
 │   │   ├── progress.js         Scores, mastery, study days, review queue, Modultest results, backup
@@ -84,17 +90,22 @@ npm run build        # → dist/deutsch-linie.html (one self-contained file)
 │   │   ├── speech.js           Text-to-speech
 │   │   ├── text-check.js       Free proofreading via the LanguageTool API
 │   │   ├── claude-prompt.js    Correction request for claude.ai
+│   │   ├── correction-parser.js, mistake-categories.js   Fehlerheft
+│   │   ├── anki-export.js      Anki import file
 │   │   └── voice-input.js      Speech recognition and audio recording (speaking step)
 │   ├── utils/                  dom.js, german.js (answer checking, articles), random.js
-│   ├── views/                  home, level, level-test, session, vocabulary-bank, grammar-index, curriculum, progress-dashboard
+│   ├── views/                  home, level, level-test, session, vocabulary-bank, grammar-index, curriculum,
+│   │                           progress-dashboard, mistake-book (Fehlerheft), verb-trainer
 │   └── components/
 │       ├── shared.js           Speaker button, umlaut keyboard
 │       ├── flashcards.js       Flashcard deck
+│       ├── correction-import.js  Paste Claude's correction into the Fehlerheft
 │       └── steps/              One module per session step
 ├── data/
 │   ├── index.js                Loads all levels, lookup helpers
 │   ├── curriculum.js           Grammar strands → prerequisites and follow-ups
-│   └── levels/                 a21.js, a22.js, b11.js, b12.js — the course content
+│   ├── verbs.js                149 strong and irregular verbs
+│   └── levels/                 a21.js, a22.js, b11.js, b12.js, beruf.js — the course content
 ├── worker/                     Cloudflare Worker: index.js, api.js (sync API), d1-store.js
 ├── wrangler.jsonc              Worker config: static assets + D1 binding
 ├── scripts/                    serve.js (dev server + API), validate-content.js, build.js, build-site.js, build-curriculum-doc.js

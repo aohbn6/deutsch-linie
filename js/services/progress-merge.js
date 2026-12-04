@@ -7,7 +7,8 @@
  *   - scores keep the best value
  *   - study days are the union of both
  *   - Modultest results keep the best score; a pass is never lost
- *   - drafts and review items keep the most recently changed version
+ *   - drafts, review items, mistakes and own words keep the most recently changed
+ *     version (deleted entries are kept as { deleted: true, at } so the deletion syncs)
  *   - lastSessionId comes from the copy changed most recently
  *   - a reset wipes everything that was changed before the reset
  *   - device settings (slowSpeech) stay local
@@ -19,6 +20,8 @@ export function emptyProgress() {
     drafts: {},
     review: {},
     tests: {},
+    mistakes: {},
+    customWords: {},
     activeDays: [],
     lastSessionId: null,
     slowSpeech: false,
@@ -50,6 +53,12 @@ export function normalizeProgress(raw) {
   result.review = Object.fromEntries(
     Object.entries(result.review ?? {}).map(([word, item]) => [word, { ...item, at: item?.at ?? 0 }]),
   );
+
+  for (const key of ['mistakes', 'customWords']) {
+    result[key] = Object.fromEntries(
+      Object.entries(result[key] ?? {}).map(([id, item]) => [id, { ...item, at: item?.at ?? 0 }]),
+    );
+  }
 
   result.tests = Object.fromEntries(
     Object.entries(result.tests ?? {}).map(([levelId, test]) => [
@@ -124,6 +133,8 @@ export function mergeProgress(localRaw, remoteRaw) {
       drafts: mergeByTimestamp(acc.drafts, source.drafts),
       review: mergeByTimestamp(acc.review, source.review),
       tests: mergeTests(acc.tests, source.tests),
+      mistakes: mergeByTimestamp(acc.mistakes, source.mistakes),
+      customWords: mergeByTimestamp(acc.customWords, source.customWords),
       activeDays: [...new Set([...acc.activeDays, ...source.activeDays])].sort(),
     };
   }, base);

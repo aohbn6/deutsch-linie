@@ -5,6 +5,8 @@
  * https://dev.languagetool.org/public-http-api
  */
 
+import { categoryOfRule } from './mistake-categories.js';
+
 const ENDPOINT = 'https://api.languagetool.org/v2/check';
 const MAX_SUGGESTIONS = 3;
 
@@ -33,6 +35,7 @@ export function toIssues(response) {
       message: match.message,
       replacements: (match.replacements ?? []).slice(0, MAX_SUGGESTIONS).map((replacement) => replacement.value),
       kind: kindOf(match),
+      category: categoryOfRule(match.rule?.id, match.rule?.category?.id),
     }))
     .sort((a, b) => a.offset - b.offset);
 }

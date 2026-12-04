@@ -10,7 +10,7 @@ import { STRANDS, courseOrder } from '../data/curriculum.js';
 import { countWords, gapsIn, pickDictationSentences, splitSentences } from '../js/utils/german.js';
 
 const RULES = {
-  sessionsPerLevel: 12,
+  sessionsPerLevel: { default: 12, beruf: 10 },
   minVocabulary: 10,
   minNouns: 3,
   minExamples: 4,
@@ -64,7 +64,7 @@ function checkSession(session) {
   for (const objective of session.objectives ?? []) {
     if (!/^Ich (kann|erkenne)\b/.test(objective)) fail(session, `objective must be a can-do statement: "${objective}"`);
   }
-  if (!/^Goethe (A2|B1) · /.test(session.examFocus)) fail(session, 'examFocus must name a Goethe A2/B1 exam part');
+  if (!/^(Goethe (A2|B1)|Beruf) · /.test(session.examFocus)) fail(session, 'examFocus must name a Goethe A2/B1 exam part (or „Beruf · …“)');
 
   // Vocabulary
   const { vocabulary } = session;
@@ -103,7 +103,7 @@ function checkSession(session) {
   // Reading: an exam-style text of level-appropriate length
   const { reading } = session;
   if (reading) {
-    if (!/^Goethe (A2|B1) · Lesen Teil \d/.test(reading.examPart)) fail(session, 'reading.examPart must name a Goethe Lesen part');
+    if (!/^(Goethe (A2|B1) · Lesen Teil \d|Beruf · Lesen)/.test(reading.examPart)) fail(session, 'reading.examPart must name a Goethe Lesen part (or „Beruf · Lesen …“)');
     if (!reading.title || !reading.textType) fail(session, 'reading needs a title and a textType');
     const band = session.level.startsWith('a') ? 'A2' : 'B1';
     const words = countWords(reading.text);
@@ -117,7 +117,7 @@ function checkSession(session) {
   // Speaking: an exam-style task with points, phrases and a model answer
   const { speaking } = session;
   if (speaking) {
-    if (!/^Goethe (A2|B1) · Sprechen Teil \d/.test(speaking.examPart)) fail(session, 'speaking.examPart must name a Goethe Sprechen part');
+    if (!/^(Goethe (A2|B1) · Sprechen Teil \d|Beruf · Sprechen)/.test(speaking.examPart)) fail(session, 'speaking.examPart must name a Goethe Sprechen part (or „Beruf · Sprechen …“)');
     if (!speaking.task) fail(session, 'speaking needs a task');
     if (speaking.points.length < RULES.minSpeakingPoints) fail(session, 'too few speaking points');
     if (speaking.phrases.length < RULES.minSpeakingPhrases) fail(session, 'too few speaking phrases');
@@ -166,7 +166,8 @@ for (const session of SESSIONS) {
 
 for (const levelId of Object.keys(LEVELS)) {
   const count = SESSIONS.filter((session) => session.level === levelId).length;
-  if (count !== RULES.sessionsPerLevel) errors.push(`${levelId}: expected ${RULES.sessionsPerLevel} sessions, found ${count}`);
+  const expected = RULES.sessionsPerLevel[levelId] ?? RULES.sessionsPerLevel.default;
+  if (count !== expected) errors.push(`${levelId}: expected ${expected} sessions, found ${count}`);
 }
 
 // Strands: full coverage and ascending course order
@@ -187,10 +188,23 @@ for (const levelId of Object.keys(LEVELS)) {
   if (last && !last.checkpoint) errors.push(`${levelId}: the last session must be a checkpoint (Modulabschluss)`);
 }
 
+// Strong-verb list: complete rows, no duplicates, Perfekt with hat/ist
+const { VERBS } = await import('../data/verbs.js');
+const verbNames = new Set();
+for (const verb of VERBS) {
+  const where = `verbs: ${verb.infinitive}`;
+  if (verbNames.has(verb.infinitive)) errors.push(`${where} is listed twice`);
+  verbNames.add(verb.infinitive);
+  if (!verb.past || !verb.perfect || !verb.english || !['A2', 'B1'].includes(verb.level)) errors.push(`${where} has an incomplete row`);
+  for (const form of verb.perfect.split(' / ')) {
+    if (!/^(hat|ist) /.test(form)) errors.push(`${where}: Perfekt must start with hat or ist`);
+  }
+}
+
 const vocabularyCount = SESSIONS.reduce((sum, session) => sum + session.vocabulary.length, 0);
 
 if (errors.length > 0) {
   console.error(`✗ ${errors.length} content problem(s):\n  ${errors.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`✓ ${SESSIONS.length} sessions, ${vocabularyCount} words — all content rules pass`);
+console.log(`✓ ${SESSIONS.length} sessions, ${vocabularyCount} words, ${VERBS.length} strong verbs — all content rules pass`);

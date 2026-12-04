@@ -56,9 +56,25 @@ export const LEVELS = {
       'Alle vier Teile der B1-Prüfung sicher bearbeiten',
     ],
   },
+  beruf: {
+    name: 'Beruf',
+    cefrBand: 'B1 (mit B2-Elementen)',
+    color: '#c792ea',
+    title: 'Deutsch für den Beruf',
+    description: 'Job search and the first weeks at work: job ads, CV, cover letter, interviews, contract, team, technical reports and meetings. Can run in parallel from B1.1.',
+    canDo: [
+      'Stellenanzeigen verstehen und eine vollständige Bewerbung schreiben',
+      'Ein Vorstellungsgespräch sicher führen, auch über Gehalt und Vertrag',
+      'Im Team, in Meetings und in technischen Berichten angemessen kommunizieren',
+    ],
+    parallel: true,
+  },
 };
 
 export const LEVEL_ORDER = Object.keys(LEVELS);
+
+/** The A2→B1 course in order; parallel lines (Beruf) are not part of this path. */
+export const MAIN_LEVELS = LEVEL_ORDER.filter((id) => !LEVELS[id].parallel);
 
 /**
  * The nine parts of every session, in teaching order.

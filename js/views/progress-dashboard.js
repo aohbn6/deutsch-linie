@@ -2,7 +2,7 @@
  * "Mein Fortschritt": overall progress, recommended next session, study streak,
  * spaced-repetition review, mastery per grammar strand, weak spots and backup.
  */
-import { LEVELS, LEVEL_ORDER, LEVEL_TEST, MASTERY, STEPS } from '../config.js';
+import { LEVELS, LEVEL_ORDER, LEVEL_TEST, MAIN_LEVELS, MASTERY, STEPS } from '../config.js';
 import { SESSIONS, getSession, getSessionsByLevel } from '../../data/index.js';
 import { STRANDS, prerequisitesOf } from '../../data/curriculum.js';
 import { registerActions } from '../core/actions.js';
@@ -10,7 +10,7 @@ import { navigate } from '../core/router.js';
 import {
   activeDayCount, allQuizScores, bestScore, completedStepCount, currentStreak, dueReviewItems,
   exportProgress, importProgress, isSessionCompleted, isStepCompleted, recentActivity, recordReview,
-  reviewBoxCounts, testResult,
+  reviewBoxCounts, testResult, getCustomWords,
 } from '../services/progress.js';
 import { isAcceptedAnswer } from '../utils/german.js';
 import { umlautKeyboard } from '../components/shared.js';
@@ -40,8 +40,8 @@ export function recommendedSession() {
  * session of a level is mastered — that level's Modultest until it is passed.
  * @returns {{ kind: 'session', session } | { kind: 'test', levelId } | null}
  */
-export function recommendedStep() {
-  for (const levelId of LEVEL_ORDER) {
+export function recommendedStep(levels = MAIN_LEVELS) {
+  for (const levelId of levels) {
     const open = getSessionsByLevel(levelId).find((session) => !isSessionCompleted(session.id));
     if (open) return { kind: 'session', session: open };
     if (!testResult(levelId)?.passed) return { kind: 'test', levelId };
@@ -63,6 +63,7 @@ function weakSpots() {
 }
 
 function findVocabularyEntry(item) {
+  if (item.sessionId === 'own') return getCustomWords().find((entry) => entry.word === item.word) ?? null;
   return getSession(item.sessionId)?.vocabulary.find((entry) => entry.word === item.word) ?? null;
 }
 
@@ -96,7 +97,7 @@ function renderStats() {
 function renderNext() {
   const step = recommendedStep();
   if (!step) {
-    return `<div class="next-card"><h3>Alle 48 Stationen und 4 Modultests geschafft</h3>
+    return `<div class="next-card"><h3>Alle ${MAIN_LEVELS.length} Linien bis B1 und ihre Modultests geschafft</h3>
       <p>Zeit für die B1-Prüfung. Wiederhole schwache Wörter und Grammatik unten.</p></div>`;
   }
   if (step.kind === 'test') {
@@ -124,7 +125,21 @@ function renderNext() {
       ${missing.length ? `<p class="hint">Tipp: Diese Station baut auf
         ${list(missing, (s) => `<a href="#${s.id}">${LEVELS[s.level].name} · ${s.number} ${escapeHtml(s.title)}</a>`)} auf.</p>` : ''}
       <a class="button button-ink" href="#${next.id}">Station öffnen ›</a>
+      ${renderParallelNext()}
     </div>`;
+}
+
+/** Next step on each parallel line (Beruf), shown next to the main recommendation. */
+function renderParallelNext() {
+  return list(LEVEL_ORDER.filter((id) => LEVELS[id].parallel), (levelId) => {
+    const level = LEVELS[levelId];
+    const step = recommendedStep([levelId]);
+    if (!step) return `<p class="hint">Linie ${level.name}: alles geschafft ✓</p>`;
+    const link = step.kind === 'test'
+      ? `<a href="#${levelId}-test">Modultest ${level.name}</a>`
+      : `<a href="#${step.session.id}">${level.name} · ${step.session.number} ${escapeHtml(step.session.title)}</a>`;
+    return `<p class="parallel-next" style="--line-color:${level.color}">Parallel: ${link}</p>`;
+  });
 }
 
 function renderReview() {
@@ -147,6 +162,8 @@ function renderReview() {
         <button class="button button-gold" data-action="review-start" ${dueWords.length ? '' : 'disabled'}>Wörter wiederholen</button>
         <button class="button button-gold" data-action="review-grammar-start" ${dueGrammar.length ? '' : 'disabled'}>Grammatik wiederholen</button>
       </div>
+      <p class="hint">Außerdem fällig: <a href="#fehlerheft">${dueReviewItems('mistake').length} Fehler im Fehlerheft</a> ·
+        <a href="#verben">${dueReviewItems('verb').length} starke Verben</a></p>
       <div id="review-area"></div>
     </div>`;
 }

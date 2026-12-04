@@ -6,7 +6,8 @@
  */
 import { registerActions, registerInputActions } from '../../core/actions.js';
 import { sessionContext, submitStepResult } from '../../core/session-context.js';
-import { getDraft, saveDraft } from '../../services/progress.js';
+import { addMistakes, getDraft, saveDraft } from '../../services/progress.js';
+import { renderCorrectionImport } from '../correction-import.js';
 import { $, escapeHtml, list, showToast } from '../../utils/dom.js';
 import { countWords } from '../../utils/german.js';
 import { insertAtCursor, umlautKeyboard } from '../shared.js';
@@ -141,7 +142,8 @@ function renderProofread() {
                     data-value="${escapeHtml(value)}">${escapeHtml(value)}</button>`)}</span>` : ''}
         </li>`)}
     </ol>
-    <p class="hint">Prüfung durch <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a></p>`;
+    <p class="hint">Applied corrections are saved to your <a href="#fehlerheft">Fehlerheft</a>.
+      Prüfung durch <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a></p>`;
 }
 
 async function runProofread(button) {
@@ -171,7 +173,18 @@ async function runProofread(button) {
   }
 }
 
-/** Replaces one marked mistake with a suggestion and shifts the remaining marks. */
+/** The sentence around a position, as context for the Fehlerheft. */
+function sentenceAt(text, offset) {
+  const start = Math.max(text.lastIndexOf('.', offset - 1), text.lastIndexOf('!', offset - 1), text.lastIndexOf('?', offset - 1)) + 1;
+  const ends = ['.', '!', '?'].map((mark) => text.indexOf(mark, offset)).filter((index) => index >= 0);
+  const end = ends.length ? Math.min(...ends) + 1 : text.length;
+  return text.slice(start, end).trim();
+}
+
+/**
+ * Replaces one marked mistake with a suggestion, saves it to the Fehlerheft
+ * (style hints are not mistakes and are not saved) and shifts the remaining marks.
+ */
 function applySuggestion(button) {
   const textarea = $('#writing-text');
   if (textarea.value !== proofread.text) {
@@ -184,6 +197,18 @@ function applySuggestion(button) {
   const text = proofread.text;
   const updated = text.slice(0, issue.offset) + value + text.slice(issue.offset + issue.length);
   const shift = value.length - issue.length;
+
+  if (issue.kind !== 'style') {
+    addMistakes([{
+      original: text.substr(issue.offset, issue.length),
+      correction: value,
+      category: issue.category,
+      explanation: issue.message,
+      context: sentenceAt(text, issue.offset),
+      source: 'languagetool',
+      sessionId: sessionContext.session.id,
+    }]);
+  }
 
   proofread.issues = proofread.issues
     .filter((_, i) => i !== index)
@@ -208,7 +233,9 @@ async function copyForClaude() {
     await navigator.clipboard.writeText(prompt);
     area.innerHTML = `
       <p class="text-correct">Kopiert ✓ Öffne Claude und füge den Text ein (Strg/⌘ + V).</p>
-      <a class="button button-ink" href="${CLAUDE_URL}" target="_blank" rel="noopener">claude.ai öffnen ›</a>`;
+      <a class="button button-ink" href="${CLAUDE_URL}" target="_blank" rel="noopener">claude.ai öffnen ›</a>
+      <h3>Danach: Fehler ins Fehlerheft</h3>
+      ${renderCorrectionImport(sessionContext.session.id)}`;
   } catch {
     // Clipboard blocked: show the text to copy by hand.
     area.innerHTML = `

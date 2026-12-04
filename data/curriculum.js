@@ -9,17 +9,18 @@
  *   - sessions in a strand are in ascending course order
  */
 import { SESSIONS } from './index.js';
+import { LEVELS } from '../js/config.js';
 
 export const STRANDS = [
   {
     id: 'past',
     title: 'Vergangenheit erzählen',
-    sessions: ['a21-1', 'a21-2', 'a22-10', 'a22-11', 'b11-1'],
+    sessions: ['a21-1', 'a21-2', 'a22-10', 'a22-11', 'b11-1', 'beruf-5'],
   },
   {
     id: 'modality',
     title: 'Modalverben und Konjunktiv II',
-    sessions: ['a21-4', 'a22-6', 'b11-3', 'b12-1', 'b12-11'],
+    sessions: ['a21-4', 'a22-6', 'b11-3', 'b12-1', 'b12-11', 'beruf-3', 'beruf-6'],
   },
   {
     id: 'cases',
@@ -29,7 +30,7 @@ export const STRANDS = [
   {
     id: 'adjectives',
     title: 'Adjektive und Partizipien',
-    sessions: ['a21-7', 'a21-8', 'a21-11', 'b11-5', 'b12-2'],
+    sessions: ['a21-7', 'a21-8', 'a21-11', 'b11-5', 'b12-2', 'beruf-1', 'beruf-9'],
   },
   {
     id: 'verbs',
@@ -39,7 +40,7 @@ export const STRANDS = [
   {
     id: 'clauses',
     title: 'Nebensätze und Konnektoren',
-    sessions: ['a21-5', 'a21-12', 'a22-3', 'a22-11', 'a22-12', 'b11-1', 'b11-7', 'b11-12', 'b12-5', 'b12-12'],
+    sessions: ['a21-5', 'a21-12', 'a22-3', 'a22-11', 'a22-12', 'b11-1', 'b11-7', 'b11-12', 'b12-5', 'b12-12', 'beruf-3', 'beruf-6', 'beruf-10'],
   },
   {
     id: 'relative',
@@ -49,12 +50,12 @@ export const STRANDS = [
   {
     id: 'infinitive',
     title: 'Infinitivkonstruktionen',
-    sessions: ['a22-7', 'a22-9', 'b11-10', 'b12-10'],
+    sessions: ['a22-7', 'a22-9', 'b11-10', 'b12-10', 'beruf-10'],
   },
   {
     id: 'passive',
     title: 'Passiv und Passiversatz',
-    sessions: ['a22-8', 'b11-2', 'b11-8', 'b12-8'],
+    sessions: ['a22-8', 'b11-2', 'b11-8', 'b12-8', 'beruf-7', 'beruf-9'],
   },
   {
     id: 'future',
@@ -64,12 +65,12 @@ export const STRANDS = [
   {
     id: 'reported-speech',
     title: 'Redewiedergabe',
-    sessions: ['a21-5', 'a22-3', 'b12-4'],
+    sessions: ['a21-5', 'a22-3', 'b12-4', 'beruf-4'],
   },
   {
     id: 'register',
     title: 'Register: formell und umgangssprachlich',
-    sessions: ['a22-5', 'b11-11', 'b12-9', 'b12-11'],
+    sessions: ['a22-5', 'b11-11', 'b12-9', 'b12-11', 'beruf-2', 'beruf-7', 'beruf-8'],
   },
 ];
 
@@ -79,20 +80,30 @@ export function strandsOf(sessionId) {
   return STRANDS.filter((strand) => strand.sessions.includes(sessionId));
 }
 
-/** Sessions that directly prepare this one (the previous step in each of its strands). */
+const PARALLEL = new Set(Object.keys(LEVELS).filter((id) => LEVELS[id].parallel));
+const lineOf = (sessionId) => sessionId.split('-')[0];
+const byCourseOrder = (ids) => [...new Set(ids)].sort((a, b) => courseIndex.get(a) - courseIndex.get(b));
+
+/**
+ * Sessions that directly prepare this one: the previous step in each of its strands.
+ * Main-course sessions only build on main-course sessions; a parallel line (Beruf)
+ * builds on the main-course session that taught the grammar.
+ */
 export function prerequisitesOf(sessionId) {
-  const ids = strandsOf(sessionId)
-    .map((strand) => strand.sessions[strand.sessions.indexOf(sessionId) - 1])
-    .filter(Boolean);
-  return [...new Set(ids)].sort((a, b) => courseIndex.get(a) - courseIndex.get(b));
+  const ids = strandsOf(sessionId).map((strand) => {
+    const earlier = strand.sessions.slice(0, strand.sessions.indexOf(sessionId));
+    return earlier.filter((id) => !PARALLEL.has(lineOf(id))).at(-1);
+  });
+  return byCourseOrder(ids.filter(Boolean));
 }
 
-/** Sessions that continue this one (the next step in each of its strands). */
+/** Sessions that continue this one: the next step on the same kind of line in each strand. */
 export function followUpsOf(sessionId) {
-  const ids = strandsOf(sessionId)
-    .map((strand) => strand.sessions[strand.sessions.indexOf(sessionId) + 1])
-    .filter(Boolean);
-  return [...new Set(ids)].sort((a, b) => courseIndex.get(a) - courseIndex.get(b));
+  const parallel = PARALLEL.has(lineOf(sessionId));
+  const ids = strandsOf(sessionId).map((strand) => strand.sessions
+    .slice(strand.sessions.indexOf(sessionId) + 1)
+    .find((id) => PARALLEL.has(lineOf(id)) === parallel));
+  return byCourseOrder(ids.filter(Boolean));
 }
 
 export function courseOrder(sessionId) {

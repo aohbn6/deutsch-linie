@@ -108,3 +108,9 @@ export function spokenMatch(expected, heard) {
   }
   return hits / target.length;
 }
+
+/** Strong-verb drill: accepts any listed alternative ("a / b"); a leading er/sie/es may be typed. */
+export function isVerbFormCorrect(input, expected) {
+  const typed = normalizeAnswer(input).replace(/^(er|sie|es|man) /, '');
+  return expected.split(' / ').some((form) => normalizeAnswer(form) === typed);
+}

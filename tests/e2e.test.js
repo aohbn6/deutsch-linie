@@ -51,7 +51,8 @@ async function answerQuizToTheEnd() {
 }
 
 test('home page shows all levels and stations', async () => {
-  assert.equal(await page.locator('.line').count(), 4);
+  const { LEVEL_ORDER } = await import('../js/config.js');
+  assert.equal(await page.locator('.line').count(), LEVEL_ORDER.length);
   assert.equal(await page.locator('.station').count(), SESSIONS.length);
 });
 
@@ -354,4 +355,97 @@ test('Für Claude kopieren puts the text with the task on the clipboard', async 
   assert.match(copied, /Goethe-Zertifikat B1/);
   assert.match(copied, /Gestern habe ich eine Falschmeldung gelesen\./);
   await context.close();
+});
+
+/* ---------- Fehlerheft, verbs, own words, Beruf ---------- */
+
+test('Claude corrections pasted on the Fehlerheft page are saved, grouped and practised', async () => {
+  await resetProgress();
+  await page.evaluate(() => { location.hash = 'fehlerheft'; });
+  await page.waitForSelector('#correction-paste');
+  await page.fill('#correction-paste', [
+    'ich habe gefahren → ich bin gefahren | Perfekt: haben/sein | Bewegung mit sein',
+    'mit der Bus → mit dem Bus | Artikel & Kasus | mit + Dativ',
+  ].join('\n'));
+  await click('[data-action="correction-import"]');
+  await page.waitForSelector('.mistake-list li');
+  assert.equal(await page.locator('.mistake-list li').count(), 2);
+  assert.equal(await page.locator('.pattern-row').count(), 2);
+
+  await click('[data-action="mistake-practice"]');
+  const prompts = await page.locator('#mistake-practice .exercise .hint').allInnerTexts();
+  for (const [index, prompt] of prompts.entries()) {
+    await page.fill(`[data-mistake-answer="${index}"]`, prompt.includes('gefahren') ? 'ich bin gefahren' : 'mit dem Bus');
+  }
+  await click('[data-action="mistake-check"]');
+  assert.match(await page.locator('#mistake-practice-done').innerText(), /2 \/ 2 richtig/);
+});
+
+test('applying a LanguageTool suggestion saves the mistake to the Fehlerheft', async () => {
+  await resetProgress();
+  await page.route('https://api.languagetool.org/v2/check', (route) => route.fulfill({
+    status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' },
+    body: JSON.stringify({ matches: [{ offset: 13, length: 5, message: 'Meinten Sie „Kaffee“?', replacements: [{ value: 'Kaffee' }],
+      rule: { id: 'CONFUSION_RULE', issueType: 'misspelling', category: { id: 'TYPOS' } } }] }),
+  }));
+  await openSession('a21-1');
+  await click('[data-action="open-step"][data-step="writing"]');
+  await page.fill('#writing-text', 'Ich habe ein Kaffe getrunken.');
+  await click('[data-action="writing-proofread"]');
+  await click('[data-action="writing-apply"][data-value="Kaffee"]');
+  await page.unroute('https://api.languagetool.org/v2/check');
+  await page.evaluate(() => { location.hash = 'fehlerheft'; });
+  await page.waitForSelector('.mistake-list li');
+  assert.match(await page.locator('.mistake-list').innerText(), /Kaffe\s*→\s*Kaffee/);
+});
+
+test('a strong-verb round marks verbs and moves correct ones up a box', async () => {
+  const { getVerb } = await import('../data/verbs.js');
+  await resetProgress();
+  await page.evaluate(() => { location.hash = 'verben'; });
+  await click('[data-action="verbs-start"]');
+  const names = await page.locator('.verb-head b').allInnerTexts();
+  assert.equal(names.length, 10);
+  for (const [index, name] of names.entries()) {
+    const verb = getVerb(name);
+    await page.fill(`[data-verb-past="${index}"]`, verb.past.split(' / ')[0]);
+    await page.fill(`[data-verb-perfect="${index}"]`, index === 0 ? 'falsch' : verb.perfect.split(' / ')[0]);
+  }
+  await click('[data-action="verbs-check"]');
+  assert.match(await page.locator('#verb-round-done').innerText(), /9 \/ 10 richtig/);
+  assert.match(await page.locator('#verb-stats').innerText(), /10\s*in Arbeit/);
+});
+
+test('own words are added to the trainer, the review and the Anki export', async () => {
+  await resetProgress();
+  await page.evaluate(() => { location.hash = 'wortschatz'; });
+  await page.click('.own-word summary');
+  await page.fill('#own-word', 'die Schraube');
+  await page.fill('#own-forms', 'die Schrauben');
+  await page.fill('#own-english', 'screw');
+  await click('[data-action="bank-add-own"]');
+  await page.selectOption('[data-input-action="bank-level"]', 'own');
+  assert.equal(await page.locator('.bank-row').count(), 1);
+
+  const [download] = await Promise.all([page.waitForEvent('download'), click('[data-action="bank-export-anki"]')]);
+  const { readFile } = await import('node:fs/promises');
+  const file = await readFile(await download.path(), 'utf8');
+  assert.match(file, /^#separator:Tab/);
+  assert.match(file, /die Schraube<br><small>die Schrauben<\/small>\tscrew/);
+  await page.selectOption('[data-input-action="bank-level"]', 'all');
+
+  await page.evaluate(() => { location.hash = 'fortschritt'; });
+  await page.waitForSelector('.review-card');
+  assert.match(await page.locator('.review-card').innerText(), /Heute fällig: 1 Wörter/);
+});
+
+test('the Beruf line has its own level page, Modultest and a parallel recommendation', async () => {
+  await resetProgress();
+  await page.evaluate(() => { location.hash = 'beruf'; });
+  await page.waitForSelector('.station-row');
+  assert.equal(await page.locator('.station-row:not(.station-test)').count(), 10);
+  await page.evaluate(() => { location.hash = 'fortschritt'; });
+  await page.waitForSelector('.next-card');
+  assert.match(await page.locator('.next-card').innerText(), /A2\.1 · 1[\s\S]*Parallel: Beruf · 1 Stellenanzeigen verstehen/);
+  assert.deepEqual(pageErrors, []);
 });

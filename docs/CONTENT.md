@@ -19,7 +19,7 @@ npm run docs       # regenerate docs/CURRICULUM.md
 | Field | Type | Notes |
 |---|---|---|
 | `id` | string | `<level>-<number>`, e.g. `a22-4`. Also the URL: `#a22-4` |
-| `level` | string | `a21`, `a22`, `b11` or `b12` (see `js/config.js`) |
+| `level` | string | `a21`, `a22`, `b11`, `b12` or `beruf` (see `js/config.js`; `beruf` is a parallel line with 10 sessions) |
 | `number` | number | 1–12 |
 | `title` | string | Session title (German) |
 | `theme` | string | Topic shown as a tag |
@@ -27,7 +27,7 @@ npm run docs       # regenerate docs/CURRICULUM.md
 | `cefr` | string | Placement of the grammar structure: `A2`, `A2/B1`, `B1`, `B1/B2` or `B2` |
 | `grammarFocus` | string | `productive` (learners use it) or `receptive` (learners recognise it; only above A2) |
 | `domain` | string | Topic area, e.g. `Wohnen`, `Arbeit und Beruf` |
-| `examFocus` | string | The Goethe A2/B1 exam part the tasks prepare for, e.g. `Goethe B1 · Schreiben Teil 2 (Meinung im Forum)` |
+| `examFocus` | string | The Goethe A2/B1 exam part the tasks prepare for, e.g. `Goethe B1 · Schreiben Teil 2 (Meinung im Forum)`; Beruf sessions use `Beruf · …` |
 | `checkpoint` | boolean | `true` for the last session of a level (Modulabschluss) |
 | `objectives` | string[] | Exactly 3 can-do statements starting with „Ich kann …“ (or „Ich erkenne …“ for receptive goals) |
 | `vocabulary` | array | ≥ 10 entries, ≥ 3 singular nouns |
@@ -128,3 +128,9 @@ Words in `{curly braces}` become gaps (≥ 5 per dialogue). The first speaker is
 ```
 
 Options are shuffled when shown, except two-option questions and der/die/das.
+
+## Strong verbs
+
+`data/verbs.js` lists the verbs for the trainer, one per line:
+`infinitive | present (er/sie/es, only if irregular) | Präteritum | Perfekt | English | A2 or B1`.
+Alternatives are separated by ` / `; every Perfekt form starts with `hat` or `ist`. `npm run validate` checks the list.

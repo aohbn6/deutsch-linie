@@ -11,7 +11,7 @@
 5. **Produktiv und rezeptiv.** Structures marked *rezeptiv* go beyond B1; learners should recognise and understand them, while the exercises are optional extension.
 6. **Prüfungsbezug.** Every writing or speaking task is modelled on a part of the Goethe/ÖSD A2 or B1 exam. The last session of each level is a checkpoint (★ Modulabschluss), followed by a Modultest: a mock exam with vocabulary, grammar, reading and listening drawn from all twelve sessions (pass mark 60 %, as in the Goethe exams).
 
-Placement of grammar topics: A2: 17 · A2/B1: 8 · B1: 18 · B1/B2: 3 · B2: 2.
+Placement of grammar topics: A2: 17 · A2/B1: 8 · B1: 24 · B1/B2: 7 · B2: 2.
 
 ## 2 Niveaustufen
 
@@ -21,6 +21,7 @@ Placement of grammar topics: A2: 17 · A2/B1: 8 · B1: 18 · B1/B2: 3 · B2: 2.
 | A2.2 | A2 → B1 | Sicher im Alltag | Personen und Dinge mit Relativsätzen genauer beschreiben; Ratschläge und Wünsche im Konjunktiv II formulieren; Ziele, Zeitabläufe und Vorgänge ausdrücken (um … zu, als/wenn, Präteritum, Passiv) |
 | B1.1 | B1 | Meinung & Erfahrung | Erlebnisse zusammenhängend und in zeitlicher Reihenfolge erzählen; Nachrichten und Berichte mit Passiv verstehen und selbst formulieren; Argumente abwägen (obwohl, trotzdem, sowohl … als auch) |
 | B1.2 | B1 (mit B2-Ausblick) | Fit für B1 | Hypothesen, Wünsche und Bedauern im Konjunktiv II ausdrücken; Formelle und informelle Texte im passenden Register schreiben; Alle vier Teile der B1-Prüfung sicher bearbeiten |
+| Beruf | B1 (mit B2-Elementen) | Deutsch für den Beruf | Stellenanzeigen verstehen und eine vollständige Bewerbung schreiben; Ein Vorstellungsgespräch sicher führen, auch über Gehalt und Vertrag; Im Team, in Meetings und in technischen Berichten angemessen kommunizieren |
 
 ## 3 Aufbau jeder Station
 
@@ -498,20 +499,117 @@ Baut auf: B1.2·1, B1.2·9
 
 Baut auf: B1.2·5
 
+### Beruf · Deutsch für den Beruf (GER B1 (mit B2-Elementen))
+
+Job search and the first weeks at work: job ads, CV, cover letter, interviews, contract, team, technical reports and meetings. Can run in parallel from B1.1.
+
+| # | Station | Grammatik | GER | Themenbereich | Prüfungsbezug |
+|---|---|---|---|---|---|
+| 1 | Stellenanzeigen verstehen | Partizipien als Adjektive in Stellenanzeigen | B1/B2 | Arbeit und Beruf | Beruf · Lesen (Stellenanzeige) |
+| 2 | Mein Lebenslauf | Nominalstil im Lebenslauf: Verb → Nomen | B1/B2 | Arbeit und Beruf | Beruf · Schreiben (Lebenslauf) |
+| 3 | Das Anschreiben | Höflich und überzeugend: Konjunktiv II und Nebensätze im Anschreiben | B1 | Arbeit und Beruf | Beruf · Schreiben (Anschreiben) |
+| 4 | Telefonieren und Netzwerken | Höflich nachfragen: indirekte Fragen und Konjunktiv II | B1 | Arbeit und Beruf | Beruf · Sprechen (Telefonat) |
+| 5 | Vorstellungsgespräch I: Über mich | Den Werdegang erzählen: Zeitformen und temporale Konnektoren | B1 | Arbeit und Beruf | Beruf · Sprechen (Vorstellungsgespräch) |
+| 6 | Vorstellungsgespräch II: Stärken und Fragen | Argumentieren: weil, obwohl, trotzdem, deshalb und zum Beispiel | B1 | Arbeit und Beruf | Beruf · Sprechen (Vorstellungsgespräch) |
+| 7 | Der Arbeitsvertrag | Vertragssprache: Passiv, sein + zu und Nomen-Verb-Verbindungen | B1/B2 (rezeptiv) | Arbeit und Beruf | Beruf · Lesen (Vertrag) |
+| 8 | Die erste Woche im Team | Register im Büro: du oder Sie, Modalpartikeln und höfliche Bitten | B1 | Arbeit und Beruf | Beruf · Sprechen (Smalltalk und Bitten) |
+| 9 | Technik im Beruf | Prozesse beschreiben: Passiv mit Modalverben und Partizipien | B1/B2 | Technik | Beruf · Schreiben (technischer Bericht) |
+| 10 ★ | Meetings und Projekt-E-Mails | Im Projekt kommunizieren: falls, sodass, damit und Terminangaben | B1 | Arbeit und Beruf | Beruf · Schreiben (Projekt-E-Mail) |
+
+#### Beruf·1 Stellenanzeigen verstehen
+
+- Ich kann Aufgaben und Anforderungen in einer Stellenanzeige verstehen.
+- Ich kann Partizipien als Adjektive verstehen und selbst verwenden.
+- Ich kann prüfen, ob eine Stelle zu meinem Profil passt.
+
+Baut auf: B1.2·2
+
+#### Beruf·2 Mein Lebenslauf
+
+- Ich kann meinen Werdegang in einem deutschen Lebenslauf darstellen.
+- Ich kann Tätigkeiten im Nominalstil formulieren.
+- Ich kann meine Kenntnisse und Sprachniveaus richtig angeben.
+
+Baut auf: B1.2·11
+
+#### Beruf·3 Das Anschreiben
+
+- Ich kann ein Anschreiben mit Einleitung, Hauptteil und Schluss schreiben.
+- Ich kann meine Motivation und meine Stärken mit Beispielen begründen.
+- Ich kann höfliche Formulierungen im Konjunktiv II verwenden.
+
+Baut auf: B1.2·11, B1.2·12
+
+#### Beruf·4 Telefonieren und Netzwerken
+
+- Ich kann eine Firma anrufen und höflich Informationen erfragen.
+- Ich kann indirekte Fragen mit ob und W-Wörtern bilden.
+- Ich kann mich auf einer Messe oder bei einem Treffen kurz vorstellen.
+
+Baut auf: B1.2·4
+
+#### Beruf·5 Vorstellungsgespräch I: Über mich
+
+- Ich kann im Vorstellungsgespräch meinen Werdegang zusammenhängend erzählen.
+- Ich kann seit, vor, nachdem, während und als richtig verwenden.
+- Ich kann typische Einstiegsfragen sicher beantworten.
+
+Baut auf: B1.1·1
+
+#### Beruf·6 Vorstellungsgespräch II: Stärken und Fragen
+
+- Ich kann Stärken mit konkreten Beispielen belegen.
+- Ich kann über eine Schwäche ehrlich und positiv sprechen.
+- Ich kann eigene Fragen stellen und über Gehalt sprechen.
+
+Baut auf: B1.2·11, B1.2·12
+
+#### Beruf·7 Der Arbeitsvertrag
+
+- Ich kann die wichtigsten Punkte eines Arbeitsvertrags verstehen.
+- Ich erkenne Passiv, sein + zu und Nomen-Verb-Verbindungen in Vertragstexten.
+- Ich kann Fragen zum Vertrag stellen, bevor ich unterschreibe.
+
+Baut auf: B1.2·8, B1.2·11
+
+#### Beruf·8 Die erste Woche im Team
+
+- Ich kann mich im Team vorstellen und Smalltalk führen.
+- Ich kann entscheiden, wann ich du oder Sie sage.
+- Ich kann Kollegen höflich um Hilfe bitten.
+
+Baut auf: B1.2·11
+
+#### Beruf·9 Technik im Beruf
+
+- Ich kann einen technischen Ablauf (Berechnung, Prüfung) beschreiben.
+- Ich kann Passiv mit Modalverben und Partizipien in Berichten verwenden.
+- Ich kann Ergebnisse und Abweichungen sachlich darstellen.
+
+Baut auf: B1.2·2, B1.2·8
+
+#### Beruf·10 Meetings und Projekt-E-Mails (Modulabschluss)
+
+- Ich kann in einer Besprechung den Stand meiner Arbeit berichten.
+- Ich kann Termine vorschlagen, verschieben und bestätigen.
+- Ich kann eine klare Projekt-E-Mail mit Bedingungen und Zielen schreiben.
+
+Baut auf: B1.2·10, B1.2·12
+
 ## 5 Grammatik-Stränge (Progression)
 
-- **Vergangenheit erzählen:** A2.1·1 Perfekt mit haben und sein → A2.1·2 Präteritum: sein, haben, Modalverben → A2.2·10 Präteritum in Erzählungen & temporale Präpositionen → A2.2·11 Temporale Nebensätze: als, wenn, bevor, während → B1.1·1 Plusquamperfekt und nachdem
-- **Modalverben und Konjunktiv II:** A2.1·4 Modalverben: sollen, dürfen, müssen + Ratschläge → A2.2·6 Konjunktiv II: Ratschläge und Wünsche → B1.1·3 Konjunktiv II der Vergangenheit → B1.2·1 Konjunktiv II: irreale Bedingungen und Wünsche → B1.2·11 Formelle Sprache: höfliche Bitten und Nominalstil
+- **Vergangenheit erzählen:** A2.1·1 Perfekt mit haben und sein → A2.1·2 Präteritum: sein, haben, Modalverben → A2.2·10 Präteritum in Erzählungen & temporale Präpositionen → A2.2·11 Temporale Nebensätze: als, wenn, bevor, während → B1.1·1 Plusquamperfekt und nachdem → Beruf·5 Den Werdegang erzählen: Zeitformen und temporale Konnektoren
+- **Modalverben und Konjunktiv II:** A2.1·4 Modalverben: sollen, dürfen, müssen + Ratschläge → A2.2·6 Konjunktiv II: Ratschläge und Wünsche → B1.1·3 Konjunktiv II der Vergangenheit → B1.2·1 Konjunktiv II: irreale Bedingungen und Wünsche → B1.2·11 Formelle Sprache: höfliche Bitten und Nominalstil → Beruf·3 Höflich und überzeugend: Konjunktiv II und Nebensätze im Anschreiben → Beruf·6 Argumentieren: weil, obwohl, trotzdem, deshalb und zum Beispiel
 - **Kasus und Präpositionen:** A2.1·3 Wechselpräpositionen: Wo? und Wohin? → A2.1·9 Lokale Präpositionen: in, nach, zu, an, auf, bei, aus, von → A2.1·10 Dativ: Verben und Personalpronomen → A2.2·2 Der Genitiv → A2.2·10 Präteritum in Erzählungen & temporale Präpositionen → B1.1·6 Präpositionen mit Genitiv → B1.2·3 n-Deklination
-- **Adjektive und Partizipien:** A2.1·7 Adjektive nach dem bestimmten Artikel → A2.1·8 Adjektive nach dem unbestimmten Artikel → A2.1·11 Komparativ und Superlativ → B1.1·5 Adjektive ohne Artikel → B1.2·2 Partizip I und II als Adjektiv
+- **Adjektive und Partizipien:** A2.1·7 Adjektive nach dem bestimmten Artikel → A2.1·8 Adjektive nach dem unbestimmten Artikel → A2.1·11 Komparativ und Superlativ → B1.1·5 Adjektive ohne Artikel → B1.2·2 Partizip I und II als Adjektiv → Beruf·1 Partizipien als Adjektive in Stellenanzeigen → Beruf·9 Prozesse beschreiben: Passiv mit Modalverben und Partizipien
 - **Verben und ihre Ergänzungen:** A2.1·6 Reflexive Verben → A2.1·10 Dativ: Verben und Personalpronomen → A2.2·1 Verben mit Präpositionen · worauf? – darauf → B1.1·10 lassen und Verben ohne zu (sehen, hören, lassen) → B1.1·11 Nomen-Verb-Verbindungen → B1.2·6 Reflexivpronomen im Dativ und einander
-- **Nebensätze und Konnektoren:** A2.1·5 Nebensätze mit weil und dass → A2.1·12 Nebensätze mit wenn + deshalb → A2.2·3 Indirekte Fragen mit ob und W-Wörtern → A2.2·11 Temporale Nebensätze: als, wenn, bevor, während → A2.2·12 Konnektoren: denn, trotzdem, sonst, deshalb → B1.1·1 Plusquamperfekt und nachdem → B1.1·7 Zweiteilige Konnektoren → B1.1·12 obwohl, trotzdem, falls, sodass → B1.2·5 je … desto / umso → B1.2·12 Wiederholung: Satzbau mit Konnektoren
+- **Nebensätze und Konnektoren:** A2.1·5 Nebensätze mit weil und dass → A2.1·12 Nebensätze mit wenn + deshalb → A2.2·3 Indirekte Fragen mit ob und W-Wörtern → A2.2·11 Temporale Nebensätze: als, wenn, bevor, während → A2.2·12 Konnektoren: denn, trotzdem, sonst, deshalb → B1.1·1 Plusquamperfekt und nachdem → B1.1·7 Zweiteilige Konnektoren → B1.1·12 obwohl, trotzdem, falls, sodass → B1.2·5 je … desto / umso → B1.2·12 Wiederholung: Satzbau mit Konnektoren → Beruf·3 Höflich und überzeugend: Konjunktiv II und Nebensätze im Anschreiben → Beruf·6 Argumentieren: weil, obwohl, trotzdem, deshalb und zum Beispiel → Beruf·10 Im Projekt kommunizieren: falls, sodass, damit und Terminangaben
 - **Relativsätze:** A2.2·4 Relativsätze im Nominativ und Akkusativ → A2.2·5 Relativsätze im Dativ und mit Präposition → B1.1·9 Relativsätze mit wo, was und wer → B1.2·7 Relativsätze im Genitiv: dessen und deren (rezeptiv)
-- **Infinitivkonstruktionen:** A2.2·7 Infinitiv mit zu → A2.2·9 Finalsätze: um … zu und damit → B1.1·10 lassen und Verben ohne zu (sehen, hören, lassen) → B1.2·10 statt … zu, ohne … zu, anstatt dass
-- **Passiv und Passiversatz:** A2.2·8 Passiv Präsens → B1.1·2 Passiv im Präteritum und Perfekt → B1.1·8 Passiv mit Modalverben → B1.2·8 Passiversatz: man, sich lassen, sein + zu, -bar (rezeptiv)
+- **Infinitivkonstruktionen:** A2.2·7 Infinitiv mit zu → A2.2·9 Finalsätze: um … zu und damit → B1.1·10 lassen und Verben ohne zu (sehen, hören, lassen) → B1.2·10 statt … zu, ohne … zu, anstatt dass → Beruf·10 Im Projekt kommunizieren: falls, sodass, damit und Terminangaben
+- **Passiv und Passiversatz:** A2.2·8 Passiv Präsens → B1.1·2 Passiv im Präteritum und Perfekt → B1.1·8 Passiv mit Modalverben → B1.2·8 Passiversatz: man, sich lassen, sein + zu, -bar (rezeptiv) → Beruf·7 Vertragssprache: Passiv, sein + zu und Nomen-Verb-Verbindungen (rezeptiv) → Beruf·9 Prozesse beschreiben: Passiv mit Modalverben und Partizipien
 - **Zukunft und Vermutung:** B1.1·4 Futur I und Vermutungen
-- **Redewiedergabe:** A2.1·5 Nebensätze mit weil und dass → A2.2·3 Indirekte Fragen mit ob und W-Wörtern → B1.2·4 Indirekte Rede mit Konjunktiv I (rezeptiv)
-- **Register: formell und umgangssprachlich:** A2.2·5 Relativsätze im Dativ und mit Präposition → B1.1·11 Nomen-Verb-Verbindungen → B1.2·9 Modalpartikeln: doch, mal, ja, eben, halt, eigentlich → B1.2·11 Formelle Sprache: höfliche Bitten und Nominalstil
+- **Redewiedergabe:** A2.1·5 Nebensätze mit weil und dass → A2.2·3 Indirekte Fragen mit ob und W-Wörtern → B1.2·4 Indirekte Rede mit Konjunktiv I (rezeptiv) → Beruf·4 Höflich nachfragen: indirekte Fragen und Konjunktiv II
+- **Register: formell und umgangssprachlich:** A2.2·5 Relativsätze im Dativ und mit Präposition → B1.1·11 Nomen-Verb-Verbindungen → B1.2·9 Modalpartikeln: doch, mal, ja, eben, halt, eigentlich → B1.2·11 Formelle Sprache: höfliche Bitten und Nominalstil → Beruf·2 Nominalstil im Lebenslauf: Verb → Nomen → Beruf·7 Vertragssprache: Passiv, sein + zu und Nomen-Verb-Verbindungen (rezeptiv) → Beruf·8 Register im Büro: du oder Sie, Modalpartikeln und höfliche Bitten
 
 ## 6 Einordnung und Bezugsrahmen
 
