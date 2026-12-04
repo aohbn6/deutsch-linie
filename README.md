@@ -12,7 +12,7 @@ Each session has nine parts, covering all four exam skills:
 4. **Grammatik** (Formfokus) – explanation, table, examples, typing drill
 5. **Dialog** (gelenkte Übung) – listen and read, fill the gaps, role-play
 6. **Sprechen** (mündliche Produktion) – repeat model sentences (checked by speech recognition in Chrome, Edge and Safari), then record an exam-style speaking task, listen back, self-check and compare with a model answer
-7. **Schreiben** (schriftliche Produktion) – writing task with live checklist, useful phrases and a model text
+7. **Schreiben** (schriftliche Produktion) – writing task with live checklist, useful phrases and a model text. Free feedback: **Fehler prüfen** marks spelling and grammar mistakes with suggestions ([LanguageTool](https://languagetool.org) public API, sent only on click); **Für Claude kopieren** copies the text with task and Goethe criteria for a full correction on claude.ai
 8. **Quiz ×3** – vocabulary (generated), grammar, mixed
 9. **Spiele** – Memory, der/die/das, word scramble, sentence builder, hear & type
 
@@ -82,6 +82,8 @@ npm run build        # → dist/deutsch-linie.html (one self-contained file)
 │   │   ├── progress-merge.js   Pure merge of two progress copies (tested in Node)
 │   │   ├── cloud-sync.js       Cross-browser sync: Claude artifact store or own server (sync key)
 │   │   ├── speech.js           Text-to-speech
+│   │   ├── text-check.js       Free proofreading via the LanguageTool API
+│   │   ├── claude-prompt.js    Correction request for claude.ai
 │   │   └── voice-input.js      Speech recognition and audio recording (speaking step)
 │   ├── utils/                  dom.js, german.js (answer checking, articles), random.js
 │   ├── views/                  home, level, level-test, session, vocabulary-bank, grammar-index, curriculum, progress-dashboard

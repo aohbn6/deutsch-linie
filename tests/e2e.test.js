@@ -306,3 +306,52 @@ test('saved progress is loaded again after a full page reload', async () => {
   assert.equal(await page.locator('#step-nav button.is-done[data-step="grammar"]').count(), 1);
   assert.deepEqual(pageErrors, []);
 });
+
+/* ---------- writing feedback ---------- */
+
+test('Fehler prüfen marks LanguageTool issues and applies a suggestion', async () => {
+  await resetProgress();
+  const text = 'Ich habe ein Kaffe getrinkt.';
+  let requestBody = '';
+  await page.route('https://api.languagetool.org/v2/check', async (route) => {
+    requestBody = route.request().postData() ?? '';
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      body: JSON.stringify({ matches: [
+        { offset: 13, length: 5, message: 'Meinten Sie „Kaffee“?', replacements: [{ value: 'Kaffee' }],
+          rule: { issueType: 'uncategorized', category: { id: 'CONFUSED_WORDS' } } },
+        { offset: 19, length: 8, message: 'Möglicher Tippfehler.', replacements: [{ value: 'getrunken' }],
+          rule: { issueType: 'misspelling', category: { id: 'TYPOS' } } },
+      ] }),
+    });
+  });
+  await openSession('a21-1');
+  await click('[data-action="open-step"][data-step="writing"]');
+  await page.fill('#writing-text', text);
+  await click('[data-action="writing-proofread"]');
+  await page.waitForSelector('.proofread-issues');
+
+  assert.match(decodeURIComponent(requestBody.replace(/\+/g, ' ')), /language=de-DE/);
+  assert.equal(await page.locator('.lt-mark').count(), 2);
+  await click('[data-action="writing-apply"][data-value="Kaffee"]');
+  await click('[data-action="writing-apply"][data-value="getrunken"]');
+  assert.equal(await page.inputValue('#writing-text'), 'Ich habe ein Kaffee getrunken.');
+  await page.unroute('https://api.languagetool.org/v2/check');
+  assert.deepEqual(pageErrors, []);
+});
+
+test('Für Claude kopieren puts the text with the task on the clipboard', async () => {
+  const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
+  const isolated = await context.newPage();
+  await isolated.goto(`${BASE_URL}#b11-3`);
+  await isolated.click('[data-action="open-step"][data-step="writing"]');
+  await isolated.fill('#writing-text', 'Gestern habe ich eine Falschmeldung gelesen.');
+  await isolated.click('[data-action="writing-copy-claude"]');
+  await isolated.waitForSelector('#proofread-result a[href="https://claude.ai/new"]');
+  const copied = await isolated.evaluate(() => navigator.clipboard.readText());
+  assert.match(copied, /Goethe-Zertifikat B1/);
+  assert.match(copied, /Gestern habe ich eine Falschmeldung gelesen\./);
+  await context.close();
+});
