@@ -10,6 +10,16 @@ export default [
     "title": "Lebensstationen",
     "theme": "Biografien & Wendepunkte",
     "grammarTopic": "Plusquamperfekt und nachdem",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Biografie",
+    "examFocus": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann Lebensstationen in der richtigen zeitlichen Reihenfolge erzählen.",
+      "Ich kann das Plusquamperfekt und Nebensätze mit nachdem verwenden.",
+      "Ich kann über einen Wendepunkt in meinem Leben schreiben."
+    ],
     "vocabulary": [
       {
         "word": "der Lebenslauf",
@@ -418,6 +428,16 @@ export default [
     "title": "Arbeitswelt im Wandel",
     "theme": "Digitalisierung & neue Arbeitsformen",
     "grammarTopic": "Passiv im Präteritum und Perfekt",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Arbeit und Beruf",
+    "examFocus": "Goethe B1 · Lesen Teil 2 (Zeitungsartikel)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann Wirtschaftsnachrichten in den Hauptpunkten verstehen.",
+      "Ich kann das Passiv im Präteritum und Perfekt bilden.",
+      "Ich kann über Veränderungen an meinem Arbeitsplatz berichten."
+    ],
     "vocabulary": [
       {
         "word": "die Digitalisierung",
@@ -836,6 +856,16 @@ export default [
     "title": "Medienwelten",
     "theme": "Nachrichten, soziale Medien, Fake News",
     "grammarTopic": "Konjunktiv II der Vergangenheit",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Medien",
+    "examFocus": "Goethe B1 · Schreiben Teil 1 (persönliche E-Mail)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann über Mediennutzung und Falschmeldungen diskutieren.",
+      "Ich kann mit dem Konjunktiv II der Vergangenheit Bedauern ausdrücken.",
+      "Ich kann erzählen, was ich in einer Situation anders hätte machen sollen."
+    ],
     "vocabulary": [
       {
         "word": "die Quelle",
@@ -1238,6 +1268,16 @@ export default [
     "title": "Wohnen der Zukunft",
     "theme": "Smart Home, Stadtplanung & Prognosen",
     "grammarTopic": "Futur I und Vermutungen",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Wohnen",
+    "examFocus": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann über Pläne und Prognosen für die Zukunft sprechen.",
+      "Ich kann das Futur I für Vorhersagen und Vermutungen benutzen.",
+      "Ich kann einem Vortrag über Zukunftsthemen folgen."
+    ],
     "vocabulary": [
       {
         "word": "die Zukunft",
@@ -1657,6 +1697,16 @@ export default [
     "title": "Konsum & Werbung",
     "theme": "Kaufen, werben, reklamieren",
     "grammarTopic": "Adjektive ohne Artikel",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Konsum und Werbung",
+    "examFocus": "Goethe B1 · Schreiben Teil 3 (formelle Nachricht)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann Werbestrategien erkennen und kritisch beschreiben.",
+      "Ich kann Adjektive ohne Artikel deklinieren.",
+      "Ich kann ein Produkt reklamieren und eine Lösung fordern."
+    ],
     "vocabulary": [
       {
         "word": "die Werbung",
@@ -2074,6 +2124,16 @@ export default [
     "title": "Das Gesundheitssystem",
     "theme": "Krankenversicherung, Klinik & Pflege",
     "grammarTopic": "Präpositionen mit Genitiv",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Gesundheit",
+    "examFocus": "Goethe B1 · Schreiben Teil 2 (Meinung im Forum)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann das deutsche Gesundheitssystem in Grundzügen erklären.",
+      "Ich kann die Präpositionen wegen, trotz, während, statt und innerhalb mit Genitiv benutzen.",
+      "Ich kann zwei Systeme schriftlich vergleichen."
+    ],
     "vocabulary": [
       {
         "word": "die Krankenversicherung",
@@ -2491,6 +2551,16 @@ export default [
     "title": "Bildung für alle?",
     "theme": "Schulsystem & lebenslanges Lernen",
     "grammarTopic": "Zweiteilige Konnektoren",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Schule und Ausbildung",
+    "examFocus": "Goethe B1 · Schreiben Teil 2 (Meinung im Forum)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann Bildungswege in Deutschland beschreiben.",
+      "Ich kann zweiteilige Konnektoren für Aufzählung, Alternative und Einschränkung benutzen.",
+      "Ich kann Vor- und Nachteile schriftlich gegenüberstellen."
+    ],
     "vocabulary": [
       {
         "word": "das Schulsystem",
@@ -2905,6 +2975,16 @@ export default [
     "title": "Klimawandel",
     "theme": "Ursachen, Folgen & Lösungen",
     "grammarTopic": "Passiv mit Modalverben",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Natur und Umwelt",
+    "examFocus": "Goethe B1 · Hören Teil 4 (Radiodiskussion)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann einem Interview über den Klimawandel folgen.",
+      "Ich kann Forderungen und Möglichkeiten mit Passiv und Modalverb formulieren.",
+      "Ich kann einen Leserbrief mit Vorschlägen schreiben."
+    ],
     "vocabulary": [
       {
         "word": "der Klimawandel",
@@ -3318,6 +3398,16 @@ export default [
     "title": "Engagement",
     "theme": "Ehrenamt, Nachbarschaft & Gesellschaft",
     "grammarTopic": "Relativsätze mit wo, was und wer",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Gesellschaft",
+    "examFocus": "Goethe B1 · Schreiben Teil 3 (formelle Nachricht)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann über ehrenamtliches Engagement sprechen.",
+      "Ich kann Relativsätze mit wo, was und wer bilden.",
+      "Ich kann mich schriftlich für ein Ehrenamt anbieten."
+    ],
     "vocabulary": [
       {
         "word": "das Ehrenamt",
@@ -3732,6 +3822,16 @@ export default [
     "title": "Andere Länder, andere Sitten",
     "theme": "Interkulturelle Erfahrungen",
     "grammarTopic": "lassen und Verben ohne zu (sehen, hören, lassen)",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Interkulturelles",
+    "examFocus": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann über kulturelle Missverständnisse berichten.",
+      "Ich kann lassen und Verben wie sehen und hören mit Infinitiv benutzen.",
+      "Ich kann Tipps für das Leben in einer neuen Kultur geben."
+    ],
     "vocabulary": [
       {
         "word": "die Sitte",
@@ -4140,6 +4240,16 @@ export default [
     "title": "Verträge & Bürokratie",
     "theme": "Versicherungen, Verträge, Kündigungen",
     "grammarTopic": "Nomen-Verb-Verbindungen",
+    "cefr": "B1/B2",
+    "grammarFocus": "productive",
+    "domain": "Ämter und Behörden",
+    "examFocus": "Goethe B1 · Schreiben Teil 3 (formelle Nachricht)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann Verträge und offizielle Schreiben in den Hauptpunkten verstehen.",
+      "Ich kann häufige Nomen-Verb-Verbindungen der Amtssprache verwenden.",
+      "Ich kann einen Vertrag schriftlich kündigen."
+    ],
     "vocabulary": [
       {
         "word": "der Antrag",
@@ -4559,6 +4669,16 @@ export default [
     "title": "Pro und Contra",
     "theme": "Diskutieren & argumentieren",
     "grammarTopic": "obwohl, trotzdem, falls, sodass",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Gesellschaft",
+    "examFocus": "Goethe B1 · Schreiben Teil 2 (Meinung im Forum)",
+    "checkpoint": true,
+    "objectives": [
+      "Ich kann in einer Diskussion Argumente dafür und dagegen nennen.",
+      "Ich kann Gegensätze und Folgen mit obwohl, trotzdem, falls und sodass ausdrücken.",
+      "Ich kann einen begründeten Forumsbeitrag schreiben."
+    ],
     "vocabulary": [
       {
         "word": "das Argument",

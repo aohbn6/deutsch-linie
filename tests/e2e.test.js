@@ -113,6 +113,25 @@ test('vocabulary trainer filters by search text', async () => {
   assert.equal(await page.locator('.bank-row').count(), 1);
 });
 
+test('session page shows three learning objectives and its prerequisites', async () => {
+  await openSession('b11-3');
+  assert.equal(await page.locator('.objectives li').count(), 3);
+  assert.match(await page.locator('.objectives-meta').innerText(), /Baut auf/);
+});
+
+test('receptive sessions are marked in the grammar step', async () => {
+  await openSession('b12-4');
+  await click('[data-action="open-step"][data-step="grammar"]');
+  assert.equal(await page.locator('.receptive-note').count(), 1);
+});
+
+test('curriculum page lists every grammar strand', async () => {
+  const { STRANDS } = await import('../data/curriculum.js');
+  await page.evaluate(() => { location.hash = 'lehrplan'; });
+  await page.waitForSelector('.strand');
+  assert.equal(await page.locator('.strand').count(), STRANDS.length);
+});
+
 test('grammar index opens the grammar step of a session', async () => {
   await page.evaluate(() => { location.hash = 'grammatik'; });
   await click('[data-action="open-grammar"][data-session="b12-4"]');

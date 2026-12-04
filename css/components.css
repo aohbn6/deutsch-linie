@@ -538,3 +538,12 @@ textarea {
 }
 
 .tiles button:disabled { opacity: 0.25; }
+
+.receptive-note {
+  max-width: 75ch;
+  padding: 10px 14px;
+  border: 1.5px dashed var(--color-paper-border);
+  border-radius: var(--radius-small);
+  background: #fffaf0;
+  font-size: 15px;
+}

@@ -5,6 +5,7 @@
  *   #a21-3       → session 3 of level A2.1
  *   #wortschatz  → vocabulary trainer
  *   #grammatik   → grammar index
+ *   #lehrplan    → curriculum and progression
  */
 import { LEVELS } from '../config.js';
 import { getSession } from '../../data/index.js';
@@ -16,6 +17,7 @@ export function parseRoute(hash = location.hash) {
   if (LEVELS[id]) return { name: 'level', levelId: id };
   if (id === 'wortschatz') return { name: 'vocabulary-bank' };
   if (id === 'grammatik') return { name: 'grammar-index' };
+  if (id === 'lehrplan') return { name: 'curriculum' };
   return { name: 'home' };
 }
 

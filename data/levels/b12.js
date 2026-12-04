@@ -10,6 +10,16 @@ export default [
     "title": "Karrierewege",
     "theme": "Beruf, Ziele & Veränderung",
     "grammarTopic": "Konjunktiv II: irreale Bedingungen und Wünsche",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Arbeit und Beruf",
+    "examFocus": "Goethe B1 · Sprechen Teil 1 (gemeinsam etwas planen)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann über berufliche Ziele und Träume sprechen.",
+      "Ich kann irreale Bedingungen, Wünsche und Vergleiche (als ob) ausdrücken.",
+      "Ich kann in einem Gehaltsgespräch höflich verhandeln."
+    ],
     "vocabulary": [
       {
         "word": "die Karriere",
@@ -418,6 +428,16 @@ export default [
     "title": "Forschung & Technik",
     "theme": "Wissenschaft, KI & Innovation",
     "grammarTopic": "Partizip I und II als Adjektiv",
+    "cefr": "B1/B2",
+    "grammarFocus": "productive",
+    "domain": "Wissenschaft und Technik",
+    "examFocus": "Goethe B1 · Lesen Teil 2 (Zeitungsartikel)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann kurze Wissenschaftsnachrichten verstehen.",
+      "Ich kann Partizip I und II als Adjektiv verwenden; erweiterte Partizipien erkenne ich.",
+      "Ich kann eine Technologie und ihre Vor- und Nachteile beschreiben."
+    ],
     "vocabulary": [
       {
         "word": "die Forschung",
@@ -831,6 +851,16 @@ export default [
     "title": "Deutsche Geschichte",
     "theme": "Teilung, Mauerfall & Wiedervereinigung",
     "grammarTopic": "Präteritum in Erzählungen & temporale Präpositionen",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Geschichte",
+    "examFocus": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann ein historisches Ereignis im Präteritum erzählen.",
+      "Ich kann zeitliche Angaben mit seit, vor, nach, ab, bis und während machen.",
+      "Ich kann einem Zeitzeugenbericht folgen."
+    ],
     "vocabulary": [
       {
         "word": "die Teilung",
@@ -1256,6 +1286,16 @@ export default [
     "title": "Politik & Demokratie",
     "theme": "Wahlen, Parteien & Nachrichten",
     "grammarTopic": "Indirekte Rede mit Konjunktiv I",
+    "cefr": "B2",
+    "grammarFocus": "receptive",
+    "domain": "Politik",
+    "examFocus": "Goethe B1 · Hören Teil 4 (Radiodiskussion)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann Nachrichten über Politik in den Hauptpunkten verstehen.",
+      "Ich erkenne den Konjunktiv I als Zeichen für indirekte Rede (B2-Ausblick).",
+      "Ich kann wiedergeben, was andere gesagt haben."
+    ],
     "vocabulary": [
       {
         "word": "die Wahl",
@@ -1662,6 +1702,16 @@ export default [
     "title": "Eine globale Welt",
     "theme": "Globalisierung, Handel & Migration",
     "grammarTopic": "je … desto / umso",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Wirtschaft und Globalisierung",
+    "examFocus": "Goethe B1 · Schreiben Teil 2 (Meinung im Forum)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann über Chancen und Risiken der Globalisierung sprechen.",
+      "Ich kann Zusammenhänge mit je … desto / umso ausdrücken.",
+      "Ich kann einen kurzen Kommentar mit Fazit schreiben."
+    ],
     "vocabulary": [
       {
         "word": "die Globalisierung",
@@ -2067,6 +2117,16 @@ export default [
     "title": "Gefühle & Beziehungen",
     "theme": "Emotionen, Freundschaft & Konflikte",
     "grammarTopic": "Reflexivpronomen im Dativ und einander",
+    "cefr": "A2/B1",
+    "grammarFocus": "productive",
+    "domain": "Gefühle und Beziehungen",
+    "examFocus": "Goethe B1 · Schreiben Teil 1 (persönliche E-Mail)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann über Gefühle und Konflikte in Beziehungen sprechen.",
+      "Ich kann Reflexivpronomen im Dativ und einander richtig benutzen.",
+      "Ich kann eine ehrliche, aber freundliche persönliche Nachricht schreiben."
+    ],
     "vocabulary": [
       {
         "word": "das Gefühl",
@@ -2493,6 +2553,16 @@ export default [
     "title": "Kunst & Literatur",
     "theme": "Bücher, Autoren & Kunstwerke",
     "grammarTopic": "Relativsätze im Genitiv: dessen und deren",
+    "cefr": "B2",
+    "grammarFocus": "receptive",
+    "domain": "Kunst und Literatur",
+    "examFocus": "Goethe B1 · Schreiben Teil 2 (Meinung im Forum)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann über Bücher, Filme und Ausstellungen sprechen.",
+      "Ich erkenne Relativsätze mit dessen und deren und kann einfache selbst bilden (B2-Ausblick).",
+      "Ich kann eine kurze Kritik schreiben."
+    ],
     "vocabulary": [
       {
         "word": "der Roman",
@@ -2901,6 +2971,16 @@ export default [
     "title": "Mobilität von morgen",
     "theme": "Verkehr, E-Autos & Stadtplanung",
     "grammarTopic": "Passiversatz: man, sich lassen, sein + zu, -bar",
+    "cefr": "B1/B2",
+    "grammarFocus": "receptive",
+    "domain": "Reisen und Verkehr",
+    "examFocus": "Goethe B1 · Schreiben Teil 3 (formelle Nachricht)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann über Verkehr und Mobilität in der Stadt diskutieren.",
+      "Ich erkenne Passiversatzformen (man, sich lassen, sein + zu, -bar) in Texten.",
+      "Ich kann einen schriftlichen Vorschlag an eine Behörde richten."
+    ],
     "vocabulary": [
       {
         "word": "die Mobilität",
@@ -3309,6 +3389,16 @@ export default [
     "title": "Essen & Genuss",
     "theme": "Ernährungstrends & Esskultur",
     "grammarTopic": "Modalpartikeln: doch, mal, ja, eben, halt, eigentlich",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Essen und Trinken",
+    "examFocus": "Goethe B1 · Schreiben Teil 1 (persönliche E-Mail)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann über Ernährungstrends und Esskultur sprechen.",
+      "Ich kann Modalpartikeln verstehen und in der Umgangssprache benutzen.",
+      "Ich kann Freunde locker und natürlich einladen."
+    ],
     "vocabulary": [
       {
         "word": "der Trend",
@@ -3728,6 +3818,16 @@ export default [
     "title": "Arbeitsmarkt & Integration",
     "theme": "Fachkräfte, Anerkennung & Chancen",
     "grammarTopic": "statt … zu, ohne … zu, anstatt dass",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Arbeit und Beruf",
+    "examFocus": "Goethe B1 · Sprechen Teil 2 (ein Thema präsentieren)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann über Arbeitsmarkt, Anerkennung und Integration sprechen.",
+      "Ich kann Infinitivkonstruktionen mit statt … zu und ohne … zu bilden.",
+      "Ich kann anderen schriftlich Ratschläge für den Start in Deutschland geben."
+    ],
     "vocabulary": [
       {
         "word": "die Fachkraft",
@@ -4134,6 +4234,16 @@ export default [
     "title": "Prüfungstraining: Schreiben",
     "theme": "Formelle E-Mails, Beschwerden & Bitten",
     "grammarTopic": "Formelle Sprache: höfliche Bitten und Nominalstil",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Prüfungstraining",
+    "examFocus": "Goethe B1 · Schreiben Teil 3 (formelle Nachricht)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann eine formelle Beschwerde in der Struktur der B1-Prüfung schreiben.",
+      "Ich kann höfliche Bitten im Konjunktiv II und typische Wendungen des Nominalstils benutzen.",
+      "Ich kann am Telefon ein Problem sachlich klären."
+    ],
     "vocabulary": [
       {
         "word": "die Beschwerde",
@@ -4546,6 +4656,16 @@ export default [
     "title": "Prüfungstraining: Alles zusammen",
     "theme": "Generalprobe für die B1-Prüfung",
     "grammarTopic": "Wiederholung: Satzbau mit Konnektoren",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Prüfungstraining",
+    "examFocus": "Goethe B1 · Sprechen Teil 1 (gemeinsam etwas planen)",
+    "checkpoint": true,
+    "objectives": [
+      "Ich kann alle vier Prüfungsteile der B1-Prüfung unter Prüfungsbedingungen bearbeiten.",
+      "Ich kann Hauptsätze und Nebensätze mit allen B1-Konnektoren sicher verbinden.",
+      "Ich kann mit einem Partner gemeinsam etwas planen und Vorschläge aushandeln."
+    ],
     "vocabulary": [
       {
         "word": "die Prüfung",

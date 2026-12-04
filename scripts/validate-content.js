@@ -6,6 +6,7 @@
  */
 import { LEVELS } from '../js/config.js';
 import { SESSIONS } from '../data/index.js';
+import { STRANDS, courseOrder } from '../data/curriculum.js';
 import { gapsIn, pickDictationSentences, splitSentences } from '../js/utils/german.js';
 
 const RULES = {
@@ -18,7 +19,11 @@ const RULES = {
   minListeningQuestions: 4,
   minDictationSentences: 2,
   minDialogueGaps: 5,
+  objectivesPerSession: 3,
 };
+
+const CEFR_VALUES = ['A2', 'A2/B1', 'B1', 'B1/B2', 'B2'];
+const FOCUS_VALUES = ['productive', 'receptive'];
 
 const errors = [];
 const fail = (session, message) => errors.push(`${session.id}: ${message}`);
@@ -35,12 +40,25 @@ function checkQuestion(session, where, question) {
 }
 
 function checkSession(session) {
-  const required = ['id', 'level', 'number', 'title', 'theme', 'grammarTopic', 'vocabulary', 'grammar', 'listening', 'writing', 'dialogue', 'quizzes'];
+  const required = ['id', 'level', 'number', 'title', 'theme', 'grammarTopic', 'cefr', 'grammarFocus', 'domain',
+    'examFocus', 'checkpoint', 'objectives', 'vocabulary', 'grammar', 'listening', 'writing', 'dialogue', 'quizzes'];
   for (const key of required) {
     if (session[key] === undefined) fail(session, `missing field "${key}"`);
   }
   if (!LEVELS[session.level]) fail(session, `unknown level "${session.level}"`);
   if (session.id !== `${session.level}-${session.number}`) fail(session, 'id must be "<level>-<number>"');
+
+  // Curriculum metadata
+  if (!CEFR_VALUES.includes(session.cefr)) fail(session, `cefr must be one of ${CEFR_VALUES.join(', ')}`);
+  if (!FOCUS_VALUES.includes(session.grammarFocus)) fail(session, 'grammarFocus must be productive or receptive');
+  if (session.grammarFocus === 'receptive' && session.cefr === 'A2') fail(session, 'an A2 structure cannot be receptive-only');
+  if (session.objectives?.length !== RULES.objectivesPerSession) {
+    fail(session, `needs exactly ${RULES.objectivesPerSession} objectives`);
+  }
+  for (const objective of session.objectives ?? []) {
+    if (!/^Ich (kann|erkenne)\b/.test(objective)) fail(session, `objective must be a can-do statement: "${objective}"`);
+  }
+  if (!/^Goethe (A2|B1) · /.test(session.examFocus)) fail(session, 'examFocus must name a Goethe A2/B1 exam part');
 
   // Vocabulary
   const { vocabulary } = session;
@@ -112,6 +130,24 @@ for (const session of SESSIONS) {
 for (const levelId of Object.keys(LEVELS)) {
   const count = SESSIONS.filter((session) => session.level === levelId).length;
   if (count !== RULES.sessionsPerLevel) errors.push(`${levelId}: expected ${RULES.sessionsPerLevel} sessions, found ${count}`);
+}
+
+// Strands: full coverage and ascending course order
+const inStrand = new Set(STRANDS.flatMap((strand) => strand.sessions));
+for (const session of SESSIONS) {
+  if (!inStrand.has(session.id)) fail(session, 'is not part of any grammar strand (data/curriculum.js)');
+}
+for (const strand of STRANDS) {
+  strand.sessions.forEach((id, index) => {
+    if (courseOrder(id) === undefined) errors.push(`strand ${strand.id}: unknown session ${id}`);
+    else if (index > 0 && courseOrder(id) <= courseOrder(strand.sessions[index - 1])) {
+      errors.push(`strand ${strand.id}: ${id} comes before ${strand.sessions[index - 1]} in the course`);
+    }
+  });
+}
+for (const levelId of Object.keys(LEVELS)) {
+  const last = SESSIONS.filter((session) => session.level === levelId).at(-1);
+  if (last && !last.checkpoint) errors.push(`${levelId}: the last session must be a checkpoint (Modulabschluss)`);
 }
 
 const vocabularyCount = SESSIONS.reduce((sum, session) => sum + session.vocabulary.length, 0);

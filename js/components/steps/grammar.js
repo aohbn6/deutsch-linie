@@ -45,6 +45,10 @@ export function render(session) {
   const { grammar } = session;
   return `
     <h2>${escapeHtml(session.grammarTopic)}</h2>
+    ${session.grammarFocus === 'receptive'
+      ? `<p class="receptive-note"><b>${escapeHtml(session.cefr)}-Ausblick:</b> Für B1 reicht es,
+           diese Struktur in Texten zu erkennen und zu verstehen. Die Übungen sind ein Zusatzangebot.</p>`
+      : ''}
     <div class="explanation">${grammar.explanation}</div>
     ${renderTable(grammar.table)}
     <h3>Beispiele</h3>

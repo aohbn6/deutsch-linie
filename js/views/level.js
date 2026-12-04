@@ -14,6 +14,10 @@ function renderStation(session) {
       <div>
         <h3>${escapeHtml(session.title)}</h3>
         <p>${escapeHtml(session.theme)} · <b>${escapeHtml(session.grammarTopic)}</b></p>
+        <p class="station-meta">
+          ${escapeHtml(session.cefr)}${session.grammarFocus === 'receptive' ? ' · rezeptiv' : ''} · ${escapeHtml(session.domain)}
+          ${session.checkpoint ? ' · <b>Modulabschluss</b>' : ''}
+        </p>
       </div>
       <div class="pips" aria-label="Fortschritt">${pips}</div>
     </a>`;
@@ -27,7 +31,8 @@ export function renderLevel(levelId) {
         <div class="level-header">
           <div class="breadcrumb"><a href="#">Liniennetz</a> › Linie ${level.name}</div>
           <h1>${level.name} · ${level.title}</h1>
-          <p class="lead">${level.description}</p>
+          <p class="lead">GER ${level.cefrBand} · ${level.description}</p>
+          <ul class="level-goals">${list(level.canDo, (goal) => `<li>${goal}</li>`)}</ul>
         </div>
         <div class="station-list">${list(getSessionsByLevel(levelId), renderStation)}</div>
       </div>

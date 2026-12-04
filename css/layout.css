@@ -546,3 +546,171 @@
   color: var(--color-text-muted-on-paper);
   font-weight: 800;
 }
+
+/* ---------- Learning objectives (session page) ---------- */
+
+.objectives {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--color-ink-600);
+  border-left: 6px solid var(--line-color);
+  border-radius: var(--radius-medium);
+  background: var(--color-ink-800);
+}
+
+.objectives summary {
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.objectives ul {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
+.objectives-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 20px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.objectives-meta dt {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.objectives-meta dd {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.tag-checkpoint {
+  background: var(--color-gold);
+  color: var(--color-ink-text);
+}
+
+.step-nav span {
+  display: grid;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.step-nav small {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.station-row .station-meta {
+  margin-top: 2px;
+  font-size: 12.5px;
+}
+
+.level-goals {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--color-text-muted);
+}
+
+.how-it-works em {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--color-text);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* ---------- Curriculum page ---------- */
+
+.curriculum-levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.curriculum-level {
+  padding: 16px 18px;
+  border-top: 6px solid var(--line-color);
+  border-radius: var(--radius-medium);
+  background: var(--color-ink-800);
+}
+
+.curriculum-level h3 { margin: 0; }
+.curriculum-level p { margin: 4px 0 8px; }
+.curriculum-level ul { margin: 0; padding-left: 18px; font-size: 15px; }
+
+.cycle {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+  counter-reset: cycle;
+}
+
+.cycle li {
+  padding: 12px;
+  border-radius: var(--radius-medium);
+  background: var(--color-ink-800);
+  counter-increment: cycle;
+}
+
+.cycle li::before {
+  content: counter(cycle);
+  display: block;
+  color: var(--color-gold);
+  font-weight: 900;
+}
+
+.cycle b { display: block; }
+.cycle span { color: var(--color-text-muted); font-size: 13px; }
+
+.strands {
+  display: grid;
+  gap: 14px;
+}
+
+.strand h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.strand-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.strand-step {
+  position: relative;
+  display: grid;
+  max-width: 260px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--line-color);
+  border-radius: 10px;
+  background: var(--color-ink-800);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.strand-step span {
+  color: var(--line-color);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.strand-step.is-receptive { border-style: dashed; opacity: 0.85; }
+
+.strand-step:not(:last-child)::after {
+  content: '›';
+  position: absolute;
+  top: 50%;
+  right: -8px;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+}

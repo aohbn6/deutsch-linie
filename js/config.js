@@ -2,64 +2,79 @@
  * Static configuration: levels, session steps and storage keys.
  */
 
+/**
+ * Levels follow the CEFR split used in most DaF courses: A2 and B1 are each
+ * divided into two halves. `cefrBand` is the global CEFR level and `canDo`
+ * lists the key outcomes of the half-level.
+ */
 export const LEVELS = {
   a21: {
     name: 'A2.1',
+    cefrBand: 'A2',
     color: '#f2c14e',
     title: 'Alltag erzählen',
-    description: 'Talk about your past, your home, health, work and free time.',
+    description: 'Elementary use: routine situations, past events, home, health, work and free time.',
     canDo: [
-      'Tell what happened yesterday or last year',
-      'Give reasons with weil and opinions with dass',
-      'Describe and compare things, people and places',
+      'Über Vergangenes sprechen (Perfekt, Präteritum von sein/haben/Modalverben)',
+      'Gründe und Meinungen angeben (weil, dass) und Bedingungen nennen (wenn)',
+      'Dinge, Orte und Personen beschreiben und vergleichen',
     ],
   },
   a22: {
     name: 'A2.2',
+    cefrBand: 'A2 → B1',
     color: '#5cc2a8',
     title: 'Sicher im Alltag',
-    description: 'Handle real situations: flat hunting, the bank, the doctor, the office.',
+    description: 'Completes A2 and bridges to B1: offices, flat hunting, applications, money.',
     canDo: [
-      'Describe people and things with relative clauses',
-      'Give advice and talk about wishes with würde/hätte/wäre',
-      'Explain goals and purposes (um … zu, damit)',
+      'Personen und Dinge mit Relativsätzen genauer beschreiben',
+      'Ratschläge und Wünsche im Konjunktiv II formulieren',
+      'Ziele, Zeitabläufe und Vorgänge ausdrücken (um … zu, als/wenn, Passiv)',
     ],
   },
   b11: {
     name: 'B1.1',
+    cefrBand: 'B1',
     color: '#ef7d5e',
     title: 'Meinung & Erfahrung',
-    description: 'Talk about experiences, media, society and the future in connected speech.',
+    description: 'Independent use: connected texts about experiences, media, work and society.',
     canDo: [
-      'Narrate events in order with Plusquamperfekt',
-      'Use the passive in work and news contexts',
-      'Argue with two-part connectors and obwohl/trotzdem',
+      'Erlebnisse zusammenhängend und in zeitlicher Reihenfolge erzählen',
+      'Nachrichten und Berichte mit Passiv verstehen und selbst formulieren',
+      'Argumente abwägen (obwohl, trotzdem, sowohl … als auch)',
     ],
   },
   b12: {
     name: 'B1.2',
+    cefrBand: 'B1 (mit B2-Ausblick)',
     color: '#8aa8ff',
     title: 'Fit für B1',
-    description: 'Discuss abstract topics, report what others say and get ready for the B1 exam.',
+    description: 'Consolidates B1 and prepares the Goethe/ÖSD B1 exam; marked B2 topics are for recognition.',
     canDo: [
-      'Report statements with Konjunktiv I',
-      'Write formal letters and e-mails with confidence',
-      'Handle all four parts of the B1 exam',
+      'Hypothesen, Wünsche und Bedauern im Konjunktiv II ausdrücken',
+      'Formelle und informelle Texte im passenden Register schreiben',
+      'Alle vier Teile der B1-Prüfung sicher bearbeiten',
     ],
   },
 };
 
 export const LEVEL_ORDER = Object.keys(LEVELS);
 
-/** The seven parts of every session, in teaching order. */
+/**
+ * The seven parts of every session, in teaching order.
+ * The order follows an input-before-output cycle: vocabulary is pre-taught,
+ * the listening text presents the topic and the grammar in context, the
+ * grammar step focuses on form, the dialogue gives guided practice, writing is
+ * free production, the quizzes check learning and the games consolidate it.
+ */
 export const STEPS = [
-  { id: 'vocabulary', label: 'Wortschatz', summary: 'Word cards with audio, gender colours and flashcards' },
-  { id: 'grammar', label: 'Grammatik', summary: 'Rule, table, examples and a typing drill' },
-  { id: 'listening', label: 'Hören', summary: 'Listen normal or slow, answer, then take dictation' },
-  { id: 'writing', label: 'Schreiben', summary: 'A real task with live checklist and model text' },
-  { id: 'dialogue', label: 'Dialog', summary: 'Fill the gaps, then role-play one speaker' },
-  { id: 'quiz', label: 'Quiz ×3', summary: 'Vocabulary, grammar and a mixed quiz' },
-  { id: 'games', label: 'Spiele', summary: 'Memory, der-die-das, word salad, sentence builder, hear & type' },
+  { id: 'vocabulary', label: 'Wortschatz', phase: 'Vorentlastung', summary: 'Word cards with audio, gender colours and flashcards' },
+  { id: 'listening', label: 'Hören', phase: 'Input', summary: 'Listen normal or slow, answer, then take dictation' },
+  { id: 'grammar', label: 'Grammatik', phase: 'Formfokus', summary: 'Rule, table, examples and a typing drill' },
+  { id: 'dialogue', label: 'Dialog', phase: 'Gelenkte Übung', summary: 'Fill the gaps, then role-play one speaker' },
+  { id: 'writing', label: 'Schreiben', phase: 'Freie Produktion', summary: 'A real task with live checklist and model text' },
+  { id: 'quiz', label: 'Quiz ×3', phase: 'Lernkontrolle', summary: 'Vocabulary, grammar and a mixed quiz' },
+  { id: 'games', label: 'Spiele', phase: 'Festigung', summary: 'Memory, der-die-das, word salad, sentence builder, hear & type' },
 ];
 
 export const QUIZZES = [

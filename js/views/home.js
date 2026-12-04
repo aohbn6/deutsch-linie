@@ -80,7 +80,7 @@ function renderLevelCards() {
     const percent = levelProgressPercent(levelId);
     return `
       <article class="level-card" style="--line-color:${level.color}">
-        <div class="level-card-meta">${level.name} · ${getSessionsByLevel(levelId).length} Stationen</div>
+        <div class="level-card-meta">${level.name} · GER ${level.cefrBand} · ${getSessionsByLevel(levelId).length} Stationen</div>
         <h3>${level.title}</h3>
         <p>${level.description}</p>
         <ul>${list(level.canDo, (item) => `<li>${item}</li>`)}</ul>
@@ -106,11 +106,14 @@ function renderLevelCards() {
 
 function renderHowItWorks() {
   const items = list(STEPS, (step, index) => `
-    <div><b>${index + 1} ${step.label}</b><span>${step.summary}</span></div>`);
+    <div><b>${index + 1} ${step.label}</b><em>${step.phase}</em><span>${step.summary}</span></div>`);
   return `
     <section class="band no-padding-top">
       <div class="container">
-        <div class="section-header"><h2>So funktioniert eine Station</h2></div>
+        <div class="section-header">
+          <h2>So funktioniert eine Station</h2>
+          <a class="muted" href="#lehrplan">Lehrplan und Progression ›</a>
+        </div>
         <div class="how-it-works">${items}</div>
       </div>
     </section>`;

@@ -10,6 +10,16 @@ export default [
     "title": "Mein Alltag",
     "theme": "Tagesablauf & Routine",
     "grammarTopic": "Perfekt mit haben und sein",
+    "cefr": "A2",
+    "grammarFocus": "productive",
+    "domain": "Alltag",
+    "examFocus": "Goethe A2 · Schreiben Teil 2 (E-Mail)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann erzählen, was ich gestern oder am Wochenende gemacht habe.",
+      "Ich kann das Perfekt mit haben und sein richtig bilden.",
+      "Ich kann eine kurze private E-Mail über meinen Tag schreiben."
+    ],
     "vocabulary": [
       {
         "word": "der Wecker",
@@ -443,6 +453,16 @@ export default [
     "title": "Als ich klein war",
     "theme": "Kindheit & Erinnerungen",
     "grammarTopic": "Präteritum: sein, haben, Modalverben",
+    "cefr": "A2",
+    "grammarFocus": "productive",
+    "domain": "Familie und Kindheit",
+    "examFocus": "Goethe A2 · Sprechen Teil 2 (über sich erzählen)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann über meine Kindheit und frühere Gewohnheiten erzählen.",
+      "Ich kann war, hatte und Modalverben im Präteritum verwenden.",
+      "Ich kann zu alten Fotos Fragen stellen und beantworten."
+    ],
     "vocabulary": [
       {
         "word": "die Kindheit",
@@ -890,6 +910,16 @@ export default [
     "title": "Umzug in die neue Wohnung",
     "theme": "Wohnen & Möbel",
     "grammarTopic": "Wechselpräpositionen: Wo? und Wohin?",
+    "cefr": "A2",
+    "grammarFocus": "productive",
+    "domain": "Wohnen",
+    "examFocus": "Goethe A2 · Schreiben Teil 2 (E-Mail)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann sagen, wo etwas steht, liegt oder hängt und wohin ich etwas stelle.",
+      "Ich kann Wechselpräpositionen mit Akkusativ (Wohin?) und Dativ (Wo?) unterscheiden.",
+      "Ich kann mein Zimmer oder meine Wohnung beschreiben."
+    ],
     "vocabulary": [
       {
         "word": "der Umzug",
@@ -1303,6 +1333,16 @@ export default [
     "title": "Beim Arzt",
     "theme": "Gesundheit & Körper",
     "grammarTopic": "Modalverben: sollen, dürfen, müssen + Ratschläge",
+    "cefr": "A2",
+    "grammarFocus": "productive",
+    "domain": "Gesundheit",
+    "examFocus": "Goethe A2 · Schreiben Teil 2 (E-Mail)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann beim Arzt Beschwerden beschreiben und Fragen verstehen.",
+      "Ich kann Ratschläge, Pflichten und Verbote mit sollen, müssen und dürfen wiedergeben.",
+      "Ich kann mich schriftlich krankmelden."
+    ],
     "vocabulary": [
       {
         "word": "die Erkältung",
@@ -1735,6 +1775,16 @@ export default [
     "title": "Mein Job",
     "theme": "Arbeit & Beruf",
     "grammarTopic": "Nebensätze mit weil und dass",
+    "cefr": "A2",
+    "grammarFocus": "productive",
+    "domain": "Arbeit und Beruf",
+    "examFocus": "Goethe A2 · Sprechen Teil 1 (Fragen zur Person)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann über meinen Beruf und meine Aufgaben sprechen.",
+      "Ich kann Gründe mit weil und Meinungen mit dass ausdrücken.",
+      "Ich kann im Smalltalk nach dem Beruf fragen und darauf reagieren."
+    ],
     "vocabulary": [
       {
         "word": "der Beruf",
@@ -2144,6 +2194,16 @@ export default [
     "title": "Freizeit & Hobbys",
     "theme": "Sport, Vereine, Interessen",
     "grammarTopic": "Reflexive Verben",
+    "cefr": "A2",
+    "grammarFocus": "productive",
+    "domain": "Freizeit",
+    "examFocus": "Goethe A2 · Schreiben Teil 2 (E-Mail)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann über Hobbys, Sport und Vereine sprechen.",
+      "Ich kann reflexive Verben mit dem richtigen Pronomen benutzen.",
+      "Ich kann mich schriftlich bei einem Verein anmelden und Fragen stellen."
+    ],
     "vocabulary": [
       {
         "word": "die Freizeit",
@@ -2563,6 +2623,16 @@ export default [
     "title": "Einkaufen & Kleidung",
     "theme": "Im Kaufhaus",
     "grammarTopic": "Adjektive nach dem bestimmten Artikel",
+    "cefr": "A2",
+    "grammarFocus": "productive",
+    "domain": "Einkaufen",
+    "examFocus": "Goethe A2 · Schreiben Teil 2 (E-Mail)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann im Geschäft nach Kleidung, Größe und Farbe fragen.",
+      "Ich kann Adjektive nach dem bestimmten Artikel deklinieren.",
+      "Ich kann eine einfache Reklamation schreiben."
+    ],
     "vocabulary": [
       {
         "word": "die Größe",
@@ -2969,6 +3039,16 @@ export default [
     "title": "Essen gehen",
     "theme": "Restaurant & Küche",
     "grammarTopic": "Adjektive nach dem unbestimmten Artikel",
+    "cefr": "A2",
+    "grammarFocus": "productive",
+    "domain": "Essen und Trinken",
+    "examFocus": "Goethe A2 · Sprechen Teil 3 (etwas gemeinsam planen)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann im Restaurant bestellen, nachfragen und bezahlen.",
+      "Ich kann Adjektive nach ein, kein und Possessivartikeln deklinieren.",
+      "Ich kann eine kurze Bewertung eines Restaurants schreiben."
+    ],
     "vocabulary": [
       {
         "word": "die Speisekarte",
@@ -3380,6 +3460,16 @@ export default [
     "title": "Unterwegs",
     "theme": "Reisen & Urlaub",
     "grammarTopic": "Lokale Präpositionen: in, nach, zu, an, auf, bei, aus, von",
+    "cefr": "A2",
+    "grammarFocus": "productive",
+    "domain": "Reisen und Verkehr",
+    "examFocus": "Goethe A2 · Hören Teil 1 (Ansagen und Durchsagen)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann Reiseziele, Orte und Herkunft mit der passenden Präposition angeben.",
+      "Ich kann Durchsagen am Bahnhof verstehen.",
+      "Ich kann eine Urlaubsnachricht schreiben."
+    ],
     "vocabulary": [
       {
         "word": "die Reise",
@@ -3806,6 +3896,16 @@ export default [
     "title": "Feste & Geschenke",
     "theme": "Feiern, schenken, gratulieren",
     "grammarTopic": "Dativ: Verben und Personalpronomen",
+    "cefr": "A2",
+    "grammarFocus": "productive",
+    "domain": "Feste und Feiern",
+    "examFocus": "Goethe A2 · Schreiben Teil 2 (E-Mail)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann gratulieren, einladen, mich bedanken und absagen.",
+      "Ich kann Verben mit Dativ und Personalpronomen im Dativ benutzen.",
+      "Ich kann auf eine Einladung schriftlich antworten."
+    ],
     "vocabulary": [
       {
         "word": "das Geschenk",
@@ -4234,6 +4334,16 @@ export default [
     "title": "Stadt oder Land?",
     "theme": "Wetter, Natur & Vergleiche",
     "grammarTopic": "Komparativ und Superlativ",
+    "cefr": "A2",
+    "grammarFocus": "productive",
+    "domain": "Natur und Wetter",
+    "examFocus": "Goethe A2 · Hören Teil 1 (Ansagen und Durchsagen)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann Orte, Wetter und Lebensformen miteinander vergleichen.",
+      "Ich kann Komparativ und Superlativ bilden, auch unregelmäßige Formen.",
+      "Ich kann einen einfachen Wetterbericht verstehen."
+    ],
     "vocabulary": [
       {
         "word": "das Klima",
@@ -4661,6 +4771,16 @@ export default [
     "title": "Online & vernetzt",
     "theme": "Medien & Kommunikation",
     "grammarTopic": "Nebensätze mit wenn + deshalb",
+    "cefr": "A2",
+    "grammarFocus": "productive",
+    "domain": "Medien und Kommunikation",
+    "examFocus": "Goethe A2 · Schreiben Teil 2 (E-Mail)",
+    "checkpoint": true,
+    "objectives": [
+      "Ich kann über meine Mediennutzung sprechen.",
+      "Ich kann Bedingungen mit wenn und Folgen mit deshalb ausdrücken.",
+      "Ich kann kurz und begründet meine Meinung in einem Forum schreiben."
+    ],
     "vocabulary": [
       {
         "word": "das Handy",

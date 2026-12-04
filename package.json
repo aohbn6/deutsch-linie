@@ -1,12 +1,13 @@
 {
   "name": "deutsch-linie",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Interactive German course from A2.1 to B1.2: 48 sessions with vocabulary, grammar, listening, writing, dialogue, quizzes and games.",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.js",
     "validate": "node scripts/validate-content.js",
+    "docs": "node scripts/build-curriculum-doc.js",
     "build": "node scripts/build.js",
     "test": "npm run validate && node --test tests/*.test.js",
     "check": "npm test && npm run build"

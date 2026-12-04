@@ -6,8 +6,13 @@ Each file exports an array of 12 session objects. The app never needs code chang
 After editing, run:
 
 ```bash
-npm run validate
+npm run validate   # content rules
+npm run docs       # regenerate docs/CURRICULUM.md
 ```
+
+## Curriculum structure
+
+`data/curriculum.js` lists the **grammar strands**: for each grammatical area, the sessions that introduce and then extend it, in course order. A session's prerequisites („Baut auf“) are derived from these strands. Every session must belong to at least one strand.
 
 ## Session object
 
@@ -19,6 +24,12 @@ npm run validate
 | `title` | string | Session title (German) |
 | `theme` | string | Topic shown as a tag |
 | `grammarTopic` | string | Shown as the grammar heading and in the grammar index |
+| `cefr` | string | Placement of the grammar structure: `A2`, `A2/B1`, `B1`, `B1/B2` or `B2` |
+| `grammarFocus` | string | `productive` (learners use it) or `receptive` (learners recognise it; only above A2) |
+| `domain` | string | Topic area, e.g. `Wohnen`, `Arbeit und Beruf` |
+| `examFocus` | string | The Goethe A2/B1 exam part the tasks prepare for, e.g. `Goethe B1 · Schreiben Teil 2 (Meinung im Forum)` |
+| `checkpoint` | boolean | `true` for the last session of a level (Modulabschluss) |
+| `objectives` | string[] | Exactly 3 can-do statements starting with „Ich kann …“ (or „Ich erkenne …“ for receptive goals) |
 | `vocabulary` | array | ≥ 10 entries, ≥ 3 singular nouns |
 | `grammar` | object | see below |
 | `listening` | object | see below |

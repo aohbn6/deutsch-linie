@@ -3,6 +3,7 @@
  */
 import { LEVELS, STEPS } from '../config.js';
 import { getNeighbours, getSession, getSessionsByLevel } from '../../data/index.js';
+import { followUpsOf, prerequisitesOf } from '../../data/curriculum.js';
 import { registerActions } from '../core/actions.js';
 import { installHooks, sessionContext, setMode } from '../core/session-context.js';
 import { isStepCompleted, setLastSession } from '../services/progress.js';
@@ -36,9 +37,34 @@ function renderStepNav() {
       <button data-action="open-step" data-step="${step.id}"
               class="${step.id === stepId ? 'is-active' : ''} ${done ? 'is-done' : ''}"
               aria-current="${step.id === stepId ? 'step' : 'false'}">
-        <i>${done ? '✓' : index + 1}</i>${step.label}
+        <i>${done ? '✓' : index + 1}</i>
+        <span>${step.label}<small>${step.phase}</small></span>
       </button>`;
   });
+}
+
+function sessionLink(id) {
+  const target = getSession(id);
+  return `<a href="#${target.id}">${LEVELS[target.level].name} · ${target.number} ${escapeHtml(target.grammarTopic)}</a>`;
+}
+
+/** Learning objectives, CEFR placement and where the session sits in the progression. */
+function renderObjectives(session) {
+  const receptive = session.grammarFocus === 'receptive';
+  const prerequisites = prerequisitesOf(session.id);
+  const followUps = followUpsOf(session.id);
+  return `
+    <details class="objectives" open>
+      <summary>Lernziele</summary>
+      <ul>${list(session.objectives, (objective) => `<li>${escapeHtml(objective)}</li>`)}</ul>
+      <dl class="objectives-meta">
+        <div><dt>Niveau</dt><dd>${escapeHtml(session.cefr)}${receptive ? ' · rezeptiv (erkennen und verstehen)' : ''}</dd></div>
+        <div><dt>Themenbereich</dt><dd>${escapeHtml(session.domain)}</dd></div>
+        <div><dt>Prüfungsbezug</dt><dd>${escapeHtml(session.examFocus)}</dd></div>
+        ${prerequisites.length ? `<div><dt>Baut auf</dt><dd>${list(prerequisites, sessionLink)}</dd></div>` : ''}
+        ${followUps.length ? `<div><dt>Geht weiter in</dt><dd>${list(followUps, sessionLink)}</dd></div>` : ''}
+      </dl>
+    </details>`;
 }
 
 function renderPanelFooter(session) {
@@ -101,6 +127,8 @@ export function renderSession(sessionId, stepId) {
               <span class="tag tag-level">${level.name} · ${session.number}/${getSessionsByLevel(session.level).length}</span>
               <span class="tag">${escapeHtml(session.theme)}</span>
               <span class="tag">Grammatik: ${escapeHtml(session.grammarTopic)}</span>
+              <span class="tag">${escapeHtml(session.cefr)}${session.grammarFocus === 'receptive' ? ' · rezeptiv' : ''}</span>
+              ${session.checkpoint ? '<span class="tag tag-checkpoint">Modulabschluss</span>' : ''}
             </div>
           </div>
           <div class="row">
@@ -108,6 +136,7 @@ export function renderSession(sessionId, stepId) {
             ${neighbourLink(next, `${next?.number} ›`)}
           </div>
         </div>
+        ${renderObjectives(session)}
         <nav class="step-nav" id="step-nav" aria-label="Teile der Station"></nav>
         <div class="panel" id="step-panel"></div>
       </div>

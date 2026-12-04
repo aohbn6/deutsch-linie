@@ -4,15 +4,19 @@ An interactive German course website: **48 sessions** in four levels (A2.1, A2.2
 
 Each session has seven parts:
 
-1. **Wortschatz** – 12 words with gender colours, audio and example sentences; flashcards
-2. **Grammatik** – explanation, table, examples, typing drill
-3. **Hören** – text read aloud (normal / slow), comprehension questions, dictation
-4. **Schreiben** – writing task with live checklist, useful phrases and a model text
-5. **Dialog** – listen and read, fill the gaps, role-play
+1. **Wortschatz** (Vorentlastung) – 12 words with gender colours, audio and example sentences; flashcards
+2. **Hören** (Input) – text read aloud (normal / slow), comprehension questions, dictation
+3. **Grammatik** (Formfokus) – explanation, table, examples, typing drill
+4. **Dialog** (gelenkte Übung) – listen and read, fill the gaps, role-play
+5. **Schreiben** (freie Produktion) – writing task with live checklist, useful phrases and a model text
 6. **Quiz ×3** – vocabulary (generated), grammar, mixed
 7. **Spiele** – Memory, der/die/das, word scramble, sentence builder, hear & type
 
-Plus a searchable **vocabulary trainer** (576 words) and a **grammar index**.
+Plus a searchable **vocabulary trainer** (576 words), a **grammar index** and a **curriculum page** (`#lehrplan`).
+
+## Curriculum
+
+The course is aligned with the CEFR (GER) and the Goethe/ÖSD A2 and B1 exams. Every session has three can-do objectives, a CEFR placement of its grammar, a topic area and an exam link, and follows the same input-before-output cycle. Grammar areas form spiral strands across the four levels. The full syllabus is in **[docs/CURRICULUM.md](docs/CURRICULUM.md)**, generated from the course data.
 
 No framework and no runtime dependencies: plain HTML, CSS and JavaScript modules. Audio uses the browser's built-in German voice (Web Speech API). Progress is stored in the browser's `localStorage`.
 
@@ -34,7 +38,8 @@ npm run build        # → dist/deutsch-linie.html (one self-contained file)
 | Command | What it does |
 |---|---|
 | `npm start` | Serves the site locally |
-| `npm run validate` | Checks all 48 sessions against the content rules in [docs/CONTENT.md](docs/CONTENT.md) |
+| `npm run validate` | Checks all 48 sessions against the content and curriculum rules in [docs/CONTENT.md](docs/CONTENT.md) |
+| `npm run docs` | Regenerates [docs/CURRICULUM.md](docs/CURRICULUM.md) from the data |
 | `npm test` | Validation + end-to-end tests in headless Chromium (run `npx playwright install chromium` once) |
 | `npm run build` | Bundles everything into `dist/deutsch-linie.html` |
 | `npm run check` | Tests and build — the same as CI |
@@ -58,17 +63,20 @@ npm run build        # → dist/deutsch-linie.html (one self-contained file)
 │   │   ├── progress.js         Progress and drafts in localStorage
 │   │   └── speech.js           Text-to-speech
 │   ├── utils/                  dom.js, german.js (answer checking, articles), random.js
-│   ├── views/                  home, level, session, vocabulary-bank, grammar-index
+│   ├── views/                  home, level, session, vocabulary-bank, grammar-index, curriculum
 │   └── components/
 │       ├── shared.js           Speaker button, umlaut keyboard
 │       ├── flashcards.js       Flashcard deck
 │       └── steps/              One module per session step
 ├── data/
 │   ├── index.js                Loads all levels, lookup helpers
+│   ├── curriculum.js           Grammar strands → prerequisites and follow-ups
 │   └── levels/                 a21.js, a22.js, b11.js, b12.js — the course content
-├── scripts/                    serve.js, validate-content.js, build.js
+├── scripts/                    serve.js, validate-content.js, build.js, build-curriculum-doc.js
 ├── tests/e2e.test.js           Clicks through every session in Chromium
-└── docs/CONTENT.md             Content schema and authoring rules
+└── docs/
+    ├── CURRICULUM.md           Syllabus: objectives, CEFR placement, strands (generated)
+    └── CONTENT.md              Content schema and authoring rules
 ```
 
 ### How it fits together

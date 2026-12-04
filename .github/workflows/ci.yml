@@ -22,6 +22,9 @@ jobs:
       - name: Install Chromium for end-to-end tests
         run: npx playwright install --with-deps chromium
 
+      - name: Check that docs/CURRICULUM.md is up to date
+        run: npm run docs && git diff --exit-code docs/CURRICULUM.md
+
       - name: Validate content and run tests
         run: npm test
 

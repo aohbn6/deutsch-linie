@@ -10,6 +10,16 @@ export default [
     "title": "Lernen fürs Leben",
     "theme": "Schule, Ausbildung & Kurse",
     "grammarTopic": "Verben mit Präpositionen · worauf? – darauf",
+    "cefr": "A2",
+    "grammarFocus": "productive",
+    "domain": "Schule und Ausbildung",
+    "examFocus": "Goethe A2 · Schreiben Teil 2 (E-Mail)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann über Ausbildung, Kurse und Prüfungen sprechen.",
+      "Ich kann Verben mit festen Präpositionen und wo(r)-/da(r)-Wörter benutzen.",
+      "Ich kann mich schriftlich nach einem Kurs erkundigen."
+    ],
     "vocabulary": [
       {
         "word": "die Ausbildung",
@@ -433,6 +443,16 @@ export default [
     "title": "Familie heute",
     "theme": "Beziehungen & Familienformen",
     "grammarTopic": "Der Genitiv",
+    "cefr": "A2/B1",
+    "grammarFocus": "productive",
+    "domain": "Familie und Beziehungen",
+    "examFocus": "Goethe A2 · Sprechen Teil 2 (über sich erzählen)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann meine Familie und Verwandtschaftsbeziehungen beschreiben.",
+      "Ich kann Besitz und Zugehörigkeit mit dem Genitiv ausdrücken.",
+      "Ich kann einen kurzen Blogbeitrag über meine Familie schreiben."
+    ],
     "vocabulary": [
       {
         "word": "die Beziehung",
@@ -844,6 +864,16 @@ export default [
     "title": "Auf dem Amt",
     "theme": "Behörden & Formulare",
     "grammarTopic": "Indirekte Fragen mit ob und W-Wörtern",
+    "cefr": "A2",
+    "grammarFocus": "productive",
+    "domain": "Ämter und Behörden",
+    "examFocus": "Goethe A2 · Schreiben Teil 2 (E-Mail)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann auf dem Amt höflich um Informationen bitten.",
+      "Ich kann indirekte Fragen mit ob und W-Wörtern bilden.",
+      "Ich kann eine E-Mail mit Fragen an eine Behörde schreiben."
+    ],
     "vocabulary": [
       {
         "word": "das Amt",
@@ -1252,6 +1282,16 @@ export default [
     "title": "Wohnung gesucht",
     "theme": "Wohnungssuche & Mietvertrag",
     "grammarTopic": "Relativsätze im Nominativ und Akkusativ",
+    "cefr": "A2",
+    "grammarFocus": "productive",
+    "domain": "Wohnen",
+    "examFocus": "Goethe A2 · Schreiben Teil 2 (E-Mail)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann Wohnungsanzeigen verstehen und auf eine Anzeige antworten.",
+      "Ich kann Personen und Dinge mit Relativsätzen im Nominativ und Akkusativ genauer beschreiben.",
+      "Ich kann bei einer Besichtigung gezielt nachfragen."
+    ],
     "vocabulary": [
       {
         "word": "die Miete",
@@ -1656,6 +1696,16 @@ export default [
     "title": "Die Bewerbung",
     "theme": "Jobsuche & Vorstellungsgespräch",
     "grammarTopic": "Relativsätze im Dativ und mit Präposition",
+    "cefr": "A2/B1",
+    "grammarFocus": "productive",
+    "domain": "Arbeit und Beruf",
+    "examFocus": "Goethe B1 · Schreiben Teil 3 (formelle Nachricht)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann ein kurzes Bewerbungsanschreiben verfassen.",
+      "Ich kann Relativsätze im Dativ und mit Präposition bilden.",
+      "Ich kann in einem Vorstellungsgespräch über Stärken und Erfahrung sprechen."
+    ],
     "vocabulary": [
       {
         "word": "die Bewerbung",
@@ -2068,6 +2118,16 @@ export default [
     "title": "Gesund leben",
     "theme": "Ernährung, Sport & Stress",
     "grammarTopic": "Konjunktiv II: Ratschläge und Wünsche",
+    "cefr": "A2",
+    "grammarFocus": "productive",
+    "domain": "Gesundheit",
+    "examFocus": "Goethe A2 · Schreiben Teil 2 (E-Mail)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann Ratschläge geben und Wünsche äußern.",
+      "Ich kann würde, hätte, wäre, könnte und sollte im Konjunktiv II benutzen.",
+      "Ich kann einer Freundin schriftlich Tipps gegen Stress geben."
+    ],
     "vocabulary": [
       {
         "word": "die Ernährung",
@@ -2509,6 +2569,16 @@ export default [
     "title": "Grüner leben",
     "theme": "Umwelt & Nachhaltigkeit",
     "grammarTopic": "Infinitiv mit zu",
+    "cefr": "A2/B1",
+    "grammarFocus": "productive",
+    "domain": "Natur und Umwelt",
+    "examFocus": "Goethe B1 · Schreiben Teil 2 (Meinung im Forum)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann über Umweltschutz im Alltag sprechen.",
+      "Ich kann den Infinitiv mit zu nach Verben und Ausdrücken benutzen.",
+      "Ich kann Tipps für einen nachhaltigen Alltag schriftlich formulieren."
+    ],
     "vocabulary": [
       {
         "word": "die Umwelt",
@@ -2916,6 +2986,16 @@ export default [
     "title": "Kultur erleben",
     "theme": "Museen, Theater & Kunst",
     "grammarTopic": "Passiv Präsens",
+    "cefr": "A2/B1",
+    "grammarFocus": "productive",
+    "domain": "Kultur",
+    "examFocus": "Goethe B1 · Hören Teil 2 (Vortrag / Führung)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann Informationen bei einer Museumsführung verstehen.",
+      "Ich kann Vorgänge und Regeln mit dem Passiv im Präsens beschreiben.",
+      "Ich kann beschreiben, wie ein typisches Gericht zubereitet wird."
+    ],
     "vocabulary": [
       {
         "word": "die Ausstellung",
@@ -3334,6 +3414,16 @@ export default [
     "title": "Rund ums Geld",
     "theme": "Bank, Konto & Finanzen",
     "grammarTopic": "Finalsätze: um … zu und damit",
+    "cefr": "A2/B1",
+    "grammarFocus": "productive",
+    "domain": "Geld und Bank",
+    "examFocus": "Goethe A2 · Sprechen Teil 3 (etwas gemeinsam planen)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann am Bankschalter ein Anliegen erklären.",
+      "Ich kann Ziele und Zwecke mit um … zu und damit ausdrücken.",
+      "Ich kann einer Person Tipps zu Konto und Finanzen geben."
+    ],
     "vocabulary": [
       {
         "word": "das Konto",
@@ -3738,6 +3828,16 @@ export default [
     "title": "Technik im Alltag",
     "theme": "Geräte, Erfindungen & Reparaturen",
     "grammarTopic": "n-Deklination",
+    "cefr": "B1",
+    "grammarFocus": "productive",
+    "domain": "Technik",
+    "examFocus": "Goethe B1 · Schreiben Teil 3 (formelle Nachricht)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann ein technisches Problem beschreiben und reklamieren.",
+      "Ich kann Nomen der n-Deklination richtig verwenden.",
+      "Ich kann am Telefon mit einer Hotline sprechen."
+    ],
     "vocabulary": [
       {
         "word": "das Gerät",
@@ -4147,6 +4247,16 @@ export default [
     "title": "Reiseerinnerungen",
     "theme": "Erlebnisse & Zeitangaben",
     "grammarTopic": "Temporale Nebensätze: als, wenn, bevor, während",
+    "cefr": "A2/B1",
+    "grammarFocus": "productive",
+    "domain": "Reisen und Verkehr",
+    "examFocus": "Goethe A2 · Sprechen Teil 2 (über sich erzählen)",
+    "checkpoint": false,
+    "objectives": [
+      "Ich kann von einer Reise oder einem Erlebnis zusammenhängend erzählen.",
+      "Ich kann zeitliche Beziehungen mit als, wenn, bevor und während ausdrücken.",
+      "Ich kann den Unterschied zwischen als und wenn erklären und anwenden."
+    ],
     "vocabulary": [
       {
         "word": "das Erlebnis",
@@ -4557,6 +4667,16 @@ export default [
     "title": "Feste & Traditionen",
     "theme": "Feiertage in Deutschland und anderswo",
     "grammarTopic": "Konnektoren: denn, trotzdem, sonst, deshalb",
+    "cefr": "A2",
+    "grammarFocus": "productive",
+    "domain": "Feste und Traditionen",
+    "examFocus": "Goethe A2 · Sprechen Teil 3 (etwas gemeinsam planen)",
+    "checkpoint": true,
+    "objectives": [
+      "Ich kann ein Fest aus meinem Land beschreiben und mit Deutschland vergleichen.",
+      "Ich kann Sätze mit denn, deshalb, trotzdem und sonst verbinden.",
+      "Ich kann eine Einladung aushandeln und gemeinsam etwas planen."
+    ],
     "vocabulary": [
       {
         "word": "der Feiertag",
