@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "deutsch-linie",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  // The site files are copied to dist/site by `npm run build:site`.
+  "assets": {
+    "directory": "./dist/site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Created automatically on the first deploy if it does not exist yet.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "deutsch-linie"
+    }
+  ]
+}

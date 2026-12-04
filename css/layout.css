@@ -839,3 +839,19 @@
 .sync-status[data-status='saving']::before,
 .sync-status[data-status='connecting']::before { background: var(--color-gold); }
 .sync-status[data-status='offline']::before { background: var(--color-wrong); }
+
+.sync-status { text-decoration: none; }
+.sync-status[data-status='needs-key'] { color: var(--color-gold); }
+.sync-status[data-status='needs-key']::before { background: var(--color-gold); }
+
+.sync-steps { padding-left: 20px; }
+.sync-steps li { margin-bottom: 12px; }
+.sync-steps input { width: min(340px, 100%); font-family: monospace; letter-spacing: 0.04em; }
+
+.sync-key {
+  padding: 8px 12px;
+  border-radius: var(--radius-small);
+  background: #fff;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}

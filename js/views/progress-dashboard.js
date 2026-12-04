@@ -14,7 +14,9 @@ import {
 } from '../services/progress.js';
 import { createDeck, clearDeck, renderDeck } from '../components/flashcards.js';
 import { $, escapeHtml, list, showToast } from '../utils/dom.js';
-import { getSyncStatus } from '../services/cloud-sync.js';
+import {
+  forgetSyncKey, generateSyncKey, getSyncKey, getSyncStatus, getSyncTransport, isSyncServerAvailable, useSyncKey,
+} from '../services/cloud-sync.js';
 
 const MAX_REVIEW_CARDS = 25;
 
@@ -147,13 +149,68 @@ function renderWeakSpots() {
     </ul>`;
 }
 
+/** The sync key stays visible once the learner chose to see it (until they leave the page). */
+let keyRevealed = false;
+
+function syncPanelContent() {
+  const transport = getSyncTransport();
+
+  if (transport === 'claude') {
+    return `<p>Your progress syncs automatically through your Claude account on every browser where you are signed in.</p>`;
+  }
+
+  if (transport === 'server') {
+    return `
+      <p>This device is connected. Enter the same sync key on your other browsers and devices.</p>
+      <div class="row">
+        <code class="sync-key" id="sync-key-display">${keyRevealed ? escapeHtml(getSyncKey() ?? '') : '••••••-••••••-••••••-••••••'}</code>
+        <button class="button button-outline button-small" data-action="sync-key-show">Schlüssel anzeigen und kopieren</button>
+        <button class="button button-outline button-small" data-action="sync-disconnect">Dieses Gerät trennen</button>
+      </div>
+      <p class="hint">The key is like a password for your progress: share it with nobody.</p>`;
+  }
+
+  if (isSyncServerAvailable()) {
+    return `
+      <p>Sync your progress across all your browsers and devices.</p>
+      <ol class="sync-steps">
+        <li><b>First device:</b> create a sync key.
+          <div class="row"><button class="button button-gold button-small" data-action="sync-create">Neuen Sync-Schlüssel erstellen</button></div>
+        </li>
+        <li><b>Other devices:</b> enter the same key.
+          <div class="row">
+            <input type="text" id="sync-key-input" placeholder="XXXXXX-XXXXXX-XXXXXX-XXXXXX" autocomplete="off"
+                   autocapitalize="characters" spellcheck="false" aria-label="Sync-Schlüssel">
+            <button class="button button-ink button-small" data-action="sync-connect">Verbinden</button>
+          </div>
+        </li>
+      </ol>
+      <p class="hint">Progress already in this browser is kept and merged with the cloud copy.</p>`;
+  }
+
+  return `<p>On this address progress stays in this browser. Use the online version to sync automatically,
+    or move progress with a backup code below.</p>`;
+}
+
+/** Re-renders only the sync panel (status changes arrive at any time). */
+export function renderSyncPanel() {
+  const panel = $('#sync-panel');
+  if (panel) panel.innerHTML = syncPanelContent();
+}
+
+function renderSync() {
+  return `
+    <section class="dashboard-card">
+      <h3>Geräte synchronisieren</h3>
+      <div id="sync-panel">${syncPanelContent()}</div>
+    </section>`;
+}
+
 function renderBackup() {
   return `
     <details class="backup">
-      <summary>Fortschritt sichern oder manuell übertragen</summary>
-      <p class="muted">${getSyncStatus() === 'local'
-        ? 'This browser saves your progress locally. Open the site on claude.ai to sync automatically, or copy this code to another device.'
-        : 'Your progress syncs automatically on every browser where you are signed in to Claude. The code is an extra backup.'}</p>
+      <summary>Backup-Code: Fortschritt sichern oder manuell übertragen</summary>
+      <p class="muted">The code contains your whole progress. Pasting it adds it to the progress in this browser.</p>
       <div class="row">
         <button class="button button-outline button-small" data-action="backup-export">Code anzeigen und kopieren</button>
       </div>
@@ -165,6 +222,7 @@ function renderBackup() {
 }
 
 export function renderProgressDashboard() {
+  keyRevealed = false;
   return `
     <section class="band">
       <div class="container">
@@ -181,12 +239,26 @@ export function renderProgressDashboard() {
           <section class="dashboard-card"><h3>Grammatik-Stränge (gemeisterte Stationen)</h3>${renderStrands()}</section>
         </div>
         <section class="dashboard-card"><h3>Noch nicht bestanden</h3>${renderWeakSpots()}</section>
+        ${renderSync()}
         ${renderBackup()}
       </div>
     </section>`;
 }
 
 /* ---------- actions ---------- */
+
+async function revealSyncKey() {
+  const key = getSyncKey();
+  if (!key) return;
+  keyRevealed = true;
+  renderSyncPanel();
+  try {
+    await navigator.clipboard.writeText(key);
+    showToast('Sync-Schlüssel kopiert ✓');
+  } catch {
+    // Clipboard not allowed: the key is visible to copy by hand.
+  }
+}
 
 function renderReviewArea() {
   const area = $('#review-area');
@@ -207,6 +279,28 @@ registerActions({
       },
     });
     renderReviewArea();
+  },
+
+  async 'sync-create'() {
+    await useSyncKey(generateSyncKey());
+    showToast('Sync aktiviert ✓ Notiere den Schlüssel für deine anderen Geräte.');
+    renderSyncPanel();
+    revealSyncKey();
+  },
+
+  async 'sync-connect'() {
+    const ok = await useSyncKey($('#sync-key-input').value);
+    showToast(ok ? 'Verbunden ✓ Dein Fortschritt wird zusammengeführt.' : 'Ungültiger Schlüssel. Format: XXXXXX-XXXXXX-XXXXXX-XXXXXX');
+    renderSyncPanel();
+  },
+
+  'sync-key-show': revealSyncKey,
+
+  async 'sync-disconnect'() {
+    keyRevealed = false;
+    await forgetSyncKey();
+    showToast('Dieses Gerät ist getrennt. Dein Fortschritt bleibt hier und in der Cloud.');
+    renderSyncPanel();
   },
 
   async 'backup-export'() {

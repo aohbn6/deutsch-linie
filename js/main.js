@@ -16,7 +16,7 @@ import { mountSession, renderSession } from './views/session.js';
 import { mountVocabularyBank, renderVocabularyBank } from './views/vocabulary-bank.js';
 import { renderGrammarIndex } from './views/grammar-index.js';
 import { renderCurriculum } from './views/curriculum.js';
-import { renderProgressDashboard } from './views/progress-dashboard.js';
+import { renderProgressDashboard, renderSyncPanel } from './views/progress-dashboard.js';
 
 const RESET_CONFIRM_TIMEOUT = 4000;
 
@@ -74,6 +74,7 @@ function renderRoute({ keepScroll = false } = {}) {
 
 const SYNC_LABELS = {
   local: 'Fortschritt: nur dieser Browser',
+  'needs-key': 'Fortschritt: nur dieser Browser – Sync einrichten ›',
   connecting: 'Fortschritt: verbinde …',
   synced: 'Fortschritt: auf allen Geräten synchronisiert',
   saving: 'Fortschritt: wird gespeichert …',
@@ -84,6 +85,7 @@ function renderSyncStatus(status = getSyncStatus()) {
   const element = $('#sync-status');
   element.dataset.status = status;
   element.textContent = SYNC_LABELS[status];
+  if (location.hash === '#fortschritt') renderSyncPanel();
 }
 
 /** Progress from another device arrived: refresh what is on screen without losing input. */

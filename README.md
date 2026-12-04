@@ -23,7 +23,10 @@ The course is aligned with the CEFR (GER) and the Goethe/ÖSD A2 and B1 exams. E
 - **Mastery, not clicks.** A step is ticked only when its best result reaches the mastery score: Wortschatz 70 %, Hören 75 %, Grammatik 65 %, Dialog 60 %, Schreiben 80 % of the checklist (and the minimum word count), each of the three quizzes 60 %, Spiele finished. Scores below the target are shown in the step bar.
 - **Mein Fortschritt** (`#fortschritt`): overall and per-level progress, the recommended next session, study days and streak, mastery per grammar strand and the steps not yet passed.
 - **Wiederholung:** words you did not know (flashcards, vocabulary quiz, article and dictation games) go into a five-box spaced-repetition queue (review after 0, 1, 3, 7, 14 days).
-- **Sync across browsers:** when the site runs as a Claude artifact (claude.ai), progress is stored in a private per-user document and merged live across every browser and device where you are signed in. Merging never loses mastered steps or best scores; a reset applies everywhere. Elsewhere (local server, GitHub Pages, offline file) progress stays in the browser, and a backup code moves it manually. The footer shows the current sync status.
+- **Sync across browsers:** two ways, both with the same merge rules (mastered steps and best scores are never lost; a reset applies everywhere):
+  - **Cloudflare** (main deployment): a Worker serves the site and a sync API backed by D1. You create a sync key on your first device and enter it on the others. See **[docs/DEPLOY.md](docs/DEPLOY.md)**.
+  - **Claude artifact:** on claude.ai progress syncs through your Claude account, no setup.
+  - On static hosting (GitHub Pages, offline file) progress stays in the browser; a backup code moves it manually. The footer shows the current sync status.
 
 No framework and no runtime dependencies: plain HTML, CSS and JavaScript modules. Audio uses the browser's built-in German voice (Web Speech API). Progress is stored in the browser's `localStorage`.
 
@@ -49,6 +52,8 @@ npm run build        # → dist/deutsch-linie.html (one self-contained file)
 | `npm run docs` | Regenerates [docs/CURRICULUM.md](docs/CURRICULUM.md) from the data |
 | `npm test` | Validation + end-to-end tests in headless Chromium (run `npx playwright install chromium` once) |
 | `npm run build` | Bundles everything into `dist/deutsch-linie.html` |
+| `npm run deploy` | Builds `dist/site` and deploys the Worker to Cloudflare (CI does this on every push to `main`) |
+| `npm run dev:cloudflare` | Runs the real Worker locally (workerd + local D1) |
 | `npm run check` | Tests and build — the same as CI |
 
 ## Project structure
@@ -69,7 +74,7 @@ npm run build        # → dist/deutsch-linie.html (one self-contained file)
 │   ├── services/
 │   │   ├── progress.js         Scores, mastery, study days, review queue, backup (localStorage)
 │   │   ├── progress-merge.js   Pure merge of two progress copies (tested in Node)
-│   │   ├── cloud-sync.js       Cross-browser sync via the Claude artifact store
+│   │   ├── cloud-sync.js       Cross-browser sync: Claude artifact store or own server (sync key)
 │   │   └── speech.js           Text-to-speech
 │   ├── utils/                  dom.js, german.js (answer checking, articles), random.js
 │   ├── views/                  home, level, session, vocabulary-bank, grammar-index, curriculum, progress-dashboard
@@ -81,13 +86,18 @@ npm run build        # → dist/deutsch-linie.html (one self-contained file)
 │   ├── index.js                Loads all levels, lookup helpers
 │   ├── curriculum.js           Grammar strands → prerequisites and follow-ups
 │   └── levels/                 a21.js, a22.js, b11.js, b12.js — the course content
-├── scripts/                    serve.js, validate-content.js, build.js, build-curriculum-doc.js
+├── worker/                     Cloudflare Worker: index.js, api.js (sync API), d1-store.js
+├── wrangler.jsonc              Worker config: static assets + D1 binding
+├── scripts/                    serve.js (dev server + API), validate-content.js, build.js, build-site.js, build-curriculum-doc.js
 ├── tests/
 │   ├── e2e.test.js             Clicks through every session in Chromium
-│   ├── sync.test.js            Two browsers sharing one (fake) cloud store
+│   ├── sync.test.js            Two browsers sharing one (fake) Claude store
+│   ├── sync-server.test.js     Two browsers syncing through the server with a sync key
+│   ├── worker-api.test.js      Sync API: auth, merge, limits
 │   └── progress-merge.test.js  Merge rules
 └── docs/
     ├── CURRICULUM.md           Syllabus: objectives, CEFR placement, strands (generated)
+    ├── DEPLOY.md               Cloudflare setup and sync
     └── CONTENT.md              Content schema and authoring rules
 ```
 
@@ -102,6 +112,7 @@ npm run build        # → dist/deutsch-linie.html (one self-contained file)
 
 Change the files in `data/levels/`, then run `npm run validate`. The schema and rules are in [docs/CONTENT.md](docs/CONTENT.md).
 
-## Deploying to GitHub Pages
+## Deploying
 
-Settings → Pages → *Deploy from a branch* → `main` / root. The site runs directly from the source files.
+- **Cloudflare (recommended, with sync):** see [docs/DEPLOY.md](docs/DEPLOY.md). After the one-time setup every push to `main` deploys automatically.
+- **GitHub Pages (no sync):** Settings → Pages → *Deploy from a branch* → `main` / root.
