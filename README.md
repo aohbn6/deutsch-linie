@@ -23,7 +23,7 @@ The course is aligned with the CEFR (GER) and the Goethe/ÖSD A2 and B1 exams. E
 - **Mastery, not clicks.** A step is ticked only when its best result reaches the mastery score: Wortschatz 70 %, Hören 75 %, Grammatik 65 %, Dialog 60 %, Schreiben 80 % of the checklist (and the minimum word count), each of the three quizzes 60 %, Spiele finished. Scores below the target are shown in the step bar.
 - **Mein Fortschritt** (`#fortschritt`): overall and per-level progress, the recommended next session, study days and streak, mastery per grammar strand and the steps not yet passed.
 - **Wiederholung:** words you did not know (flashcards, vocabulary quiz, article and dictation games) go into a five-box spaced-repetition queue (review after 0, 1, 3, 7, 14 days).
-- **Backup:** progress is stored in the browser; a backup code moves it to another device.
+- **Sync across browsers:** when the site runs as a Claude artifact (claude.ai), progress is stored in a private per-user document and merged live across every browser and device where you are signed in. Merging never loses mastered steps or best scores; a reset applies everywhere. Elsewhere (local server, GitHub Pages, offline file) progress stays in the browser, and a backup code moves it manually. The footer shows the current sync status.
 
 No framework and no runtime dependencies: plain HTML, CSS and JavaScript modules. Audio uses the browser's built-in German voice (Web Speech API). Progress is stored in the browser's `localStorage`.
 
@@ -68,6 +68,8 @@ npm run build        # → dist/deutsch-linie.html (one self-contained file)
 │   │   └── session-context.js  State of the open session + repaint hooks
 │   ├── services/
 │   │   ├── progress.js         Scores, mastery, study days, review queue, backup (localStorage)
+│   │   ├── progress-merge.js   Pure merge of two progress copies (tested in Node)
+│   │   ├── cloud-sync.js       Cross-browser sync via the Claude artifact store
 │   │   └── speech.js           Text-to-speech
 │   ├── utils/                  dom.js, german.js (answer checking, articles), random.js
 │   ├── views/                  home, level, session, vocabulary-bank, grammar-index, curriculum, progress-dashboard
@@ -80,7 +82,10 @@ npm run build        # → dist/deutsch-linie.html (one self-contained file)
 │   ├── curriculum.js           Grammar strands → prerequisites and follow-ups
 │   └── levels/                 a21.js, a22.js, b11.js, b12.js — the course content
 ├── scripts/                    serve.js, validate-content.js, build.js, build-curriculum-doc.js
-├── tests/e2e.test.js           Clicks through every session in Chromium
+├── tests/
+│   ├── e2e.test.js             Clicks through every session in Chromium
+│   ├── sync.test.js            Two browsers sharing one (fake) cloud store
+│   └── progress-merge.test.js  Merge rules
 └── docs/
     ├── CURRICULUM.md           Syllabus: objectives, CEFR placement, strands (generated)
     └── CONTENT.md              Content schema and authoring rules

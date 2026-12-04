@@ -823,3 +823,19 @@
 
 .backup summary { font-weight: 700; cursor: pointer; }
 .backup textarea { min-height: 80px; margin-top: 10px; font-family: monospace; font-size: 13px; }
+
+.sync-status::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  vertical-align: 1px;
+}
+
+.sync-status[data-status='synced']::before { background: var(--color-das); }
+.sync-status[data-status='saving']::before,
+.sync-status[data-status='connecting']::before { background: var(--color-gold); }
+.sync-status[data-status='offline']::before { background: var(--color-wrong); }

@@ -26,6 +26,10 @@ export function renderPanel() {
   hooks.renderPanel();
 }
 
+export function refreshStepNav() {
+  hooks.renderStepNav();
+}
+
 export function setMode(mode) {
   sessionContext.mode = mode;
   hooks.renderPanel();

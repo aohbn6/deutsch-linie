@@ -11,23 +11,21 @@
  *       quizScores: { [quizId]: percent }    // best result per quiz
  *     }
  *   },
- *   drafts:        { [sessionId]: string },
- *   review:        { [word]: { sessionId, box: 1–5, due: 'YYYY-MM-DD' } },
+ *   drafts:        { [sessionId]: { text, at } },
+ *   review:        { [word]: { sessionId, box: 1–5, due: 'YYYY-MM-DD', at } },
  *   activeDays:    ['YYYY-MM-DD', …],
  *   lastSessionId: string | null,
- *   slowSpeech:    boolean
+ *   slowSpeech:    boolean,          // device setting, not synced
+ *   updatedAt:     ms timestamp of the last change,
+ *   resetAt:       ms timestamp of the last reset
  * }
+ * `at` timestamps let two copies be merged (see progress-merge.js).
  */
 import { MASTERY, QUIZZES, REVIEW_INTERVALS, STEPS, STORAGE_KEY, LEGACY_STORAGE_KEY } from '../config.js';
+import { emptyProgress, mergeProgress, normalizeProgress } from './progress-merge.js';
 
-const emptyState = () => ({
-  sessions: {},
-  drafts: {},
-  review: {},
-  activeDays: [],
-  lastSessionId: null,
-  slowSpeech: false,
-});
+const emptyState = emptyProgress;
+const saveListeners = new Set();
 
 let state = load();
 
@@ -62,15 +60,7 @@ function migrateLegacy(legacy) {
   return migrated;
 }
 
-function normalize(raw) {
-  const result = { ...emptyState(), ...raw };
-  for (const entry of Object.values(result.sessions)) {
-    entry.completed ??= {};
-    entry.bestScores ??= {};
-    entry.quizScores ??= {};
-  }
-  return result;
-}
+const normalize = normalizeProgress;
 
 function load() {
   const current = readStorage(STORAGE_KEY);
@@ -79,12 +69,37 @@ function load() {
   return legacy ? migrateLegacy(legacy) : emptyState();
 }
 
-function save() {
+function writeLocal() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
     // Storage may be disabled (private mode, sandbox). Progress then lasts for this visit only.
   }
+}
+
+/** Persists a local change and tells listeners (the cloud sync) about it. */
+function save() {
+  state.updatedAt = Date.now();
+  writeLocal();
+  for (const listener of saveListeners) listener();
+}
+
+/* ---------- sync support ---------- */
+
+/** Called after every local change. Returns an unsubscribe function. */
+export function onProgressSaved(listener) {
+  saveListeners.add(listener);
+  return () => saveListeners.delete(listener);
+}
+
+export function getProgressSnapshot() {
+  return normalize(state);
+}
+
+/** Replaces the state with an already merged copy (from the sync service). */
+export function applySyncedProgress(merged) {
+  state = normalize({ ...merged, slowSpeech: state.slowSpeech });
+  writeLocal();
 }
 
 /* ---------- dates ---------- */
@@ -190,15 +205,17 @@ export function allQuizScores() {
 /* ---------- drafts and settings ---------- */
 
 export function getDraft(sessionId) {
-  return state.drafts[sessionId] ?? '';
+  return state.drafts[sessionId]?.text ?? '';
 }
 
 export function saveDraft(sessionId, text) {
-  state.drafts[sessionId] = text;
+  if (getDraft(sessionId) === text) return;
+  state.drafts[sessionId] = { text, at: Date.now() };
   save();
 }
 
 export function setLastSession(sessionId) {
+  if (state.lastSessionId === sessionId) return;
   state.lastSessionId = sessionId;
   save();
 }
@@ -209,7 +226,7 @@ export const isSlowSpeech = () => state.slowSpeech;
 
 export function setSlowSpeech(enabled) {
   state.slowSpeech = enabled;
-  save();
+  writeLocal(); // device setting: not synced
 }
 
 /* ---------- study days ---------- */
@@ -247,7 +264,7 @@ const LAST_BOX = REVIEW_INTERVALS.length;
 
 /** Adds a word that was not known, or sends it back to box 1. */
 export function addToReview(sessionId, word) {
-  state.review[word] = { sessionId, box: 1, due: localDate() };
+  state.review[word] = { sessionId, box: 1, due: localDate(), at: Date.now() };
   save();
 }
 
@@ -256,13 +273,15 @@ export function recordReview(word, known) {
   const item = state.review[word];
   if (!item) return;
   recordActivity();
+  const at = Date.now();
   if (!known) {
-    state.review[word] = { ...item, box: 1, due: localDate() };
+    state.review[word] = { ...item, box: 1, due: localDate(), at };
   } else if (item.box >= LAST_BOX) {
-    delete state.review[word]; // mastered
+    // Mastered: kept as box 6 (not due again) so the removal also syncs to other devices.
+    state.review[word] = { ...item, box: LAST_BOX + 1, due: '9999-12-31', at };
   } else {
     const box = item.box + 1;
-    state.review[word] = { ...item, box, due: addDays(localDate(), REVIEW_INTERVALS[box - 1]) };
+    state.review[word] = { ...item, box, due: addDays(localDate(), REVIEW_INTERVALS[box - 1]), at };
   }
   save();
 }
@@ -270,13 +289,15 @@ export function recordReview(word, known) {
 export function dueReviewItems() {
   const today = localDate();
   return Object.entries(state.review)
-    .filter(([, item]) => item.due <= today)
+    .filter(([, item]) => item.box <= LAST_BOX && item.due <= today)
     .map(([word, item]) => ({ word, ...item }));
 }
 
 export function reviewBoxCounts() {
   const counts = Array(LAST_BOX).fill(0);
-  for (const item of Object.values(state.review)) counts[item.box - 1] += 1;
+  for (const item of Object.values(state.review)) {
+    if (item.box <= LAST_BOX) counts[item.box - 1] += 1;
+  }
   return counts;
 }
 
@@ -290,13 +311,16 @@ export function exportProgress() {
   return btoa(binary);
 }
 
-/** @returns {boolean} true if the code was valid and has been loaded */
+/**
+ * Merges progress from a backup code into this browser (nothing is lost).
+ * @returns {boolean} true if the code was valid
+ */
 export function importProgress(code) {
   try {
     const bytes = Uint8Array.from(atob(code.trim()), (char) => char.charCodeAt(0));
     const parsed = JSON.parse(new TextDecoder().decode(bytes));
     if (typeof parsed !== 'object' || typeof parsed.sessions !== 'object') return false;
-    state = normalize(parsed);
+    state = mergeProgress(state, parsed);
     save();
     return true;
   } catch {
@@ -304,7 +328,8 @@ export function importProgress(code) {
   }
 }
 
+/** Deletes all progress, on every synced device. */
 export function resetProgress() {
-  state = { ...emptyState(), slowSpeech: state.slowSpeech };
+  state = { ...emptyState(), slowSpeech: state.slowSpeech, resetAt: Date.now() };
   save();
 }

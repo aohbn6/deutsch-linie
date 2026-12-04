@@ -14,6 +14,7 @@ import {
 } from '../services/progress.js';
 import { createDeck, clearDeck, renderDeck } from '../components/flashcards.js';
 import { $, escapeHtml, list, showToast } from '../utils/dom.js';
+import { getSyncStatus } from '../services/cloud-sync.js';
 
 const MAX_REVIEW_CARDS = 25;
 
@@ -149,8 +150,10 @@ function renderWeakSpots() {
 function renderBackup() {
   return `
     <details class="backup">
-      <summary>Fortschritt sichern oder auf ein anderes Gerät übertragen</summary>
-      <p class="muted">Your progress is saved in this browser only. Copy the code and paste it on your other device.</p>
+      <summary>Fortschritt sichern oder manuell übertragen</summary>
+      <p class="muted">${getSyncStatus() === 'local'
+        ? 'This browser saves your progress locally. Open the site on claude.ai to sync automatically, or copy this code to another device.'
+        : 'Your progress syncs automatically on every browser where you are signed in to Claude. The code is an extra backup.'}</p>
       <div class="row">
         <button class="button button-outline button-small" data-action="backup-export">Code anzeigen und kopieren</button>
       </div>

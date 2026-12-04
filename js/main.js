@@ -4,7 +4,8 @@
 import { LEVELS, LEVEL_ORDER } from './config.js';
 import { attachActionListeners, registerActions } from './core/actions.js';
 import { navigate, parseRoute } from './core/router.js';
-import { sessionContext } from './core/session-context.js';
+import { refreshStepNav, sessionContext } from './core/session-context.js';
+import { getSyncStatus, onRemoteProgress, onSyncStatusChange, startCloudSync } from './services/cloud-sync.js';
 import { isSlowSpeech, resetProgress, setSlowSpeech } from './services/progress.js';
 import { setSlowMode, speak, stopSpeaking } from './services/speech.js';
 import { $, $$, list, showToast } from './utils/dom.js';
@@ -35,7 +36,7 @@ function renderNavigation(route) {
     <a href="#fortschritt" class="${route.name === 'progress' ? 'is-active' : ''}">Fortschritt</a>`;
 }
 
-function renderRoute() {
+function renderRoute({ keepScroll = false } = {}) {
   stopSpeaking();
   const route = parseRoute();
   const app = $('#app');
@@ -68,7 +69,27 @@ function renderRoute() {
 
   if (route.name !== 'session') sessionContext.session = null;
   renderNavigation(route);
-  window.scrollTo(0, 0);
+  if (!keepScroll) window.scrollTo(0, 0);
+}
+
+const SYNC_LABELS = {
+  local: 'Fortschritt: nur dieser Browser',
+  connecting: 'Fortschritt: verbinde …',
+  synced: 'Fortschritt: auf allen Geräten synchronisiert',
+  saving: 'Fortschritt: wird gespeichert …',
+  offline: 'Fortschritt: offline – wird später synchronisiert',
+};
+
+function renderSyncStatus(status = getSyncStatus()) {
+  const element = $('#sync-status');
+  element.dataset.status = status;
+  element.textContent = SYNC_LABELS[status];
+}
+
+/** Progress from another device arrived: refresh what is on screen without losing input. */
+function showRemoteProgress() {
+  if (parseRoute().name === 'session') refreshStepNav();
+  else renderRoute({ keepScroll: true });
 }
 
 function renderSpeedToggle() {
@@ -111,5 +132,10 @@ registerActions({
 setSlowMode(isSlowSpeech());
 renderSpeedToggle();
 attachActionListeners();
-window.addEventListener('hashchange', renderRoute);
+window.addEventListener('hashchange', () => renderRoute());
 renderRoute();
+
+onSyncStatusChange(renderSyncStatus);
+onRemoteProgress(showRemoteProgress);
+renderSyncStatus();
+startCloudSync();
