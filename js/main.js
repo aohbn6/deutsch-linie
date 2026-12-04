@@ -1,0 +1,105 @@
+/**
+ * Entry point: renders the page for the current route and wires global controls.
+ */
+import { LEVELS, LEVEL_ORDER } from './config.js';
+import { attachActionListeners, registerActions } from './core/actions.js';
+import { navigate, parseRoute } from './core/router.js';
+import { sessionContext } from './core/session-context.js';
+import { isSlowSpeech, resetProgress, setSlowSpeech } from './services/progress.js';
+import { setSlowMode, speak, stopSpeaking } from './services/speech.js';
+import { $, $$, list, showToast } from './utils/dom.js';
+
+import { renderHome } from './views/home.js';
+import { renderLevel } from './views/level.js';
+import { mountSession, renderSession } from './views/session.js';
+import { mountVocabularyBank, renderVocabularyBank } from './views/vocabulary-bank.js';
+import { renderGrammarIndex } from './views/grammar-index.js';
+
+const RESET_CONFIRM_TIMEOUT = 4000;
+
+/** Step to open on the next session render (set by the grammar index). */
+let requestedStep = null;
+
+function renderNavigation(route) {
+  const activeLevel = route.levelId ?? route.sessionId?.split('-')[0];
+  const levelLinks = list(LEVEL_ORDER, (id) => `
+    <a href="#${id}" class="${activeLevel === id ? 'is-active' : ''}">
+      <b style="background:${LEVELS[id].color}"></b>${LEVELS[id].name}
+    </a>`);
+  $('#main-nav').innerHTML = `${levelLinks}
+    <a href="#wortschatz" class="${route.name === 'vocabulary-bank' ? 'is-active' : ''}">Wortschatz</a>
+    <a href="#grammatik" class="${route.name === 'grammar-index' ? 'is-active' : ''}">Grammatik</a>`;
+}
+
+function renderRoute() {
+  stopSpeaking();
+  const route = parseRoute();
+  const app = $('#app');
+
+  switch (route.name) {
+    case 'session':
+      app.innerHTML = renderSession(route.sessionId, requestedStep);
+      requestedStep = null;
+      mountSession();
+      break;
+    case 'level':
+      app.innerHTML = renderLevel(route.levelId);
+      break;
+    case 'vocabulary-bank':
+      app.innerHTML = renderVocabularyBank();
+      mountVocabularyBank();
+      break;
+    case 'grammar-index':
+      app.innerHTML = renderGrammarIndex();
+      break;
+    default:
+      app.innerHTML = renderHome();
+  }
+
+  if (route.name !== 'session') sessionContext.session = null;
+  renderNavigation(route);
+  window.scrollTo(0, 0);
+}
+
+function renderSpeedToggle() {
+  for (const button of $$('[data-action="set-speed"]')) {
+    button.classList.toggle('is-active', (button.dataset.speed === 'slow') === isSlowSpeech());
+  }
+}
+
+registerActions({
+  'set-speed'(button) {
+    const slow = button.dataset.speed === 'slow';
+    setSlowSpeech(slow);
+    setSlowMode(slow);
+    renderSpeedToggle();
+    speak(slow ? 'Langsam und deutlich.' : 'Normales Tempo.');
+  },
+
+  'reset-progress'(button) {
+    if (button.dataset.confirming) {
+      resetProgress();
+      showToast('Fortschritt gelöscht');
+      renderRoute();
+      return;
+    }
+    const originalLabel = button.textContent;
+    button.dataset.confirming = 'true';
+    button.textContent = 'Wirklich löschen? Nochmal tippen';
+    setTimeout(() => {
+      delete button.dataset.confirming;
+      button.textContent = originalLabel;
+    }, RESET_CONFIRM_TIMEOUT);
+  },
+
+  'open-grammar'(link) {
+    requestedStep = 'grammar';
+    navigate(link.dataset.session);
+  },
+});
+
+setSlowMode(isSlowSpeech());
+renderSpeedToggle();
+attachActionListeners();
+window.addEventListener('hashchange', renderRoute);
+renderRoute();

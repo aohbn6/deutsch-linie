@@ -1,0 +1,28 @@
+/**
+ * Hash-based routing. Routes:
+ *   #            → home
+ *   #a21         → level overview
+ *   #a21-3       → session 3 of level A2.1
+ *   #wortschatz  → vocabulary trainer
+ *   #grammatik   → grammar index
+ */
+import { LEVELS } from '../config.js';
+import { getSession } from '../../data/index.js';
+
+export function parseRoute(hash = location.hash) {
+  const id = decodeURIComponent(hash.replace(/^#/, ''));
+
+  if (getSession(id)) return { name: 'session', sessionId: id };
+  if (LEVELS[id]) return { name: 'level', levelId: id };
+  if (id === 'wortschatz') return { name: 'vocabulary-bank' };
+  if (id === 'grammatik') return { name: 'grammar-index' };
+  return { name: 'home' };
+}
+
+export function navigate(hash) {
+  if (location.hash.slice(1) === hash) {
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  } else {
+    location.hash = hash;
+  }
+}

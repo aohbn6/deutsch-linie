@@ -1,0 +1,289 @@
+/*
+ * Base styles: design tokens, reset, typography, buttons and shared helpers.
+ *
+ * Design: a Munich U-Bahn network map. Levels are lines, sessions are stations.
+ * Deep ink ground, warm paper cards, gold accent.
+ * Gender colours: der = blue, die = rose, das = green, plural = amber.
+ */
+
+:root {
+  color-scheme: dark;
+
+  --color-ink-900: #0e1420;
+  --color-ink-800: #151d2c;
+  --color-ink-700: #1d2738;
+  --color-ink-600: #283247;
+  --color-ink-text: #1a2030;
+
+  --color-paper: #f6f2e8;
+  --color-paper-dark: #ebe5d6;
+  --color-paper-border: #cfc6b0;
+
+  --color-text: #ece8dd;
+  --color-text-muted: #9ba4b6;
+  --color-text-muted-on-paper: #6b6455;
+
+  --color-gold: #f2c14e;
+  --color-highlight: #fde9a8;
+
+  --color-der: #2f74e0;
+  --color-die: #d9437a;
+  --color-das: #1f9a63;
+  --color-plural: #d99a12;
+
+  --color-correct: #1f9a63;
+  --color-correct-bg: #e3f5ea;
+  --color-wrong: #d2404f;
+  --color-wrong-bg: #fbe5e8;
+
+  --radius-small: 9px;
+  --radius-medium: 12px;
+  --radius-large: 18px;
+
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink-900);
+  color: var(--color-text);
+  font: 16px/1.55 var(--font-body);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.4em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h2 { font-size: clamp(22px, 2.6vw, 30px); }
+h3 { font-size: 19px; margin-top: 1.2em; }
+
+a { color: inherit; }
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Layout helpers ---------- */
+
+.band {
+  padding: clamp(24px, 4vw, 56px) max(5vw, 16px);
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.row-between { justify-content: space-between; }
+.row-center { justify-content: center; }
+.grow { flex: 1; }
+.center { text-align: center; }
+.align-left { text-align: left; }
+
+.no-margin { margin: 0; }
+.no-margin-top { margin-top: 0; }
+.no-padding-top { padding-top: 0; }
+
+/* ---------- Text ---------- */
+
+.lead {
+  max-width: 60ch;
+  font-size: 18px;
+  color: var(--color-text-muted);
+}
+
+.muted { color: var(--color-text-muted); }
+.hint { font-size: 13px; color: var(--color-text-muted-on-paper); }
+.counter { font-size: 14px; font-weight: 600; color: var(--color-text-muted-on-paper); }
+.score { font-size: 46px; font-weight: 900; }
+
+.text-correct { color: var(--color-correct); }
+.text-wrong { color: var(--color-wrong); }
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  background: var(--color-ink-700);
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.button-gold { background: var(--color-gold); color: var(--color-ink-text); }
+.button-ink { background: var(--color-ink-text); color: var(--color-paper); }
+.button-ghost { background: none; border-color: var(--color-ink-600); }
+.button-ghost-light { background: none; border-color: #4a5468; color: var(--color-paper); }
+.button-outline { background: none; border-color: var(--color-paper-border); color: var(--color-ink-text); }
+
+.button-small {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.speak-button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-paper-dark);
+  color: var(--color-ink-text);
+  cursor: pointer;
+}
+
+.speak-button:hover { background: var(--color-gold); }
+
+.speak-button-small {
+  width: 28px;
+  height: 28px;
+  vertical-align: middle;
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--color-paper-dark);
+}
+
+.segmented button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-text-muted-on-paper);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.segmented button.is-active {
+  background: #fff;
+  color: var(--color-ink-text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Form fields (on paper) ---------- */
+
+input[type='text'],
+textarea,
+select {
+  padding: 9px 12px;
+  border: 1.5px solid var(--color-paper-border);
+  border-radius: var(--radius-small);
+  background: #fff;
+  color: var(--color-ink-text);
+  font-size: 16px;
+}
+
+input.is-correct,
+select.is-correct { border-color: var(--color-correct); background: var(--color-correct-bg); }
+
+input.is-wrong,
+select.is-wrong { border-color: var(--color-wrong); background: var(--color-wrong-bg); }
+
+.umlaut-keyboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.umlaut-keyboard button {
+  min-width: 38px;
+  min-height: 36px;
+  border: 1px solid var(--color-paper-border);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--color-ink-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------- Toast ---------- */
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 50;
+  max-width: 90vw;
+  padding: 12px 20px;
+  transform: translateX(-50%);
+  border-radius: var(--radius-medium);
+  background: var(--color-gold);
+  color: var(--color-ink-text);
+  font-weight: 800;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}

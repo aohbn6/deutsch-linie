@@ -1,0 +1,123 @@
+/**
+ * Checks every session in data/levels against the content rules in docs/CONTENT.md.
+ * Exits with code 1 if any rule is broken.
+ *
+ * Usage: npm run validate
+ */
+import { LEVELS } from '../js/config.js';
+import { SESSIONS } from '../data/index.js';
+import { gapsIn, pickDictationSentences, splitSentences } from '../js/utils/german.js';
+
+const RULES = {
+  sessionsPerLevel: 12,
+  minVocabulary: 10,
+  minNouns: 3,
+  minExamples: 4,
+  minExercises: 6,
+  quizLength: 5,
+  minListeningQuestions: 4,
+  minDictationSentences: 2,
+  minDialogueGaps: 5,
+};
+
+const errors = [];
+const fail = (session, message) => errors.push(`${session.id}: ${message}`);
+
+function checkQuestion(session, where, question) {
+  const { prompt, options, answer } = question;
+  if (!prompt || !Array.isArray(options) || options.length < 2) {
+    fail(session, `${where}: question needs a prompt and at least two options`);
+  } else if (!Number.isInteger(answer) || answer < 0 || answer >= options.length) {
+    fail(session, `${where}: answer index ${answer} is out of range for "${prompt}"`);
+  } else if (new Set(options).size !== options.length) {
+    fail(session, `${where}: duplicate options in "${prompt}"`);
+  }
+}
+
+function checkSession(session) {
+  const required = ['id', 'level', 'number', 'title', 'theme', 'grammarTopic', 'vocabulary', 'grammar', 'listening', 'writing', 'dialogue', 'quizzes'];
+  for (const key of required) {
+    if (session[key] === undefined) fail(session, `missing field "${key}"`);
+  }
+  if (!LEVELS[session.level]) fail(session, `unknown level "${session.level}"`);
+  if (session.id !== `${session.level}-${session.number}`) fail(session, 'id must be "<level>-<number>"');
+
+  // Vocabulary
+  const { vocabulary } = session;
+  if (vocabulary.length < RULES.minVocabulary) fail(session, `only ${vocabulary.length} vocabulary entries`);
+  for (const entry of vocabulary) {
+    for (const key of ['word', 'forms', 'english', 'example']) {
+      if (typeof entry[key] !== 'string') fail(session, `vocabulary "${entry.word}" lacks "${key}"`);
+    }
+  }
+  const nouns = vocabulary.filter((entry) => /^(der|die|das) /.test(entry.word) && !/Pl\./.test(entry.forms));
+  if (nouns.length < RULES.minNouns) fail(session, `only ${nouns.length} nouns (article game needs ${RULES.minNouns})`);
+
+  // Grammar
+  const { grammar } = session;
+  if (grammar.examples.length < RULES.minExamples) fail(session, 'too few grammar examples');
+  if (grammar.exercises.length < RULES.minExercises) fail(session, 'too few grammar exercises');
+  for (const exercise of grammar.exercises) {
+    if (!exercise.sentence.includes('___')) fail(session, `exercise without gap: "${exercise.sentence}"`);
+    if (!exercise.answers?.length) fail(session, `exercise without answer: "${exercise.sentence}"`);
+  }
+  for (const row of grammar.table.rows) {
+    if (row.length !== grammar.table.headers.length) fail(session, 'grammar table row has wrong number of cells');
+  }
+
+  // Listening
+  const { listening } = session;
+  if (listening.questions.length < RULES.minListeningQuestions) fail(session, 'too few listening questions');
+  listening.questions.forEach((question) => checkQuestion(session, 'listening', question));
+  if (splitSentences(listening.text).join(' ').length < listening.text.length * 0.95) {
+    fail(session, 'listening text contains text that sentence splitting would drop');
+  }
+  if (pickDictationSentences(listening.text).length < RULES.minDictationSentences) {
+    fail(session, 'listening text has too few medium-length sentences for the dictation');
+  }
+
+  // Writing: every checklist pattern must compile and the model text must satisfy all of them
+  const { writing } = session;
+  if (writing.wordRange.min >= writing.wordRange.max) fail(session, 'writing word range is invalid');
+  for (const item of writing.checklist) {
+    let pattern;
+    try {
+      pattern = new RegExp(item.pattern, 'i');
+    } catch {
+      fail(session, `invalid checklist pattern for "${item.label}"`);
+      continue;
+    }
+    if (!pattern.test(writing.modelText)) fail(session, `model text does not meet checklist item "${item.label}"`);
+  }
+
+  // Dialogue
+  const gapCount = session.dialogue.lines.reduce((sum, line) => sum + gapsIn(line.german).length, 0);
+  if (gapCount < RULES.minDialogueGaps) fail(session, `dialogue has only ${gapCount} gaps`);
+
+  // Quizzes
+  for (const quizId of ['grammar', 'mixed']) {
+    const questions = session.quizzes[quizId];
+    if (questions.length < RULES.quizLength) fail(session, `${quizId} quiz has fewer than ${RULES.quizLength} questions`);
+    questions.forEach((question) => checkQuestion(session, `${quizId} quiz`, question));
+  }
+}
+
+const ids = new Set();
+for (const session of SESSIONS) {
+  if (ids.has(session.id)) fail(session, 'duplicate id');
+  ids.add(session.id);
+  checkSession(session);
+}
+
+for (const levelId of Object.keys(LEVELS)) {
+  const count = SESSIONS.filter((session) => session.level === levelId).length;
+  if (count !== RULES.sessionsPerLevel) errors.push(`${levelId}: expected ${RULES.sessionsPerLevel} sessions, found ${count}`);
+}
+
+const vocabularyCount = SESSIONS.reduce((sum, session) => sum + session.vocabulary.length, 0);
+
+if (errors.length > 0) {
+  console.error(`✗ ${errors.length} content problem(s):\n  ${errors.join('\n  ')}`);
+  process.exit(1);
+}
+console.log(`✓ ${SESSIONS.length} sessions, ${vocabularyCount} words — all content rules pass`);

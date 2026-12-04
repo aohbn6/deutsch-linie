@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium for end-to-end tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Validate content and run tests
+        run: npm test
+
+      - name: Build offline single-file version
+        run: npm run build
+
+      - name: Upload offline build
+        uses: actions/upload-artifact@v4
+        with:
+          name: deutsch-linie-offline
+          path: dist/deutsch-linie.html

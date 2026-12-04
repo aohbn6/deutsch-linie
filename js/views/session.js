@@ -1,0 +1,134 @@
+/**
+ * Session page: header, step navigation and the panel of the active step.
+ */
+import { LEVELS, STEPS } from '../config.js';
+import { getNeighbours, getSession, getSessionsByLevel } from '../../data/index.js';
+import { registerActions } from '../core/actions.js';
+import { installHooks, sessionContext, setMode } from '../core/session-context.js';
+import { isStepCompleted, setLastSession } from '../services/progress.js';
+import { $, escapeHtml, list } from '../utils/dom.js';
+
+import * as vocabularyStep from '../components/steps/vocabulary.js';
+import * as grammarStep from '../components/steps/grammar.js';
+import * as listeningStep from '../components/steps/listening.js';
+import * as writingStep from '../components/steps/writing.js';
+import * as dialogueStep from '../components/steps/dialogue.js';
+import * as quizStep from '../components/steps/quiz.js';
+import * as gamesStep from '../components/steps/games.js';
+
+const STEP_COMPONENTS = {
+  vocabulary: vocabularyStep,
+  grammar: grammarStep,
+  listening: listeningStep,
+  writing: writingStep,
+  dialogue: dialogueStep,
+  quiz: quizStep,
+  games: gamesStep,
+};
+
+function renderStepNav() {
+  const nav = $('#step-nav');
+  if (!nav) return;
+  const { session, stepId } = sessionContext;
+  nav.innerHTML = list(STEPS, (step, index) => {
+    const done = isStepCompleted(session.id, step.id);
+    return `
+      <button data-action="open-step" data-step="${step.id}"
+              class="${step.id === stepId ? 'is-active' : ''} ${done ? 'is-done' : ''}"
+              aria-current="${step.id === stepId ? 'step' : 'false'}">
+        <i>${done ? '✓' : index + 1}</i>${step.label}
+      </button>`;
+  });
+}
+
+function renderPanelFooter(session) {
+  const stepIndex = STEPS.findIndex((step) => step.id === sessionContext.stepId);
+  const nextStep = STEPS[stepIndex + 1];
+  if (nextStep) {
+    return `<button class="button button-ink" data-action="open-step" data-step="${nextStep.id}">Weiter: ${nextStep.label} ›</button>`;
+  }
+  const { next } = getNeighbours(session);
+  return next
+    ? `<a class="button button-ink" href="#${next.id}">Nächste Station: ${escapeHtml(next.title)} ›</a>`
+    : `<a class="button button-ink" href="#${session.level}">Zur Linie ›</a>`;
+}
+
+function renderPanel() {
+  const panel = $('#step-panel');
+  if (!panel) return;
+  const { session, stepId, mode } = sessionContext;
+  const component = STEP_COMPONENTS[stepId];
+
+  panel.innerHTML = `
+    ${component.render(session, mode ?? undefined)}
+    <div class="panel-footer">${renderPanelFooter(session)}</div>`;
+  component.afterRender?.(session);
+}
+
+/**
+ * @param {string} sessionId
+ * @param {string} [stepId] step to open; defaults to the first step for a new session
+ */
+export function renderSession(sessionId, stepId) {
+  const session = getSession(sessionId);
+  const isNewSession = sessionContext.session?.id !== sessionId;
+
+  sessionContext.session = session;
+  if (stepId) {
+    sessionContext.stepId = stepId;
+    sessionContext.mode = null;
+  } else if (isNewSession) {
+    sessionContext.stepId = STEPS[0].id;
+    sessionContext.mode = null;
+  }
+  setLastSession(sessionId);
+
+  const level = LEVELS[session.level];
+  const { previous, next } = getNeighbours(session);
+  const neighbourLink = (target, label) =>
+    target ? `<a class="button button-ghost button-small" href="#${target.id}">${label}</a>` : '';
+
+  return `
+    <section class="band">
+      <div class="container" style="--line-color:${level.color}">
+        <div class="breadcrumb">
+          <a href="#">Liniennetz</a> › <a href="#${session.level}">Linie ${level.name}</a> › Station ${session.number}
+        </div>
+        <div class="session-header">
+          <div>
+            <h1>${escapeHtml(session.title)}</h1>
+            <div class="tags">
+              <span class="tag tag-level">${level.name} · ${session.number}/${getSessionsByLevel(session.level).length}</span>
+              <span class="tag">${escapeHtml(session.theme)}</span>
+              <span class="tag">Grammatik: ${escapeHtml(session.grammarTopic)}</span>
+            </div>
+          </div>
+          <div class="row">
+            ${neighbourLink(previous, `‹ ${previous?.number}`)}
+            ${neighbourLink(next, `${next?.number} ›`)}
+          </div>
+        </div>
+        <nav class="step-nav" id="step-nav" aria-label="Teile der Station"></nav>
+        <div class="panel" id="step-panel"></div>
+      </div>
+    </section>`;
+}
+
+export function mountSession() {
+  installHooks({ renderPanel, renderStepNav });
+  renderStepNav();
+  renderPanel();
+}
+
+registerActions({
+  'open-step'(button) {
+    sessionContext.stepId = button.dataset.step;
+    sessionContext.mode = null;
+    renderStepNav();
+    renderPanel();
+    $('#step-nav').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  },
+  'set-mode'(button) {
+    setMode(button.dataset.mode);
+  },
+});
