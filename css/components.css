@@ -762,3 +762,80 @@ textarea {
 .verb-card input { width: 100%; }
 .verb-table small { color: var(--color-text-muted-on-paper); }
 .verb-box { color: var(--color-correct); font-weight: 700; white-space: nowrap; }
+
+/* ---------- Wortschatz tabs and Alltagsdeutsch ---------- */
+
+.practice-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+
+.practice-tabs a {
+  padding: 7px 14px;
+  border: 1.5px solid var(--color-ink-600);
+  border-radius: 999px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.practice-tabs a.is-active { border-color: var(--color-gold); background: var(--color-gold); color: var(--color-ink-text); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+.chip {
+  padding: 7px 13px;
+  border: 1.5px solid var(--color-ink-600);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chip.is-active { border-color: var(--color-gold); color: var(--color-gold); font-weight: 700; }
+
+.phrase-list { display: grid; gap: 8px; }
+
+.phrase {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-small);
+  background: #fff;
+}
+
+.phrase-text b { font-size: 17px; }
+.panel-section { margin-top: 24px; padding-top: 18px; border-top: 1.5px solid var(--color-paper-border); }
+
+.register {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.register-neutral { background: var(--color-correct-bg, #e3f4e8); color: var(--color-correct); }
+.register-locker { background: #e3ecfb; color: var(--color-der); }
+.register-bairisch { background: #e8f0fb; color: #1d4f91; border: 1px solid #b9cdea; }
+.register-derb { background: var(--color-wrong-bg); color: var(--color-wrong); }
+
+.register-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--color-text-muted); font-size: 13px; }
+
+.spoken-grammar { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.spoken-card { padding: 14px 16px; border-radius: var(--radius-medium); background: #fff; }
+.spoken-card h3 { margin: 0 0 4px; }
+.spoken-pair { display: grid; gap: 8px; margin-top: 8px; }
+.spoken-pair p { margin: 4px 0 0; }
+
+@media (max-width: 640px) {
+  .phrase { grid-template-columns: auto 1fr; }
+  .phrase > .button { grid-column: 1 / -1; justify-self: start; }
+}
+
+@media (max-width: 640px) {
+  .chips { flex-wrap: nowrap; margin-inline: -4px; padding: 0 4px 6px; overflow-x: auto; scrollbar-width: thin; }
+  .chip { flex: 0 0 auto; }
+}

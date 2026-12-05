@@ -7,6 +7,7 @@ import { SESSIONS } from '../../data/index.js';
 import { registerActions, registerInputActions } from '../core/actions.js';
 import { createDeck, clearDeck, renderDeck } from '../components/flashcards.js';
 import { speakButton } from '../components/shared.js';
+import { renderPracticeTabs } from '../components/practice-tabs.js';
 import { $, escapeHtml, list, showToast } from '../utils/dom.js';
 import { addCustomWord, deleteCustomWord, getCustomWords } from '../services/progress.js';
 import { buildAnkiFile } from '../services/anki-export.js';
@@ -74,6 +75,7 @@ export function renderVocabularyBank() {
   return `
     <section class="band">
       <div class="container">
+        ${renderPracticeTabs('wortschatz')}
         <div class="section-header">
           <div><h2>Wortschatz-Trainer</h2><span class="muted">${COURSE_WORDS.length} Wörter aus allen Stationen · ${getCustomWords().length} eigene</span></div>
         </div>

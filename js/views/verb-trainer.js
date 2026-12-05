@@ -8,6 +8,7 @@ import { registerActions, registerInputActions } from '../core/actions.js';
 import { navigate } from '../core/router.js';
 import { speakButton, umlautKeyboard } from '../components/shared.js';
 import { dueReviewItems, recordVerbPractice, verbBox } from '../services/progress.js';
+import { renderPracticeTabs } from '../components/practice-tabs.js';
 import { $, escapeHtml, list } from '../utils/dom.js';
 import { isVerbFormCorrect, normalizeAnswer } from '../utils/german.js';
 
@@ -92,6 +93,7 @@ export function renderVerbTrainer() {
   return `
     <section class="band">
       <div class="container">
+        ${renderPracticeTabs('verben')}
         <div class="section-header">
           <div><h2>Starke Verben</h2>
             <span class="muted">${VERBS.length} irregular verbs for A2–B1 · Präteritum and Perfekt</span></div>

@@ -201,10 +201,32 @@ for (const verb of VERBS) {
   }
 }
 
+// Alltagsdeutsch: complete phrases, known registers, unique phrases, dialogues with both versions
+const { REGISTERS, SITUATIONS, SPOKEN_GRAMMAR } = await import('../data/everyday.js');
+const phraseTexts = new Set();
+for (const situation of SITUATIONS) {
+  const where = `alltag/${situation.id}`;
+  if (situation.phrases.length < 8) errors.push(`${where}: needs at least 8 phrases`);
+  for (const phrase of situation.phrases) {
+    if (!phrase.spoken || !phrase.meaning || !phrase.english) errors.push(`${where}: incomplete phrase ${phrase.spoken}`);
+    if (!REGISTERS[phrase.register]) errors.push(`${where}: unknown register ${phrase.register}`);
+    if (phraseTexts.has(phrase.spoken)) errors.push(`${where}: phrase listed twice: ${phrase.spoken}`);
+    phraseTexts.add(phrase.spoken);
+  }
+  if (new Set(situation.phrases.map((phrase) => phrase.meaning)).size < 3) errors.push(`${where}: quiz needs 3 different meanings`);
+  if (situation.dialogue.length < 4) errors.push(`${where}: dialogue needs at least 4 lines`);
+  for (const line of situation.dialogue) {
+    if (!line.speaker || !line.spoken || !line.standard || !line.english) errors.push(`${where}: incomplete dialogue line`);
+  }
+}
+for (const item of SPOKEN_GRAMMAR) {
+  if (!item.title || !item.explanation || !item.spoken || !item.written) errors.push(`alltag/grammar: incomplete item ${item.title}`);
+}
+
 const vocabularyCount = SESSIONS.reduce((sum, session) => sum + session.vocabulary.length, 0);
 
 if (errors.length > 0) {
   console.error(`✗ ${errors.length} content problem(s):\n  ${errors.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`✓ ${SESSIONS.length} sessions, ${vocabularyCount} words, ${VERBS.length} strong verbs — all content rules pass`);
+console.log(`✓ ${SESSIONS.length} sessions, ${vocabularyCount} words, ${VERBS.length} strong verbs, ${phraseTexts.size} everyday phrases — all content rules pass`);

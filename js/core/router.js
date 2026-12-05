@@ -10,6 +10,7 @@
  *   #fortschritt → progress dashboard
  *   #fehlerheft  → personal mistake notebook
  *   #verben      → strong-verbs trainer
+ *   #alltag      → everyday spoken German
  */
 import { LEVELS } from '../config.js';
 import { getSession } from '../../data/index.js';
@@ -27,6 +28,7 @@ export function parseRoute(hash = location.hash) {
   if (id === 'fortschritt') return { name: 'progress' };
   if (id === 'fehlerheft') return { name: 'mistake-book' };
   if (id === 'verben') return { name: 'verb-trainer' };
+  if (id === 'alltag') return { name: 'everyday' };
   return { name: 'home' };
 }
 

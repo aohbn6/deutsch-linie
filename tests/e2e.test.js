@@ -449,3 +449,48 @@ test('the Beruf line has its own level page, Modultest and a parallel recommenda
   assert.match(await page.locator('.next-card').innerText(), /A2\.1 · 1[\s\S]*Parallel: Beruf · 1 Stellenanzeigen verstehen/);
   assert.deepEqual(pageErrors, []);
 });
+
+/* ---------- Alltagsdeutsch ---------- */
+
+test('Alltagsdeutsch: situations, spoken/textbook dialogue, quiz and saving a phrase', async () => {
+  const { SITUATIONS } = await import('../data/everyday.js');
+  await resetProgress();
+  await page.evaluate(() => { location.hash = 'alltag'; });
+  await page.waitForSelector('.phrase');
+  assert.equal(await page.locator('.practice-tabs a.is-active').innerText(), 'Alltagsdeutsch');
+  assert.equal(await page.locator('#main-nav a.is-active').innerText(), 'Wortschatz');
+
+  await click('[data-action="everyday-situation"][data-id="bairisch"]');
+  const bavarian = SITUATIONS.find((s) => s.id === 'bairisch');
+  assert.equal(await page.locator('.phrase').count(), bavarian.phrases.length);
+  assert.match(await page.locator('.dialogue').innerText(), /a Mass und a Brezn/);
+  await click('[data-action="everyday-mode"][data-mode="standard"]');
+  assert.match(await page.locator('.dialogue').innerText(), /einen Liter Bier und eine Brezel/);
+
+  await click('[data-action="everyday-quiz"]');
+  const questions = await page.locator('#everyday-quiz-area .question-card').count();
+  assert.equal(questions, 6);
+  for (let index = 0; index < questions; index += 1) {
+    const prompt = await page.locator('#everyday-quiz-area .question-card p').nth(index).innerText();
+    const spoken = prompt.match(/„(.+)“/)[1];
+    const meaning = bavarian.phrases.find((phrase) => phrase.spoken === spoken).meaning;
+    const buttons = page.locator(`[data-group="everyday-quiz"][data-question="${index}"]`);
+    const texts = (await buttons.allInnerTexts()).map((text) => text.trim());
+    await buttons.nth(texts.indexOf(meaning)).click();
+  }
+  await click('[data-action="everyday-quiz-check"]');
+  assert.match(await page.locator('#everyday-quiz-score').innerText(), /6 \/ 6 richtig/);
+
+  await click('[data-action="everyday-save"][data-index="0"]');
+  assert.match(await page.locator('[data-action="everyday-save"][data-index="0"]').innerText(), /gemerkt/);
+  await page.evaluate(() => { location.hash = 'wortschatz'; });
+  await page.waitForSelector('.bank-row');
+  await page.selectOption('[data-input-action="bank-level"]', 'own');
+  assert.match(await page.locator('.bank-row').first().innerText(), /Servus!/);
+  await page.selectOption('[data-input-action="bank-level"]', 'all');
+
+  await page.evaluate(() => { location.hash = 'alltag'; });
+  await click('[data-action="everyday-situation"][data-id="grammatik"]');
+  assert.ok(await page.locator('.spoken-card').count() >= 8);
+  assert.deepEqual(pageErrors, []);
+});
