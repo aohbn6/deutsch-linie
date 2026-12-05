@@ -11,6 +11,7 @@
  *   #fehlerheft  → personal mistake notebook
  *   #verben      → strong-verbs trainer
  *   #alltag      → everyday spoken German
+ *   #satzbau     → word-order trainer
  */
 import { LEVELS } from '../config.js';
 import { getSession } from '../../data/index.js';
@@ -29,6 +30,7 @@ export function parseRoute(hash = location.hash) {
   if (id === 'fehlerheft') return { name: 'mistake-book' };
   if (id === 'verben') return { name: 'verb-trainer' };
   if (id === 'alltag') return { name: 'everyday' };
+  if (id === 'satzbau') return { name: 'word-order' };
   return { name: 'home' };
 }
 

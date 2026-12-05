@@ -20,6 +20,7 @@ import { renderCurriculum } from './views/curriculum.js';
 import { renderMistakeBook } from './views/mistake-book.js';
 import { renderVerbTrainer } from './views/verb-trainer.js';
 import { renderEveryday } from './views/everyday.js';
+import { renderWordOrderTrainer } from './views/word-order-trainer.js';
 import { PRACTICE_ROUTES } from './components/practice-tabs.js';
 import { renderProgressDashboard, renderSyncPanel } from './views/progress-dashboard.js';
 
@@ -35,7 +36,7 @@ function renderNavigation(route) {
       <b style="background:${LEVELS[id].color}"></b>${LEVELS[id].name}
     </a>`);
   $('#main-nav').innerHTML = `${levelLinks}
-    <a href="#wortschatz" class="${PRACTICE_ROUTES.includes(route.name) ? 'is-active' : ''}">Wortschatz</a>
+    <a href="#wortschatz" class="${PRACTICE_ROUTES.includes(route.name) ? 'is-active' : ''}">Üben</a>
     <a href="#grammatik" class="${route.name === 'grammar-index' ? 'is-active' : ''}">Grammatik</a>
     <a href="#fehlerheft" class="${route.name === 'mistake-book' ? 'is-active' : ''}">Fehlerheft</a>
     <a href="#fortschritt" class="${route.name === 'progress' ? 'is-active' : ''}">Fortschritt</a>`;
@@ -80,6 +81,9 @@ function renderRoute({ keepScroll = false } = {}) {
     case 'everyday':
       app.innerHTML = renderEveryday();
       break;
+    case 'word-order':
+      app.innerHTML = renderWordOrderTrainer();
+      break;
     default:
       app.innerHTML = renderHome();
   }
@@ -109,7 +113,7 @@ function renderSyncStatus(status = getSyncStatus()) {
 function showRemoteProgress() {
   const { name } = parseRoute();
   if (name === 'session') refreshStepNav();
-  else if (!['level-test', 'mistake-book', 'verb-trainer', 'vocabulary-bank', 'everyday'].includes(name)) renderRoute({ keepScroll: true });
+  else if (!['level-test', 'mistake-book', 'verb-trainer', 'vocabulary-bank', 'everyday', 'word-order'].includes(name)) renderRoute({ keepScroll: true });
 }
 
 function renderSpeedToggle() {

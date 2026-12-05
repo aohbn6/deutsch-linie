@@ -22,6 +22,7 @@ Plus:
 
 - **Beruf** (`#beruf`): job ads, CV in Nominalstil, cover letter, phone calls and networking, two interview sessions (career story; strengths, weaknesses, salary), employment contract, first week in the team, technical reports (engineering German) and project meetings. Same nine steps and a Modultest; it revises the B1 grammar in job situations and can run in parallel from B1.1.
 - **Fehlerheft** (`#fehlerheft`): your own mistakes, saved when you apply a LanguageTool suggestion, pasted from Claude's correction (the copy-for-Claude prompt asks for one line per mistake: `original → correction | category | explanation`) or entered by hand. Shows your most frequent mistake categories with the sessions that train them, and brings each mistake back for spaced review.
+- **Satzbau** (`#satzbau`): a word-order trainer for speaking. 10 patterns (verb in position 2, questions, modal verb + infinitive, Perfekt, separable verbs, weil/dass/wenn, clause first, where „nicht“ goes, the middle field, deshalb/trotzdem vs. aber/denn), 80 everyday sentences. Say the sentence (speech recognition), tap the word tiles or type it – from English or by ear. Verbs are coloured (position 2 vs. end) and words out of place are marked.
 - **Alltagsdeutsch** (`#alltag`): 104 everyday spoken phrases in 10 situations (greetings, reactions, colleagues, bakery, going out, feelings, yes/no, problems, chat abbreviations, Bavarian in Munich), each with standard meaning, English and a register label (neutral, locker, bairisch, derb); a dialogue per situation switchable between spoken and textbook German; a quiz; and how spoken grammar differs from exam German. Phrases can be saved to your own words.
 - **Starke Verben** (`#verben`): 149 irregular verbs for A2–B1 (present, Präteritum, Perfekt), drilled in rounds of ten with spaced repetition.
 - **Vocabulary trainer** (`#wortschatz`, 696 course words): search and filter, flashcards, **own words** (they join the review), and **Anki export** of the current selection.
@@ -94,20 +95,21 @@ npm run build        # → dist/deutsch-linie.html (one self-contained file)
 │   │   ├── correction-parser.js, mistake-categories.js   Fehlerheft
 │   │   ├── anki-export.js      Anki import file
 │   │   └── voice-input.js      Speech recognition and audio recording (speaking step)
-│   ├── utils/                  dom.js, german.js (answer checking, articles), random.js
+│   ├── utils/                  dom.js, german.js (answer checking, articles), random.js, word-order.js (order-aware checks)
 │   ├── views/                  home, level, level-test, session, vocabulary-bank, grammar-index, curriculum,
-│   │                           progress-dashboard, mistake-book (Fehlerheft), verb-trainer, everyday
+│   │                           progress-dashboard, mistake-book (Fehlerheft), verb-trainer, everyday, word-order-trainer
 │   └── components/
 │       ├── shared.js           Speaker button, umlaut keyboard
 │       ├── flashcards.js       Flashcard deck
 │       ├── correction-import.js  Paste Claude's correction into the Fehlerheft
-│       ├── practice-tabs.js    Tabs Wörter / Starke Verben / Alltagsdeutsch
+│       ├── practice-tabs.js    Tabs under „Üben“: Wörter / Satzbau / Starke Verben / Alltagsdeutsch
 │       └── steps/              One module per session step
 ├── data/
 │   ├── index.js                Loads all levels, lookup helpers
 │   ├── curriculum.js           Grammar strands → prerequisites and follow-ups
 │   ├── verbs.js                149 strong and irregular verbs
 │   ├── everyday.js             Alltagsdeutsch: phrases, dialogues, spoken grammar
+│   ├── word-order.js           Satzbau patterns and sentences (verbs marked *…* and _…_)
 │   └── levels/                 a21.js, a22.js, b11.js, b12.js, beruf.js — the course content
 ├── worker/                     Cloudflare Worker: index.js, api.js (sync API), d1-store.js
 ├── wrangler.jsonc              Worker config: static assets + D1 binding

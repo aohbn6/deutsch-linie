@@ -223,10 +223,31 @@ for (const item of SPOKEN_GRAMMAR) {
   if (!item.title || !item.explanation || !item.spoken || !item.written) errors.push(`alltag/grammar: incomplete item ${item.title}`);
 }
 
+// Satzbau: every sentence marks its verb, hints fit the sentence, examples are marked
+const { PATTERNS } = await import('../data/word-order.js');
+const { parseMarked, plainSentence, wordsOf } = await import('../js/utils/word-order.js');
+let wordOrderSentences = 0;
+for (const pattern of PATTERNS) {
+  const where = `satzbau/${pattern.id}`;
+  if (!pattern.title || !pattern.rule || pattern.examples.length < 1) errors.push(`${where}: needs title, rule and examples`);
+  if (pattern.sentences.length < 6) errors.push(`${where}: needs at least 6 sentences`);
+  for (const sentence of [...pattern.sentences.map((item) => item.de), ...pattern.examples]) {
+    if (!parseMarked(sentence).some((segment) => segment.role === 'verb')) errors.push(`${where}: no *verb* marked in „${sentence}“`);
+    if (/[*_]/.test(plainSentence(sentence))) errors.push(`${where}: unbalanced mark in „${sentence}“`);
+  }
+  for (const sentence of pattern.sentences) {
+    wordOrderSentences += 1;
+    const plain = plainSentence(sentence.de);
+    if (!sentence.en) errors.push(`${where}: missing English for „${plain}“`);
+    if (sentence.start && !plain.startsWith(sentence.start)) errors.push(`${where}: „${plain}“ does not start with „${sentence.start}“`);
+    if (sentence.use && !wordsOf(plain).includes(wordsOf(sentence.use)[0])) errors.push(`${where}: „${plain}“ does not use „${sentence.use}“`);
+  }
+}
+
 const vocabularyCount = SESSIONS.reduce((sum, session) => sum + session.vocabulary.length, 0);
 
 if (errors.length > 0) {
   console.error(`✗ ${errors.length} content problem(s):\n  ${errors.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`✓ ${SESSIONS.length} sessions, ${vocabularyCount} words, ${VERBS.length} strong verbs, ${phraseTexts.size} everyday phrases — all content rules pass`);
+console.log(`✓ ${SESSIONS.length} sessions, ${vocabularyCount} words, ${VERBS.length} strong verbs, ${phraseTexts.size} everyday phrases, ${wordOrderSentences} word-order sentences — all content rules pass`);

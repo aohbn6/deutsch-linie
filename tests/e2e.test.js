@@ -458,7 +458,7 @@ test('Alltagsdeutsch: situations, spoken/textbook dialogue, quiz and saving a ph
   await page.evaluate(() => { location.hash = 'alltag'; });
   await page.waitForSelector('.phrase');
   assert.equal(await page.locator('.practice-tabs a.is-active').innerText(), 'Alltagsdeutsch');
-  assert.equal(await page.locator('#main-nav a.is-active').innerText(), 'Wortschatz');
+  assert.equal(await page.locator('#main-nav a.is-active').innerText(), 'Üben');
 
   await click('[data-action="everyday-situation"][data-id="bairisch"]');
   const bavarian = SITUATIONS.find((s) => s.id === 'bairisch');
@@ -493,4 +493,59 @@ test('Alltagsdeutsch: situations, spoken/textbook dialogue, quiz and saving a ph
   await click('[data-action="everyday-situation"][data-id="grammatik"]');
   assert.ok(await page.locator('.spoken-card').count() >= 8);
   assert.deepEqual(pageErrors, []);
+});
+
+/* ---------- Satzbau ---------- */
+
+test('Satzbau: build sentences with tiles, wrong order is marked, a full round is scored', async () => {
+  const { getPattern } = await import('../data/word-order.js');
+  const { tilesOf, plainSentence } = await import('../js/utils/word-order.js');
+  const pattern = getPattern('verb2');
+  await resetProgress();
+  await page.evaluate(() => { location.hash = 'satzbau'; });
+  await page.waitForSelector('.wo-pattern');
+  assert.equal(await page.locator('.wo-pattern').count(), 10);
+  await click('[data-action="satzbau-open"][data-id="verb2"]');
+
+  for (let round = 0; round < pattern.sentences.length; round += 1) {
+    const english = (await page.locator('.wo-english').innerText()).trim();
+    const sentence = pattern.sentences.find((item) => item.en === english);
+    const tiles = tilesOf(sentence.de);
+    // First sentence: swap the first two words to provoke an order mistake.
+    const order = round === 0 ? [tiles[1], tiles[0], ...tiles.slice(2)] : tiles;
+    for (const word of order) {
+      await page.locator('.wo-bank .wo-tile').filter({ hasText: new RegExp(`^${word}$`) }).first().click();
+    }
+    await click('[data-action="satzbau-check"]');
+    const feedback = await page.locator('.wo-feedback').innerText();
+    if (round === 0) {
+      assert.match(feedback, /Reihenfolge stimmt noch nicht/);
+      assert.ok(await page.locator('.wo-off').count() >= 1);
+    } else {
+      assert.match(feedback, /Richtig/);
+    }
+    assert.ok(feedback.includes(plainSentence(sentence.de)));
+    await click('[data-action="satzbau-next"]');
+  }
+  assert.match(await page.locator('.wo-summary h3').innerText(), /7 \/ 8 richtig · 88 %/);
+  await click('[data-action="satzbau-overview"]');
+  assert.match(await page.locator('.wo-pattern.is-done').first().innerText(), /88 %/);
+  assert.equal(await page.locator('#main-nav a.is-active').innerText(), 'Üben');
+  assert.deepEqual(pageErrors, []);
+});
+
+test('Satzbau: a typed answer is checked with Enter', async () => {
+  const { getPattern } = await import('../data/word-order.js');
+  const { plainSentence } = await import('../js/utils/word-order.js');
+  const pattern = getPattern('nicht');
+  await page.evaluate(() => { location.hash = 'satzbau'; });
+  await page.waitForSelector('#satzbau-panel');
+  if (await page.locator('[data-action="satzbau-overview"]').count()) await click('[data-action="satzbau-overview"]');
+  await click('[data-action="satzbau-open"][data-id="nicht"]');
+  const english = (await page.locator('.wo-english').innerText()).trim();
+  const sentence = pattern.sentences.find((item) => item.en === english);
+  await click('[data-action="satzbau-type"]');
+  await page.fill('#satzbau-typed', plainSentence(sentence.de));
+  await page.press('#satzbau-typed', 'Enter');
+  assert.match(await page.locator('.wo-feedback').innerText(), /Richtig/);
 });
